@@ -161,6 +161,20 @@
           <section class="panel">
             <h2>Signalements récents</h2>
             <div id="reports"></div>
+            <details style="margin-top: 16px">
+              <summary>Revoir un match (replay)</summary>
+              <p>
+                Chaque tour résolu est enregistré en base SQLite (table <code>turns</code>). Les participants et spectateurs peuvent revoir ou sauvegarder un match en jeu via <strong>Clubhouse → Community → History</strong>.
+              </p>
+              <p>
+                Pour examiner n’importe quel match côté serveur, exportez-le puis lancez la lecture locale :
+              </p>
+              <pre><code>python3 -m backend.manage --database /chemin/backend.sqlite replay &lt;id_match&gt; .local/match.json --verify
+./play.sh --mode mock --scene-3d --fixture .local/match.json</code></pre>
+              <p class="footer-note">
+                Détails d’accès et contrôles de lecture dans <a href="admin.html#match-replays">Vue d’ensemble · Replays des matchs</a>.
+              </p>
+            </details>
           </section>
         </aside>
       </div>

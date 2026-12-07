@@ -51,6 +51,28 @@ To connect the desktop client to that server:
 ./play.sh --mode server --server-url http://127.0.0.1:9900 --profile Alice
 ```
 
+## Match replays
+
+Every resolved turn is automatically recorded in the SQLite `turns` table with
+its initial state, submitted orders, authoritative simulation result, rules
+snapshot, and 3D resolution scenario. Replays are served via `POST /api/replay`
+to match participants and registered spectators (unless blocked by a
+participant). Active matches export a snapshot without audit seeds; completed
+matches include full audit records and support deterministic verification.
+
+- **In-game:** Open **Clubhouse → Community → History** (or **Community** from
+  the match setup page), enter a match ID, and choose **Watch replay**,
+  **Save replay** (`boufbowl-match-<id>.json`), or **Open replay file** to load
+  a saved JSON replay. Leave any active match or spectate session first.
+  Playback controls include **Pause / resume**, **Speed** (`0.5x`, `1x`, `2x`,
+  `4x`), **Previous turn**, **Next turn**, and **Exit replay**.
+- **CLI export and local playback:** See [Backup and replay](docs/SERVER.md#backup-and-replay):
+
+```sh
+python3 -m backend.manage --database /path/to/backend.sqlite replay <match_id> .local/match.json --verify
+./play.sh --mode mock --scene-3d --fixture .local/match.json
+```
+
 ## Preserved inputs
 
 `bin/base/boufbowl-client-1.9.6.swf` is the required, previously patched build

@@ -689,3 +689,6 @@ th { font-size: 12px; }
 
 #availability-chart td small { display: block; font-size: 11px; color: var(--text); }
 .chart { display: block; height: 200px; overflow-x: auto; overflow-y: hidden; margin-top: 20px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; color: var(--text); }
+pre { margin: 10px 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 7px; background: #111b1e; overflow-x: auto; font-size: 12px; line-height: 1.5; }
+pre code { font-size: inherit; }
