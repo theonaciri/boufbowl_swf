@@ -12,6 +12,8 @@ import threading
 import time
 import uuid
 
+SAMPLE_INTERVAL = 5
+FLUSH_INTERVAL = 60
 BUCKETS = (1, 5, 10, 25, 50, 100, 250, 500, 1000, 5000, 15000, 30000, 120000)
 PLATFORMS = {'browser', 'android', 'linux', 'windows', 'macos', 'unknown'}
 SITE_SECTIONS = {'hero', 'telecharger', 'le-jeu', 'le-chantier', 'vestiaires', 'benevoles', 'manifesto', 'final-cta'}
@@ -146,6 +148,7 @@ class Tracking:
         self.rates = {}
         self.started = time.monotonic()
         self.last_flush = self.started
+        self.last_sample = float('-inf')
         with store.transaction():
             store.db.execute("INSERT OR IGNORE INTO tracking_meta VALUES('started_at',?)", (str(time.time()),))
             backfill(store)
@@ -198,6 +201,9 @@ class Tracking:
                         self.seen.pop(old_key, None)
                         self.metadata.pop(old_key, None)
                 self.profile_seen = {p: stamp for p, stamp in self.profile_seen.items() if now - stamp <= 90}
+        # Peak load is sampled while people are active, not by a background tick.
+        if time.monotonic() - self.last_sample >= SAMPLE_INTERVAL:
+            self.sample()
 
     def observe(self, kind, name, elapsed_ms, error=False):
         now = time.time()
@@ -327,17 +333,25 @@ class Tracking:
 
     def sample(self):
         now = time.time()
+        self.last_sample = time.monotonic()
         with self.store.lock:
             online = self.store.db.execute('SELECT COUNT(*) FROM presence WHERE seen>?', (now - 90,)).fetchone()[0]
-            matches = self.store.db.execute("SELECT COUNT(*) FROM matches WHERE json_extract(state_json,'$.phase')!='ended'").fetchone()[0]
+            matches = self.store.db.execute("SELECT COUNT(*) FROM matches WHERE COALESCE(json_extract(state_json,'$.phase'),'')!='ended'").fetchone()[0]
             queued = self.store.db.execute('SELECT COUNT(*) FROM matchmaking_queue').fetchone()[0]
         with self.lock:
             key = int(now // 60)
             old = self.samples.get(key, (day_at(now), 0, 0, 0))
             self.samples[key] = (day_at(now), max(old[1], online), max(old[2], matches), max(old[3], queued))
 
+    def flush_due(self):
+        """Wall-clock time of the next scheduled flush, or None when nothing is buffered."""
+        with self.lock:
+            if not (self.activity_rows or self.visits or self.clients or self.performance or self.errors or self.samples or self.website_rows):
+                return None
+        return time.time() + max(0.0, FLUSH_INTERVAL - (time.monotonic() - self.last_flush))
+
     def flush(self, force=False):
-        if not force and time.monotonic() - self.last_flush < 60:
+        if not force and (time.monotonic() - self.last_flush < FLUSH_INTERVAL or self.flush_due() is None):
             return
         # One separate transaction per flush, never a write on every poll.
         with self.store.lock, self.lock:
@@ -533,7 +547,7 @@ def metrics_report(store, days=30):
                          'duration': 'Online time and visit duration are estimates from requests; they include short outages and do not measure focused play.',
                          'latency': 'HTTP poll latency includes intentional long-poll waiting. Client latency samples successful non-poll round trips, including network time, at most once per 30 seconds per client. p95 values are histogram upper bounds.'},
             'totals': totals, 'online': db.execute('SELECT COUNT(*) FROM presence WHERE seen>?', (now - 90,)).fetchone()[0],
-            'active_matches': db.execute("SELECT COUNT(*) FROM matches WHERE json_extract(state_json,'$.phase')!='ended'").fetchone()[0],
+            'active_matches': db.execute("SELECT COUNT(*) FROM matches WHERE COALESCE(json_extract(state_json,'$.phase'),'')!='ended'").fetchone()[0],
             'queued': db.execute('SELECT COUNT(*) FROM matchmaking_queue').fetchone()[0], 'peak_online': peak,
             'usage': {'active_users': len(active), 'returning_users': len(returning), 'visits': visits[0],
                       'mean_visit_seconds': visits[1], 'estimated_online_seconds': sum(d['online_seconds'] or 0 for d in daily.values())},

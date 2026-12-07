@@ -16,6 +16,7 @@ import sys
 from urllib.parse import urlsplit, unquote, parse_qs
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from backend.migrations import LATEST_VERSION
 from backend.service import Service
 from backend.storage import ServiceError
 from backend.asset_contributions import AssetContributions
@@ -300,7 +301,7 @@ class Handler(SimpleHTTPRequestHandler):
             self.json_response(config)
             return
         if route == "/api/health":
-            self.json_response({"ok": True, "service": "boufbowl-offline", "protocol": "1.9.6", "schema_version": 8,
+            self.json_response({"ok": True, "service": "boufbowl-offline", "protocol": "1.9.6", "schema_version": LATEST_VERSION,
                                 "rules_version": self.server.service.config["rules_version"]})
             return
         if route == "/crossdomain.xml":

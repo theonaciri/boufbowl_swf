@@ -6,7 +6,7 @@ import math
 import time
 from zoneinfo import ZoneInfo
 from backend.results import result_kind
-from backend.storage import ServiceError
+from backend.storage import ACTIVE_MATCH, ServiceError
 from tools.game_config import STADIUMS, resolve_stadium
 
 # Original G/I/C reward artwork; currencies are local to this replacement.
@@ -118,8 +118,9 @@ class Tournaments:
                 start=max(settings['start_time'],previous['end_time']+(gap if same_series else 0))
                 settings.update(start_time=start,end_time=start+(cfg['end_time']-cfg['start_time']))
             phase = 'upcoming' if now < settings['start_time'] else 'open' if now < settings['end_time'] else 'closing'
-            self.store.db.execute('INSERT OR IGNORE INTO tournaments(id,settings_json,phase) VALUES(?,?,?)',
-                                  (settings['id'],json.dumps(settings),phase))
+            if not self.store.db.execute('SELECT 1 FROM tournaments WHERE id=?',(settings['id'],)).fetchone():
+                self.store.db.execute('INSERT INTO tournaments(id,settings_json,phase) VALUES(?,?,?)',
+                                      (settings['id'],json.dumps(settings),phase))
 
     def tournament_config(self, identity=None):
         if identity is not None and (isinstance(identity,bool) or not isinstance(identity,(int,str)) or
@@ -143,7 +144,7 @@ class Tournaments:
         row=self.store.db.execute('SELECT final_entries_json FROM tournaments WHERE id=?',(settings['id'],)).fetchone()
         if row and row[0] is not None: return [(p,e) for p,e in json.loads(row[0])]
         scores={r[0]:0 for r in self.store.db.execute('SELECT profile_id FROM tournament_participants WHERE tournament_id=?',(settings['id'],))}
-        for row in self.store.db.execute('SELECT state_json FROM matches'):
+        for row in self.store.db.execute("SELECT state_json FROM matches WHERE json_extract(state_json,'$.tournament')=?",(settings['id'],)):
             match=json.loads(row[0])
             if (match.get('tournament')!=settings['id'] or match['phase']!='ended' or
                     result_kind(match)!='ranked' or match.get('source')!='tournament'): continue
@@ -213,7 +214,7 @@ class Tournaments:
         settings=json.loads(row['settings_json']);entries=self.tournament_entries(settings)
         # Searching alone earns no reward; a completed tournament game is required.
         played=set()
-        for match_row in self.store.db.execute('SELECT state_json FROM matches'):
+        for match_row in self.store.db.execute("SELECT state_json FROM matches WHERE json_extract(state_json,'$.tournament')=?",(settings['id'],)):
             match=json.loads(match_row[0])
             if (match.get('tournament')==settings['id'] and match['phase']=='ended' and result_kind(match)=='ranked'
                     and match.get('source')=='tournament' and settings['start_time']<=match['created']<settings['end_time']):
@@ -253,7 +254,7 @@ class Tournaments:
                 for p in queued:
                     self.leave_queue(p[0],'tournament_closed',now)
                     self.emit(p[0],'TOURNAMENT_OFFER_CANCELED',{})
-                active=any(json.loads(m[0]).get('tournament')==settings['id'] and json.loads(m[0])['phase']!='ended' for m in self.store.db.execute('SELECT state_json FROM matches'))
+                active=self.store.db.execute("SELECT 1 FROM matches WHERE "+ACTIVE_MATCH+" AND json_extract(state_json,'$.tournament')=? LIMIT 1",(settings['id'],)).fetchone() is not None
                 if not active:
                     self.finalize_tournament(row);phase='ended'
                 else:
@@ -270,7 +271,7 @@ class Tournaments:
 
     def running_tournament_matches(self, profile):
         matches=[]
-        for row in self.store.db.execute('SELECT state_json FROM matches'):
+        for row in self.store.db.execute("SELECT state_json FROM matches WHERE "+ACTIVE_MATCH+" AND json_extract(state_json,'$.tournament') IS NOT NULL"):
             match=json.loads(row[0])
             if match.get('tournament') is not None and match['phase']!='ended':
                 matches.append({'matchId':str(match['id']),'firstPlayerNickname':match['rosters'][0]['nickname'],'secondPlayerNickname':match['rosters'][1]['nickname']})

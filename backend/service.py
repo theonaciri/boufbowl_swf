@@ -11,7 +11,7 @@ import queue
 
 from backend.admin import Admin
 from backend.engine import Engine
-from backend.storage import ServiceError, Store
+from backend.storage import ACTIVE_MATCH, ServiceError, Store
 from backend.tracking import Tracking, metrics_report
 from tools.flash_protocol import Codec, ProtocolError
 from tools.game_config import CLASSES, STADIUMS, load_config, merge, resolve_stadium
@@ -20,6 +20,11 @@ from tools.game_config import ROOT
 from backend.social import Social
 from backend.tournaments import Tournaments
 from backend.moderation import Moderation
+
+# Maintenance runs at planned timers. The cap covers work without a timer, and
+# the minimum interval keeps a stuck, overdue timer from spinning the loop.
+MAINTENANCE_MIN_INTERVAL = 1
+ACTIVE_MATCHES_SQL = "SELECT state_json FROM matches WHERE " + ACTIVE_MATCH
 from backend.progression import Progression
 from backend.economy import Economy
 from backend.tournament_rounds import TournamentRounds
@@ -58,7 +63,11 @@ class Service(Admin, TournamentRounds, Economy, Progression, Moderation, Tournam
                     match["phase"] = "orders"
                     match["deadline"] = time.time()
                     self.store.save_match(match)
+        self.season_applied = self.current_season()
         self.stopping = threading.Event()
+        # Set on every committed change, so maintenance re-plans its next timer.
+        self.maintenance_wake = threading.Event()
+        self.store.on_commit = self.maintenance_wake.set
         self.resolution_queue = queue.Queue()
         self.resolution_worker = threading.Thread(target=self.process_resolutions, daemon=True)
         self.resolution_worker.start()
@@ -66,26 +75,116 @@ class Service(Admin, TournamentRounds, Economy, Progression, Moderation, Tournam
         self.maintenance.start()
 
     def maintain(self):
-        while not self.stopping.wait(1):
-            try:
-                self.maintain_once()
-            except Exception:
-                logging.exception("Match deadline maintenance failed")
+        """Sleep until the next planned timer; with nothing planned, sleep until woken.
+
+        Timers come from stored state: match deadlines, queue and challenge
+        expiries, reconnection grace, tournament and round boundaries, season
+        change, buffered metrics and the idle simulator. A committed change
+        wakes the loop to re-plan, so an idle server uses no CPU at all.
+        """
+        last_run = last_plan = float("-inf")
+        while not self.stopping.is_set():
+            now = time.time()
+            # Planning is cheap and indexed, but a busy server commits many times
+            # a second, so re-plan at most once per interval.
+            if now - last_plan < MAINTENANCE_MIN_INTERVAL:
+                self.stopping.wait(MAINTENANCE_MIN_INTERVAL - (now - last_plan))
+                continue
+            self.maintenance_wake.clear()
+            last_plan = now
+            ready = max(self.next_maintenance_due(now), last_run + MAINTENANCE_MIN_INTERVAL)
+            if ready <= now:
+                last_run = now
+                try:
+                    self.maintain_once()
+                except Exception:
+                    logging.exception("Match deadline maintenance failed")
+                continue
+            self.maintenance_wake.wait(None if ready == float("inf") else ready - now)
+
+    def next_maintenance_due(self, now):
+        """Earliest wall-clock time at which maintenance has work to do (inf when none)."""
+        with self.store.lock:
+            return self._next_maintenance_due(now)
+
+    def _next_maintenance_due(self, now):
+        db = self.store.db
+        due = [float("inf")]
+        settings = self.matchmaking_settings()
+        waiting = db.execute("SELECT profile_id,heartbeat,joined,tournament_id FROM matchmaking_queue").fetchall()
+        for entry in waiting:
+            due.append(min(entry["heartbeat"] + settings["heartbeat_timeout"], entry["joined"] + settings["search_timeout"]))
+        # The accepted rating gap widens with waiting time, so a pair that does not
+        # match yet becomes matchable at a computable moment.
+        if len(waiting) > 1 and settings["widen_per_second"] > 0:
+            rating = {entry["profile_id"]: self.store.profile(entry["profile_id"])["statistics"]["rating"] for entry in waiting}
+            for index, first in enumerate(waiting):
+                for second in waiting[index + 1:]:
+                    if first["tournament_id"] != second["tournament_id"]:
+                        continue
+                    gap = abs(rating[first["profile_id"]] - rating[second["profile_id"]]) - settings["rating_window"]
+                    ready = min(first["joined"], second["joined"]) + gap / settings["widen_per_second"]
+                    if ready > now:
+                        due.append(ready)
+        for (expires,) in db.execute("SELECT expires FROM challenges WHERE status='pending'"):
+            due.append(expires)
+        for (state_json,) in db.execute(ACTIVE_MATCHES_SQL):
+            match = json.loads(state_json)
+            if "deadline" in match:
+                due.append(match["deadline"])
+            policy = match.get("rules", {}).get("simulation", {}).get("rulebook", {}).get("connection")
+            if policy and match.get("created") is not None:
+                disconnected = match.get("disconnected", {})
+                for side, profile in enumerate(match["profiles"], 1):
+                    if profile is None:
+                        continue
+                    row = db.execute("SELECT seen FROM presence WHERE profile_id=?", (profile,)).fetchone()
+                    seen = max(match["created"], row[0] if row else match["created"])
+                    key = str(side)
+                    if key in disconnected:
+                        due.append(disconnected[key] + policy["grace_seconds"])
+                    else:
+                        due.append(seen + policy["heartbeat_timeout"])
+        # A finished boundary leaves work only until the last tournament match ends;
+        # that match's own commit wakes the loop to re-plan.
+        def finished_with_matches(identity):
+            return db.execute("SELECT 1 FROM matches WHERE " + ACTIVE_MATCH + " AND json_extract(state_json,'$.tournament')=? LIMIT 1", (identity,)).fetchone() is None
+        for identity, state_json in db.execute("SELECT tournament_id,eligible_json FROM tournament_rounds WHERE phase IN ('open','closing')").fetchall():
+            slot = json.loads(state_json).get("slot", {})
+            due.extend(boundary for boundary in (slot.get("start"), slot.get("end")) if boundary and boundary > now)
+            if slot.get("end", float("inf")) <= now and finished_with_matches(identity):
+                due.append(now)
+        for identity, settings_json in db.execute("SELECT id,settings_json FROM tournaments WHERE phase!='ended'").fetchall():
+            tournament = json.loads(settings_json)
+            due.extend(boundary for boundary in (tournament["start_time"], tournament["end_time"]) if boundary > now)
+            if tournament["end_time"] <= now and finished_with_matches(identity):
+                due.append(now)
+        season = self.next_season_change(now)
+        if season is not None:
+            due.append(season)
+        flush = self.tracking.flush_due()
+        if flush is not None:
+            due.append(flush)
+        idle = getattr(self.engine, "idle_deadline", lambda: None)()
+        if idle is not None:
+            due.append(idle)
+        return min(due)
 
     def maintain_once(self):
         with self.store.transaction():
-            self.maintain_progression()
+            if self.current_season() != self.season_applied:
+                self.maintain_progression()
+                self.season_applied = self.current_season()
             self.maintain_tournaments()
             self.match_queued_players()
-            for row in self.store.db.execute("SELECT state_json FROM matches").fetchall():
-                match = json.loads(row[0])
-                if match.get("phase") != "ended":
-                    if not self.check_reconnections(match) and match.get("deadline", float("inf")) <= time.time():
-                        self.tick_match(match)
+            for (state_json,) in self.store.db.execute(ACTIVE_MATCHES_SQL).fetchall():
+                match = json.loads(state_json)
+                if not self.check_reconnections(match) and match.get("deadline", float("inf")) <= time.time():
+                    self.tick_match(match)
             for row in self.store.db.execute("SELECT * FROM challenges WHERE status='pending' AND expires<=?", (time.time(),)).fetchall():
                 self.cancel_offer(row)
-        self.tracking.sample()
         self.tracking.flush()
+        getattr(self.engine, "stop_if_idle", lambda: None)()
 
     def packet(self, name, payload, channel="LOBBY"):
         return {"channel": channel, "type": name, "hex": self.codec.envelope(name, payload).hex()}
@@ -529,7 +628,7 @@ class Service(Admin, TournamentRounds, Economy, Progression, Moderation, Tournam
             self.emit(profile, "WHOIS_RESULT", response)
         elif name == "STATS_REQUEST":
             profiles = self.store.db.execute("SELECT COUNT(*) FROM presence WHERE seen>?", (time.time()-90,)).fetchone()[0]
-            matches = sum(json.loads(row[0]).get("phase") != "ended" for row in self.store.db.execute("SELECT state_json FROM matches"))
+            matches = self.store.db.execute("SELECT COUNT(*) FROM matches WHERE "+ACTIVE_MATCH).fetchone()[0]
             self.emit(profile, "STATS_RESULT", {"connectedClients": profiles, "currentMatchs": matches})
         elif name == "MATCH_SPECTATE_REQUEST":
             self.spectate(profile, payload)
@@ -557,6 +656,7 @@ class Service(Admin, TournamentRounds, Economy, Progression, Moderation, Tournam
 
     def stop(self):
         self.stopping.set()
+        self.maintenance_wake.set()
         self.store.wake_all()
 
     def close(self):

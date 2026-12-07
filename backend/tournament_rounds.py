@@ -9,7 +9,8 @@ from backend.tournaments import calendar_weekly
 
 class TournamentRounds:
     def round_matches(self, identity, number):
-        return [m for r in self.store.db.execute('SELECT state_json FROM matches')
+        candidates = self.store.db.execute("SELECT state_json FROM matches WHERE json_extract(state_json,'$.tournament')=?", (identity,))
+        return [m for r in candidates
                 if (m:=json.loads(r[0])).get('tournament')==identity and m.get('tournament_round',0)==number and m.get('source')=='tournament' and result_kind(m)=='ranked']
 
     def round_state(self, identity):

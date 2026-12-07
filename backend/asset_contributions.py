@@ -136,7 +136,8 @@ class AssetContributions:
 
     def close(self):
         self.stopping.set()
-        if self.worker.is_alive():self.worker.join(timeout=300)
+        if self.worker.is_alive():
+            self.jobs.put(None);self.worker.join(timeout=300)
         self.db.close()
 
     def ip_hash(self,ip):return hmac.new(self.salt.encode(),str(ip).encode(),hashlib.sha256).hexdigest()
@@ -356,14 +357,11 @@ class AssetContributions:
                 for file in folder.iterdir():file.unlink(missing_ok=True)
 
     def run(self):
-        last_cleanup=0
-        while not self.stopping.is_set():
-            if time.monotonic()-last_cleanup>60:
-                with self.lock:self.cleanup()
-                last_cleanup=time.monotonic()
-            try:identity=self.jobs.get(timeout=1)
-            except queue.Empty:
-                continue
+        # Blocks until a scan is queued; expired uploads are cleaned before each job and on listing.
+        while True:
+            identity=self.jobs.get()
+            if identity is None or self.stopping.is_set():break
+            with self.lock:self.cleanup()
             self.process(identity);self.jobs.task_done()
 
     def listing(self,state=''):

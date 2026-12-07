@@ -7,11 +7,16 @@ import shutil
 import subprocess
 import threading
 import tempfile
+import time
 
 from backend.storage import ServiceError
 
 
+IDLE_SECONDS = 300
+
+
 class Engine:
+    """The Bun worker is stopped after IDLE_SECONDS without a simulation and relaunched on demand."""
     def __init__(self, runtime=None, worker=None):
         root = Path(__file__).resolve().parent
         bundled = root / "runtime/bun"
@@ -23,9 +28,24 @@ class Engine:
             raise ServiceError("RUNTIME_MISSING", "Bun is required for matches. Install Bun, or use the Linux package with its bundled runtime.")
         self.arguments = [bun, str(worker)]
         self.lock = threading.Lock()
+        self.process = None
         self.start()
 
+    def idle_deadline(self):
+        """Wall-clock time at which the idle worker should stop, or None when it is not running."""
+        return self.last_used + IDLE_SECONDS if self.process is not None else None
+
+    def stop_if_idle(self):
+        if not self.lock.acquire(blocking=False):
+            return
+        try:
+            if self.process is not None and time.time() >= self.last_used + IDLE_SECONDS:
+                self.close()
+        finally:
+            self.lock.release()
+
     def start(self):
+        self.last_used = time.time()
         self.errors = tempfile.TemporaryFile(mode="w+t")
         try:
             self.process = subprocess.Popen(self.arguments, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -56,12 +76,11 @@ class Engine:
 
     def simulate(self, world, orders, turn, seed, rules, cpu=(False, True)):
         with self.lock:
-            if self.process.poll() is not None:
-                self.selector.close()
-                self.process.stdin.close()
-                self.process.stdout.close()
-                self.errors.close()
+            if self.process is not None and self.process.poll() is not None:
+                self.release()
+            if self.process is None:
                 self.start()
+            self.last_used = time.time()
             request = {"world": world, "orders": orders, "turn": turn, "seed": seed, "rules": rules, "cpu": list(cpu)}
             try:
                 self.process.stdin.write(json.dumps(request) + "\n")
@@ -80,7 +99,16 @@ class Engine:
                 raise ServiceError("ORDER_REJECTED", result["error"])
             return result
 
+    def release(self):
+        self.selector.close()
+        self.process.stdin.close()
+        self.process.stdout.close()
+        self.errors.close()
+        self.process = None
+
     def close(self):
+        if self.process is None:
+            return
         self.selector.close()
         if self.process.poll() is None:
             self.process.terminate()
@@ -92,3 +120,4 @@ class Engine:
         self.process.stdin.close()
         self.process.stdout.close()
         self.errors.close()
+        self.process = None

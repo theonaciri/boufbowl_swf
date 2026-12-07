@@ -1,10 +1,13 @@
+from contextlib import closing
 from copy import deepcopy
 import json
+import sqlite3
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 
+from backend.migrations import LATEST_VERSION, SchemaError
 from backend.replay import export_replay
 from backend.service import Service
 from backend.storage import ServiceError
@@ -23,7 +26,8 @@ class SeedAndResultTests(unittest.TestCase):
         self.seq=0
 
     def tearDown(self):
-        self.service.close();self.directory.cleanup()
+        if self.service:self.service.close()
+        self.directory.cleanup()
 
     def pid(self,player):return self.service.store.authenticate(player['session'])
 
@@ -172,27 +176,41 @@ class SeedAndResultTests(unittest.TestCase):
         entries=dict(self.service.tournament_entries(self.config['general']['tournament']))
         self.assertEqual(entries[self.pid(self.alice)]['tournamentPoints'],3)
 
-    def test_outdated_development_database_is_reset_without_archive(self):
+    def test_unsupported_database_is_refused_and_left_intact(self):
         self.finish(self.start('practice'),[1,0])
-        with self.service.store.transaction():
-            self.service.store.db.execute('DELETE FROM schema_versions')
-            self.service.store.db.execute('INSERT INTO schema_versions VALUES(5)')
-        self.service.close();self.service=Service(self.path,self.config)
-        for table in ('profiles','accounts','matches','turns','match_results','participants','commands','events'):
-            self.assertEqual(self.service.store.db.execute('SELECT COUNT(*) FROM '+table).fetchone()[0],0)
-        self.alice=self.service.hello({'nickname':'Alice','clubs':[initial_club()]})
-        self.bob=self.service.hello({'nickname':'Bob','clubs':[initial_club()]})
-        self.finish(self.start('ranked'),[1,0])
-        stats=self.service.store.profile(self.pid(self.alice))['statistics']
-        self.assertNotIn('legacy_statistics',stats)
-        self.assertEqual(stats['rating'],1020)
-        self.service.close();self.service=Service(self.path,self.config)
-        self.assertEqual(stats,self.service.store.profile(self.pid(self.alice))['statistics'])
+        matches=self.service.store.db.execute('SELECT COUNT(*) FROM matches').fetchone()[0]
+        for version in (5,99):
+            with self.service.store.transaction():
+                self.service.store.db.execute('DELETE FROM schema_versions')
+                self.service.store.db.execute('INSERT INTO schema_versions VALUES(?)',(version,))
+            self.service.close()
+            with self.assertRaises(SchemaError):Service(self.path,self.config)
+            with closing(sqlite3.connect(self.path)) as db:
+                self.assertEqual(db.execute('SELECT COUNT(*) FROM matches').fetchone()[0],matches)
+                self.assertEqual(db.execute('SELECT MAX(version) FROM schema_versions').fetchone()[0],version)
+            self.service=None
+            with closing(sqlite3.connect(self.path)) as db:
+                db.execute('DELETE FROM schema_versions');db.execute('INSERT INTO schema_versions VALUES(8)');db.commit()
+            self.service=Service(self.path,self.config)
 
-    def test_unversioned_development_database_is_reset(self):
+    def test_migration_adds_indexes_and_keeps_data(self):
+        self.finish(self.start('practice'),[1,0])
+        profiles=self.service.store.db.execute('SELECT COUNT(*) FROM profiles').fetchone()[0]
+        with self.service.store.transaction():
+            for name in ('matches_active','matches_by_tournament','challenges_pending','tournaments_unfinished','rounds_unfinished','presence_by_seen'):
+                self.service.store.db.execute('DROP INDEX '+name)
+            self.service.store.db.execute('DELETE FROM schema_versions WHERE version>8')
+        self.service.close();self.service=Service(self.path,self.config)
+        db=self.service.store.db
+        self.assertEqual(db.execute('SELECT MAX(version) FROM schema_versions').fetchone()[0],LATEST_VERSION)
+        self.assertEqual(db.execute('SELECT COUNT(*) FROM profiles').fetchone()[0],profiles)
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM sqlite_master WHERE name='matches_active'").fetchone()[0],1)
+
+    def test_unversioned_database_with_tables_is_refused(self):
         self.finish(self.start('practice'),[1,0])
         self.service.store.db.execute('DROP TABLE schema_versions')
-        self.service.close();self.service=Service(self.path,self.config)
-        self.assertEqual(self.service.store.db.execute('SELECT COUNT(*) FROM matches').fetchone()[0],0)
-        self.assertEqual(self.service.store.db.execute('SELECT COUNT(*) FROM profiles').fetchone()[0],0)
-        self.assertEqual(self.service.store.db.execute('SELECT MAX(version) FROM schema_versions').fetchone()[0],8)
+        self.service.close()
+        with self.assertRaises(SchemaError):Service(self.path,self.config)
+        with closing(sqlite3.connect(self.path)) as db:
+            self.assertGreater(db.execute('SELECT COUNT(*) FROM profiles').fetchone()[0],0)
+        self.service=None

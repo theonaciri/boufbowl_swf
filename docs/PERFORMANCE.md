@@ -187,3 +187,23 @@ preserved; a stopped or closed sound is not restarted by a later load failure.
 ```sh
 bun test tests/music_fallback.test.js
 ```
+
+## Server maintenance CPU
+
+The Python service ran `maintain_once` once a second. Each pass parsed every
+match's `state_json`, ran tournament round scans that parsed every match per
+tournament, re-issued no-op tournament inserts in a committed transaction, and
+sampled metrics. On a live database of 23 matches (1.1 MB of match JSON) one
+pass cost about 50 ms, which was about 5% of a core for the process lifetime.
+
+Maintenance now runs at planned timers: the earliest match deadline, reconnect
+grace boundary, matchmaking heartbeat or search expiry, pending challenge
+expiry, or tournament and round boundary. A committed transaction wakes the
+planner, which re-plans at most once per second. Work without a timer runs at
+least every 60 seconds. Planning costs about 5 ms, mostly the active-match JSON
+filter, so its cost still grows with ended-match history. A `phase` column
+would remove that scan.
+
+```sh
+python3 -m unittest tests.test_maintenance_timers
+```

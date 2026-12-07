@@ -70,6 +70,12 @@ class Progression:
         if not cfg['enabled'] or time.time()<cfg['start_time']:return None
         return 1+int((time.time()-cfg['start_time'])//cfg['duration_seconds'])
 
+    def next_season_change(self, now):
+        cfg=self.progression_settings()['seasons']
+        if not cfg['enabled']:return None
+        if now<cfg['start_time']:return cfg['start_time']
+        return cfg['start_time']+(1+int((now-cfg['start_time'])//cfg['duration_seconds']))*cfg['duration_seconds']
+
     def maintain_progression(self):
         season=self.current_season()
         if season is None:return

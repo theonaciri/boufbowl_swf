@@ -6,6 +6,7 @@ from pathlib import Path
 from backend.server import default_database
 from backend.service import Service
 from backend.storage import Store
+from backend.migrations import LATEST_VERSION, can_migrate
 from backend.replay import export_replay
 from backend.tracking import backfill, metrics_report
 
@@ -31,7 +32,7 @@ def main():
         with closing(sqlite3.connect('file:'+quote(str(args.database.resolve()))+'?mode=ro',uri=True)) as check:
             exists=check.execute("SELECT 1 FROM sqlite_master WHERE name='schema_versions'").fetchone()
             version=check.execute('SELECT MAX(version) FROM schema_versions').fetchone()[0] if exists else None
-        if version!=8:parser.error('Statistics require schema 8; this database was left unchanged')
+        if not can_migrate(version):parser.error('Statistics need a supported schema; this database was left unchanged')
         store=Store(args.database)
         try:
             with store.transaction():backfill(store)
@@ -47,7 +48,7 @@ def main():
             db.row_factory=sqlite3.Row
             exists=db.execute("SELECT 1 FROM sqlite_master WHERE name='schema_versions'").fetchone()
             version=db.execute('SELECT MAX(version) FROM schema_versions').fetchone()[0] if exists else None
-            if version!=8:parser.error('Role assignment requires schema 8; this database was left unchanged')
+            if version!=LATEST_VERSION:parser.error('Role assignment requires schema '+str(LATEST_VERSION)+'; start the server once to migrate; this database was left unchanged')
             db.execute('PRAGMA foreign_keys=ON')
             with db:
                 name=args.nickname.strip()

@@ -2,7 +2,7 @@
 from copy import deepcopy
 import json
 import time
-from backend.storage import ServiceError
+from backend.storage import ACTIVE_MATCH, ServiceError
 from backend.tracking import website_metrics_report
 from tools.game_config import STADIUMS, check_rules, resolve_stadium
 
@@ -204,7 +204,7 @@ class Admin:
     def admin_tournaments(self):
         events = []
         active_by_tournament = {}
-        for match_row in self.store.db.execute('SELECT state_json FROM matches'):
+        for match_row in self.store.db.execute("SELECT state_json FROM matches WHERE " + ACTIVE_MATCH + " AND json_extract(state_json,'$.tournament') IS NOT NULL"):
             match = json.loads(match_row[0])
             if match.get('tournament') is not None and match['phase'] != 'ended':
                 active_by_tournament.setdefault(match['tournament'], []).append({

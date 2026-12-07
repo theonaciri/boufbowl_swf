@@ -71,3 +71,13 @@ change). Batch related edits before bumping. This also increments Android's
 internal build number; never reset it or replace the signing certificate.
 Public versions use MAJOR.MINOR.PATCH. Rebuild/publish clients when releasing;
 a source bump alone does not update installations. See [updates](docs/UPDATES.md).
+
+## Database schema changes
+
+Never drop or reset a database to change its schema. Add an entry to
+`MIGRATIONS` in `backend/migrations.py` (next version number, SQL script or
+callable); it runs once, in a transaction, at startup and keeps all data.
+Version 8 is the baseline. A database that is unversioned, older than the
+baseline or newer than the code is refused and left untouched. Test each new
+migration against a database at the previous version (see
+`tests/test_seed_privacy_and_results.py`).

@@ -104,7 +104,7 @@ class Matchmaking:
             "AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.owner=? AND b.target=q.profile_id) "
             "OR (b.target=? AND b.owner=q.profile_id)) "
             "AND NOT EXISTS(SELECT 1 FROM participants p JOIN matches m ON m.id=p.match_id "
-            "WHERE p.profile_id=q.profile_id AND json_extract(m.state_json,'$.phase')<>'ended')",
+            "WHERE p.profile_id=q.profile_id AND COALESCE(json_extract(m.state_json,'$.phase'),'')!='ended')",
             (profile,now-settings['heartbeat_timeout'],now-settings['search_timeout'],profile,profile))
         total=0
         for entry in rows:
@@ -120,7 +120,7 @@ class Matchmaking:
         row=self.store.db.execute('SELECT * FROM matchmaking_queue WHERE profile_id=?',(profile,)).fetchone()
         counts,total=self.waiting_stadium_summary(profile)
         playing={str(i):0 for i,name in enumerate(STADIUMS,1) if self.config['stadiums'][name]['enabled']}
-        for entry in self.store.db.execute("SELECT json_extract(m.state_json,'$.stadium') AS stadium, COUNT(DISTINCT p.profile_id) AS players FROM matches m JOIN participants p ON p.match_id=m.id JOIN presence pr ON pr.profile_id=p.profile_id WHERE json_extract(m.state_json,'$.phase') <> 'ended' AND pr.seen >= ? GROUP BY stadium",(time.time()-self.matchmaking_settings()['heartbeat_timeout'],)):
+        for entry in self.store.db.execute("SELECT json_extract(m.state_json,'$.stadium') AS stadium, COUNT(DISTINCT p.profile_id) AS players FROM matches m JOIN participants p ON p.match_id=m.id JOIN presence pr ON pr.profile_id=p.profile_id WHERE COALESCE(json_extract(m.state_json,'$.phase'),'')!='ended' AND pr.seen >= ? GROUP BY stadium",(time.time()-self.matchmaking_settings()['heartbeat_timeout'],)):
             if str(entry['stadium']) in playing: playing[str(entry['stadium'])]=entry['players']
         return {'status':'waiting' if row else 'idle', 'joined':row['joined'] if row else None,
                 'stadiums':json.loads(row['stadiums_json']) if row else [],
