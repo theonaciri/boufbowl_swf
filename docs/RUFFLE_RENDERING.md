@@ -1,10 +1,48 @@
-# Ruffle nightly rendering audit — 2026-10-31
+# Ruffle nightly rendering audit — 2026-12-20
 
-Bundled runtime: `0.8.0-nightly.2026.10.31`, previously October 13.
-[Official release](https://github.com/ruffle-rs/ruffle/releases/tag/nightly-2026-10-31).
+Bundled runtime: `0.9.0-nightly.2026.12.20`, previously October 31 (0.8.0).
+[Official release](https://github.com/ruffle-rs/ruffle/releases/tag/nightly-2026-12-20).
 The archive URL and verified SHA-256 are pinned in `vendor/ruffle/UPSTREAM.json`.
 
-## Comparison
+## Result: keep every workaround
+
+Standalone SWFs tested each upstream primitive on both nightlies. The real
+client was also compiled with the visual workarounds disabled, and compared.
+
+| Upstream primitive | December 20 | Workaround |
+| --- | --- | --- |
+| `scale9Grid` (own graphics and child shapes) | Stored, not applied | Keep all skin repairs |
+| `Matrix3D.pointAt` | Leaves the matrix unchanged | Keep explicit camera basis |
+| `GraphicsTrianglePath.uvtData`, `drawTriangles` | UV and perspective ignored | Keep subdivision |
+| `TextBlock.createTextLine` | Whole paragraph in one `TextLine` | Keep paragraph layout repair |
+| `recreateTextLine` width | **Fixed**: narrower width now rewraps | Layout repair still needed |
+| Class-level metadata in `describeType` | Omitted | Keep constructor names |
+
+With workarounds disabled, chat and panel skins distort, the 3D view is mostly
+black with a wrong camera, and chat paragraphs overlap by up to 73px (0.05px
+with the repair). Tabs, slider, gauge and message popup were not individually
+retested in widgets; they depend on the `scale9Grid` result above.
+
+With workarounds enabled, the menu and settled match-end screens match October 31.
+Other differences were animation timing and tooltips, which now fit their text.
+
+Upstream `952362ec` paces browser frames steadily on 60/120Hz displays. Under
+SwiftShader, undisturbed benchmark runs showed no measurable FPS regression;
+hardware rendering was not measured.
+
+The built site, proxied to an isolated backend, played a CPU match through
+placement, orders, 3D resolution and acknowledgement to turn 2. The benchmark
+also covered ten moving actors and brawl, throw and reception animations.
+
+Evidence and scripts: `.local/ruffle-nightly-audit/2026-12-20/` (not in Git).
+AIR SDK 51 emits ABC 47.16, which Ruffle rejects; `harness/abc46.py` converts it.
+
+## Previous audit — 2026-10-31
+
+Runtime then: `0.8.0-nightly.2026.10.31`, previously October 13.
+[Official release](https://github.com/ruffle-rs/ruffle/releases/tag/nightly-2026-10-31).
+
+### Comparison
 
 A disposable SWF toggled only the browser rendering workarounds. Compared:
 October 13 + patches, October 31 + patches, October 31 without the selected
@@ -39,7 +77,7 @@ emitted the real client `ResolutionDoneMessage`, received the next `FIELD_STATE`
 and finished at `MATCH_END`, without page errors. This fixture tests movement,
 not combat or every stadium.
 
-## Evidence and follow-up
+### Evidence and follow-up
 
 Disposable sources, SWFs, screenshots and JSON measurements are under
 `.local/ruffle-nightly-audit/`; they are deliberately excluded from Git.

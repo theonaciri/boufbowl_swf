@@ -1,6 +1,6 @@
 # Client performance
 
-Latest browser-runtime review: [October 31 nightly audit](RUFFLE_RENDERING.md).
+Latest browser-runtime review: [December 20 nightly audit](RUFFLE_RENDERING.md).
 Chat layout and scale9 artwork defects still reproduce without our workarounds.
 
 ## Web chat layout
@@ -75,6 +75,13 @@ Fixed native Flash32 debug probe retained a 90FPS target, rendered the CPU turn
 and sent `RESOLUTION_DONE`, reaching turn2. This verifies the constructor repair,
 not sustained90FPS or Android hardware. Android error overlay now distinguishes
 game runtime from synchronous startup failures.
+
+Rechecked 2026-12-20 with a standalone class of the same shape (static postfix
+increment in an instance field initializer, constructor parameters used after
+`super()`). FFDec 26.3.0, 26.6.0 and nightly 3768 emit byte-identical output:
+the initializer prologue still does `setlocal0`/`setlocal1` then `kill 1`/`kill 0`
+before `constructsuper`. Ruffle 0.8 and 0.9 nightlies throw Error1010 on every
+construction; the ASC2-compiled reference constructs correctly. The rule stands.
 
 ## Running cadence
 

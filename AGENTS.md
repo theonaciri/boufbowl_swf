@@ -15,8 +15,8 @@ Preserve unrelated edits; stage only task-specific files/hunks.
 - Missing override: selectively export the class with FFDec:
   `-selectclass '<fully.qualified.Class>' -export script <scratch> <swf>`.
   `-select` means frame ranges. Rename opaque locals only in touched methods.
-- Avoid side effects such as `counter++` in field initializers: FFDec26.3 can
-  clobber constructor registers. Assign IDs explicitly after `super()`; see
+- Avoid side effects such as `counter++` in field initializers: FFDec 26.3–26.6
+  clobbers constructor registers. Assign IDs explicitly after `super()`; see
   [performance findings](docs/PERFORMANCE.md).
 - Python/Bun backend owns outcomes; AS3 renders scenarios. Follow 3D issues through
   `backend/turn_adapter.py` → `ScriptBuilder` → actions/models/presenters.
