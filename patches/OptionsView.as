@@ -23,6 +23,9 @@ package com.ankamagames.boufbowl.client.options.view
    public class OptionsView extends OptionsUI
    {
       
+      private var _fanRow:Sprite;
+      private var _fanTick:Sprite;
+
       private var _volumeRow:Sprite;
       private var _fxVolume:Slider;
       private var _musicVolume:Slider;
@@ -63,6 +66,7 @@ package com.ankamagames.boufbowl.client.options.view
       {
          this._fxVolume.value = AbstractTracksController.fxVolume;
          this._musicVolume.value = AbstractTracksController.musicVolume;
+         this._fanTick.visible = SharedObject.getLocal("BoufbowlPreferences","/").data.fanArt === true;
          this.updateLanguageChoice();
          this.updateFrameRateChoice();
          this.layoutOptions();
@@ -89,6 +93,31 @@ package com.ankamagames.boufbowl.client.options.view
          this.initLanguageChoice();
          this.initFrameRateChoice();
          this.initVolumeSliders();
+         this._fanRow = new Sprite();
+         addChild(this._fanRow);
+         this._fanRow.buttonMode = true;
+         this._fanRow.graphics.beginFill(0xffffff);
+         this._fanRow.graphics.lineStyle(1,0x725d37);
+         this._fanRow.graphics.drawRoundRect(1,3,15,15,4);
+         this._fanRow.graphics.endFill();
+         this._fanTick = new Sprite();
+         this._fanTick.graphics.lineStyle(3,0x426b34);
+         this._fanTick.graphics.moveTo(4,10);
+         this._fanTick.graphics.lineTo(8,14);
+         this._fanTick.graphics.lineTo(14,6);
+         this._fanRow.addChild(this._fanTick);
+         var labels:Object = {fr:"Motifs de fans (après redémarrage)",en:"Fan designs (after restart)",es:"Diseños de fans (al reiniciar)",de:"Fan-Motive (nach Neustart)"};
+         this.languageText(this._fanRow,labels[this._translator.language] || labels.en,23,1,330);
+         this._fanRow.mouseChildren = false;
+         this._fanRow.addEventListener(MouseEvent.CLICK,this.toggleFanArt);
+      }
+
+      private function toggleFanArt(event:MouseEvent) : void
+      {
+         var saved:SharedObject = SharedObject.getLocal("BoufbowlPreferences","/");
+         this._fanTick.visible = !this._fanTick.visible;
+         saved.data.fanArt = this._fanTick.visible;
+         saved.flush();
       }
       
       private function initUI() : void
@@ -356,6 +385,9 @@ package com.ankamagames.boufbowl.client.options.view
          this._frameRateRow.x=soundContainer.x;
          this._frameRateRow.y=_loc5_+5;
          _loc5_+=65;
+         this._fanRow.x = soundContainer.x;
+         this._fanRow.y = _loc5_ + 5;
+         _loc5_ += 32;
          buttonsContainer.y = _loc5_;
          _loc5_ += buttonsContainer.height;
          optionsMainBackground.height = _loc5_ - optionsMainBackground.y;

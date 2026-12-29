@@ -10,6 +10,11 @@ package com.ankamagames.boufbowl.resolution.display.animation
    import com.ankamagames.tiphon.types.look.TiphonEntityLook;
    import com.ankamagames.xgaming.utils.display.Color3;
    import com.ankamagames.xgaming.utils.errors.IllegalArgumentError;
+   import flash.display.Shape;
+   import flash.display.Sprite;
+   import flash.geom.Rectangle;
+   import flash.net.SharedObject;
+   import flash.utils.getQualifiedClassName;
    import flash.errors.IllegalOperationError;
    import flash.events.Event;
    import flash.events.EventDispatcher;
@@ -142,6 +147,7 @@ package com.ankamagames.boufbowl.resolution.display.animation
       {
          if(this._sprite != null)
          {
+            this._sprite.removeEventListener(Event.ADDED,this.decorateArm,true);
             this._sprite.destroy();
          }
          if(this._provider != null)
@@ -157,6 +163,9 @@ package com.ankamagames.boufbowl.resolution.display.animation
          if(this._sprite == null)
          {
             this._sprite = new TiphonSprite(this._entityLook);
+            if((this.isUniqueCharacter || [11,12,32,42,61].indexOf(this._boufbowlerClass * 10 + this._gender) < 0)
+               && SharedObject.getLocal("BoufbowlPreferences","/").data.fanArt === true)
+               this._sprite.addEventListener(Event.ADDED,this.decorateArm,true);
          }
          if(this._provider == null)
          {
@@ -165,6 +174,64 @@ package com.ankamagames.boufbowl.resolution.display.animation
          return this._provider;
       }
       
+      // Draw in the arm's local coordinates so the existing rig drives the artwork.
+      private function decorateArm(event:Event) : void
+      {
+         var arm:Sprite = event.target as Sprite;
+         if(arm == null || !/^(avantBras|bras)[GD0-9]*_/.test(getQualifiedClassName(arm).split("::").pop())) return;
+         if(arm.getChildByName("fanArm") != null) return;
+         var bounds:Rectangle = arm.getBounds(arm);
+         if(bounds.width <= 0 || bounds.height <= 0) return;
+         var mark:Shape = new Shape();
+         mark.name = "fanArm";
+         mark.x = bounds.x + bounds.width * 0.5;
+         mark.y = bounds.y + bounds.height * 0.5;
+         var role:int = this._boufbowlerClass;
+         var palette:Array = [0x815b47,0x487792,0xc17a39,0x985480,0x935e31,0x357b74,0x9b3733,0x467ab3,0x435261,0x673e64,0x722438,0x54743b,0x433954,0xdac6a0,0x257982];
+         var ink:uint = uint(palette[role]);
+         if(role == 13)
+         {
+            for(var i:int = -2; i <= 2; i++)
+            {
+               mark.graphics.lineStyle(2,0x856b50);
+               mark.graphics.beginFill(i % 2 == 0 ? 0xfff1cc : 0xe7d2a8);
+               mark.graphics.drawRoundRect(-34,i*14-8,68,16,6);
+               mark.graphics.endFill();
+            }
+            mark.rotation = -9;
+         }
+         else if(role == 10)
+         {
+            mark.graphics.lineStyle(8,ink);
+            mark.graphics.moveTo(-26,-27);
+            mark.graphics.lineTo(20,-12);
+            mark.graphics.lineTo(-16,7);
+            mark.graphics.lineTo(24,28);
+            mark.graphics.moveTo(0,-18);
+            mark.graphics.lineTo(-5,-33);
+         }
+         else
+         {
+            mark.graphics.lineStyle(3,0x342c36);
+            mark.graphics.beginFill(ink);
+            mark.graphics.drawRoundRect(-37,-18,74,36,9);
+            mark.graphics.endFill();
+            mark.graphics.beginFill(0xffdf8c);
+            mark.graphics.drawCircle(0,0,10);
+            mark.graphics.endFill();
+         }
+         if(this.isUniqueCharacter)
+         {
+            mark.graphics.lineStyle(3,0x52382a);
+            mark.graphics.beginFill(0xffdc77);
+            mark.graphics.drawCircle(20,-19,9);
+            mark.graphics.endFill();
+         }
+         mark.scaleX = bounds.width / 100;
+         mark.scaleY = bounds.height / 100;
+         arm.addChild(mark);
+      }
+
       private function init(param1:int, param2:int, param3:uint, param4:Color3, param5:Color3, param6:Color3, param7:Color3, param8:String) : void
       {
          this._boufbowlerClass = param1;
