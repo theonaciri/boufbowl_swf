@@ -311,7 +311,7 @@ class AssetContributions:
     @staticmethod
     def flash_thumbnails(path,output,sprites):
         cache=Path.home()/'.cache/boufbowl-flash-tools'
-        jar=Path(os.environ.get('FFDEC_JAR',cache/'ffdec-26.3.0/ffdec.jar'))
+        jar=Path(os.environ.get('FFDEC_JAR',cache/'ffdec-26.6.0/ffdec.jar'))
         homes=list((cache/'jdk-17').glob('jdk-*'))
         home=Path(os.environ.get('BOUFBOWL_ASSET_JAVA_HOME',str(homes[0]) if homes else '/nonexistent'))
         if not jar.is_file() or not (home/'bin/java').is_file():return 0

@@ -155,7 +155,7 @@ import { assetUrl } from "./tools/website/asset-url.js";
         (state.group === "heroes"
           ? !!c.hero
           : !c.hero && c.gender === state.gender) &&
-        (!$("character-found-only").checked || c.body_available),
+        (!$("character-found-only").checked || c.body_available || c.body_generated),
     );
   }
   function chooseCharacter(id) {
@@ -176,7 +176,7 @@ import { assetUrl } from "./tools/website/asset-url.js";
       b.type = "button";
       b.setAttribute(
         "aria-label",
-        `${c.name}, ${c.gender === 1 ? "homme" : "femme"} : corps ${c.body_available ? "retrouvé" : "à retrouver"}`,
+        `${c.name}, ${c.gender === 1 ? "homme" : "femme"} : corps ${c.body_available ? "d’origine" : c.body_generated ? "généré" : "à retrouver"}`,
       );
       b.title = `${c.name} · ${c.gender === 1 ? "H" : "F"}`;
       b.setAttribute("aria-pressed", String(c.id === state.id));
@@ -188,7 +188,7 @@ import { assetUrl } from "./tools/website/asset-url.js";
       image.loading = "lazy";
       b.append(
         image,
-        el("span", null, "character-dot" + (c.body_available ? " found" : "")),
+        el("span", null, "character-dot" + (c.body_available ? " found" : c.body_generated ? " generated" : "")),
       );
       b.onclick = () => chooseCharacter(c.id);
       grid.append(b);
@@ -197,7 +197,7 @@ import { assetUrl } from "./tools/website/asset-url.js";
       grid.append(
         el(
           "p",
-          "Aucun corps d’origine retrouvé pour ce filtre. Les illustrations restent consultables en décochant la case.",
+          "Aucun corps jouable pour ce filtre. Les illustrations restent consultables en décochant la case.",
           "empty-picker",
         ),
       );
@@ -255,10 +255,15 @@ import { assetUrl } from "./tools/website/asset-url.js";
       option.disabled = !poses[option.value];
     $("character-body-state").textContent = c.body_available
       ? "Corps d’origine retrouvé"
-      : "Corps propre à retrouver";
-    document.querySelector(".facet-body").classList.toggle("is-missing", !c.body_available);
+      : c.body_generated
+        ? "Corps généré pour le projet"
+        : "Corps propre à retrouver";
+    document.querySelector(".facet-body").classList.toggle("is-missing", !c.body_available && !c.body_generated);
+    document.querySelector(".facet-body").classList.toggle("is-generated", c.body_generated);
     $("character-body-note").textContent = c.body_available
       ? `Les pièces vectorielles .swf du corps sont regroupées dans l’archive ${c.body_path.split("/").pop()}, retrouvée. La fidélité des mouvements reste à tester.`
+      : c.body_generated
+        ? `Ce corps a été généré à partir de la référence ci-dessus et des mouvements du jeu. Ce n’est pas le pantin original. Il est jouable en match ; l’original reste recherché.`
       : `À retrouver ou recréer : les pièces vectorielles .swf du corps de ${c.name} (${sex.toLowerCase()}) — tête, torse, bras, jambes et accessoires. Elles forment le pantin animé sur le terrain, regroupé dans une archive .swl. Pour l’instant, le jeu utilise un corps Crâ de secours.`;
     document.querySelector('#character-upload')?.remove();
     if (!c.body_available && window.AssetContributions) {
@@ -266,8 +271,8 @@ import { assetUrl } from "./tools/website/asset-url.js";
       $('character-body-note').after(button);
     }
     const source = $("character-body-source");
-    source.hidden = !c.body_available;
-    if (c.body_available) source.href = c.body_path;
+    source.hidden = !c.body_available && !c.body_generated;
+    if (!source.hidden) source.href = c.body_path;
     for (const b of document.querySelectorAll("[data-facet]"))
       b.setAttribute("aria-pressed", String(b.dataset.facet === state.facet));
     const facet =
@@ -275,9 +280,13 @@ import { assetUrl } from "./tools/website/asset-url.js";
         ? [
             c.body_available
               ? "Pièces du corps : retrouvées"
-              : "Pièces du corps : manquantes",
+              : c.body_generated
+                ? "Pièces du corps : générées"
+                : "Pièces du corps : manquantes",
             c.body_available
               ? "Le jeu de pièces de ce personnage existe dans les fichiers récupérés. Il faut encore vérifier les animations en match."
+              : c.body_generated
+                ? "La tête et la tenue ont été générées pour ce projet, sur le squelette et les animations du jeu. Elles ne proviennent pas des fichiers d’Ankama."
               : "À retrouver ou recréer en .swf : les pièces vectorielles du pantin Flash (tête, torse, bras, jambes, accessoires et variantes), utilisées pour animer le personnage sur le terrain et regroupées dans une archive .swl.",
           ]
         : state.facet === "colors"
@@ -648,10 +657,10 @@ import { assetUrl } from "./tools/website/asset-url.js";
         [2, "character-bodies-women"],
       ]) {
         $(id).textContent =
-          `${data.characters.filter((c) => !c.hero && c.gender === gender && c.body_available).length} / 14`;
+          `${data.characters.filter((c) => !c.hero && c.gender === gender && (c.body_available || c.body_generated)).length} / 14`;
       }
       $("inventory-note").textContent =
-        `Inventaire du ${new Date(data.inventory_date + "T12:00:00Z").toLocaleDateString("fr-FR")} · Fichiers retrouvés, remplacements provisoires et fidélité à vérifier sont distingués.`;
+        `Inventaire du ${new Date(data.inventory_date + "T12:00:00Z").toLocaleDateString("fr-FR")} · Fichiers retrouvés, créations générées, remplacements provisoires et fidélité à vérifier sont distingués.`;
       $("restoration-overview").replaceChildren(
         metric(
           summary.assets_found,
@@ -664,7 +673,8 @@ import { assetUrl } from "./tools/website/asset-url.js";
           summary.bodies_found,
           summary.bodies_expected,
           "Corps animés classiques retrouvés",
-          data.characters.filter((c) => !c.hero && c.body_available).map((c) => `${c.name} ${c.gender === 1 ? "H" : "F"}`).join(", ") + ".",
+          data.characters.filter((c) => !c.hero && c.body_available).map((c) => `${c.name} ${c.gender === 1 ? "H" : "F"}`).join(", ") +
+            `. ${summary.bodies_generated} autres variantes de classe et ${summary.legends_generated} légendes ont un corps généré, compté à part.`,
         ),
         metric(
           summary.geometry_found,

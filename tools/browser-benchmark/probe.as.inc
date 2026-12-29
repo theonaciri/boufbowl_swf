@@ -35,7 +35,7 @@
             benchmarkMotion = action == "motion";benchmarkMoved = {};benchmarkMotionCount = 0;benchmarkInitialPositions = benchmarkPositions();
             addEventListener(Event.ENTER_FRAME,benchmarkFrame);
          }
-         else
+         else if(action != "peek")
          {
             removeEventListener(Event.ENTER_FRAME,benchmarkFrame);benchmarkRecording = false;
          }
@@ -95,4 +95,59 @@
          benchmarkCutsceneDone = false;
          scene.uiController.playCutScene(scene.updateRealTime,key,true,ids,new Int64(11,0),false,scene,
             function():void { benchmarkCutsceneDone = true; });
+      }
+
+      // Rendering cost of the display list: heavy subtrees, blend modes, filters and masks.
+      private function benchmarkInspect(threshold:int = 60) : Array
+      {
+         var rows:Array = [];
+         benchmarkWalk(stage,"",0,threshold,rows);
+         return rows;
+      }
+
+      private function benchmarkWalk(object:DisplayObject, path:String, depth:int, threshold:int, rows:Array) : int
+      {
+         if(object == null || !object.visible || object.alpha == 0) return 0;
+         var name:String = getQualifiedClassName(object).split("::").pop();
+         path += "/" + name;
+         var leaves:int = 0;
+         var container:DisplayObjectContainer = object as DisplayObjectContainer;
+         var index:int = rows.length;
+         rows.push(null);
+         if(container != null)
+            for(var i:int = 0; i < container.numChildren; i++) leaves += benchmarkWalk(container.getChildAt(i),path,depth+1,threshold,rows);
+         else leaves = 1;
+         var filters:int = object.filters == null ? 0 : object.filters.length;
+         var special:Boolean = object.blendMode != "normal" || filters > 0 || object.cacheAsBitmap || object.mask != null;
+         if(special || leaves >= threshold)
+         {
+            var box:Object = object.getBounds(stage);
+            rows[index] = {path:path,depth:depth,leaves:leaves,blend:object.blendMode,filters:filters,cached:object.cacheAsBitmap,
+               masked:object.mask != null,alpha:object.alpha,box:[int(box.x),int(box.y),int(box.width),int(box.height)]};
+         }
+         return leaves;
+      }
+
+      // Try a change on every object of one class: hide, show, cache, uncache,
+      // or send it a mouse event such as "click".
+      private function benchmarkTune(name:String, action:String) : int
+      {
+         return benchmarkEach(stage,name,action);
+      }
+
+      private function benchmarkEach(object:DisplayObject, name:String, action:String) : int
+      {
+         var count:int = 0;
+         if(object == null) return 0;
+         if(getQualifiedClassName(object).split("::").pop() == name)
+         {
+            count++;
+            if(action == "hide" || action == "show") object.visible = action == "show";
+            else if(action == "cache" || action == "uncache") object.cacheAsBitmap = action == "cache";
+            else object.dispatchEvent(new MouseEvent(action,true));
+         }
+         var container:DisplayObjectContainer = object as DisplayObjectContainer;
+         if(container != null)
+            for(var i:int = 0; i < container.numChildren; i++) count += benchmarkEach(container.getChildAt(i),name,action);
+         return count;
       }

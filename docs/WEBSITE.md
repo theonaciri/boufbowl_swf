@@ -141,8 +141,14 @@ fresh checkout.
 | `build_restoration_data` | Resource availability inventory |
 | `build_site_videos` | Tutorial MP4s and AVIF poster from the preserved FLVs |
 | `export_home_cinematics` | 15 films, 18 distinct legends, AV1 MP4 |
-| `export_puppet_videos` | Five gameplay puppet loops, AV1 CRF 35 at 530 px high |
+| `export_puppet_videos` | Gameplay loops of the five original and 26 generated puppets, AV1 CRF 35 at 530 px high |
 | `build_website` | Minified Bun JavaScript bundle, bundled and inlined Bun CSS, stadium previews and transparent logo as AVIF, native portraits, grid icons, refreshed inventory/legal/download manifests, public delivery |
+
+The inventory keeps generated puppets apart: `body_available` only means a recovered
+original, `body_generated` a puppet listed in `resources/fan_puppets.json`. Generated
+bodies have the `generated` status, never count as found, and their original can
+still be proposed by visitors. The build of `play.html` also preloads Ruffle's
+WebAssembly; its address must stay without a version, or it downloads twice.
 
 Carousel films are 1015 × 595 in AV1 (CRF 35) at 60 FPS,
 preserving native 25 FPS pose timing from the 2560 × 1500 captures.

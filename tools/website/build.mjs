@@ -70,6 +70,16 @@ function pageMetadata(html, name, origin) {
   });
 }
 
+// Ruffle only asks for its WebAssembly once the script runs and the backend has
+// answered. Start this download, the largest one, together with the page.
+async function preloadRuntime(html, root) {
+  const files = await fs.readdir(path.join(root, "vendor/ruffle")).catch(() => []);
+  const runtime = files.find((file) => /^ruffle_web_bg\.\w+\.wasm$/.test(file));
+  if (!runtime) return html;
+  const link = `<link rel="preload" href="vendor/ruffle/${runtime}" as="fetch" type="application/wasm" crossorigin="anonymous" />`;
+  return html.replace("</head>", `  ${link}\n</head>`);
+}
+
 export async function buildSite({ root = ROOT, output = path.join(root, ".local/website/dist"), check = false } = {}) {
   root = await fs.realpath(path.resolve(root));
   output = await canonicalPath(path.resolve(output));
@@ -239,6 +249,8 @@ export async function buildSite({ root = ROOT, output = path.join(root, ".local/
         });
         return `srcset=${quote}${candidates.join(", ")}${quote}`;
       });
+      // Last: a version on this address would download the runtime twice.
+      if (name === "play.html") html = await preloadRuntime(html, root);
       await record(name, html);
       const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1] || "";
       const meta = [...head.matchAll(/<meta\b[^>]*>/gi)].map((match) => match[0]);

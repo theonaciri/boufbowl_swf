@@ -10,18 +10,25 @@ class RestorationInventoryTests(unittest.TestCase):
         data=audit()
         recovered={c['id'] for c in data['characters'] if c['body_available'] and not c['hero']}
         self.assertEqual(recovered,{'cra-1','cra-2','eniripsa-2','enutrof-2','iop-1'})
+        # Generated bodies are playable, and never counted as recovered originals.
+        generated={c['body_path'] for c in data['characters'] if c['body_generated']}
+        self.assertEqual(len(generated),26)
+        self.assertFalse(any(c['body_generated'] and c['body_available'] for c in data['characters']))
+        self.assertEqual({a['path'] for a in data['asset_status'] if a['status']=='generated'},generated)
+        self.assertFalse(any(a['available'] for a in data['asset_status'] if a['status']=='generated'))
+        self.assertEqual(data['summary']['bodies_generated']+data['summary']['legends_generated'],26)
         self.assertEqual(data['summary']['geometry_found'],1)
         self.assertEqual(len(data['asset_status']),data['summary']['assets_expected'])
         self.assertEqual(sum(a['available'] for a in data['asset_status']),data['summary']['assets_found'])
         self.assertEqual(data['summary']['assets_missing'],data['summary']['assets_expected']-data['summary']['assets_found'])
-        self.assertEqual(data['summary']['audio_low_quality'],3)
-        self.assertEqual(sum(a['status']=='restored_low_quality' for a in data['asset_status']),3)
+        self.assertEqual(data['summary']['audio_low_quality'],2)
+        self.assertEqual(sum(a['status']=='restored_low_quality' for a in data['asset_status']),2)
         self.assertEqual(data['summary']['completion_percent'],round(100*data['summary']['assets_found']/data['summary']['assets_expected'],1))
         self.assertEqual(data['summary']['assets_found'],sum(g['found'] for g in data['asset_groups']))
         self.assertEqual(data['summary']['assets_expected'],sum(g['expected'] for g in data['asset_groups']))
         self.assertEqual(next(g['expected'] for g in data['asset_groups'] if g['label'].startswith('Corps animés')),46)
         self.assertEqual({t['file'] for s in data['stadiums'] for t in s['tracks'] if t['restored_low_quality']},
-                         {f'music/music_resolution_loop_{i:02d}.mp3' for i in range(1,4)})
+                         {f'music/music_resolution_loop_{i:02d}.mp3' for i in range(2,4)})
         self.assertTrue(all(s['surface_available'] for s in data['stadiums']))
         self.assertTrue(all(not s['original_geometry_available'] for s in data['stadiums'] if s['id']!='FARMSTEAD'))
         self.assertEqual(next(c['name'] for c in data['characters'] if c['hero']==511),'Kabrok')

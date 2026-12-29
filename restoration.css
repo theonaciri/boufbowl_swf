@@ -275,6 +275,9 @@
   background: #b8ac91;
   border: 1px solid #ffffe9;
 }
+.character-class-grid button .character-dot.generated {
+  background: #4f86b0;
+}
 .character-class-grid button .character-dot.found {
   background: #79943e;
 }
@@ -591,6 +594,9 @@
 .facet-body.is-missing {
   background: #8b5728;
 }
+.facet-body.is-generated {
+  background: #3c6b90;
+}
 .facet-colors {
   background: #83538a;
 }
@@ -627,6 +633,9 @@
 }
 .key-found {
   background: #79913d;
+}
+.key-generated {
+  background: #4f86b0;
 }
 .key-replacement {
   background: #bf7b39;
@@ -1770,6 +1779,16 @@
   font-size: clamp(9px, 0.9vw, 11px);
   color: #687153;
 }
+.puppet-roster.generated .puppet-card {
+  justify-content: flex-start;
+}
+.puppet-gallery-heading.generated {
+  margin-top: 34px;
+}
+.puppet-roster.generated {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: stretch;
+}
 .puppet-motion-toggle {
   margin-top: 16px;
   font-size: 12px;
@@ -1782,6 +1801,9 @@
   .puppet-roster {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
+  }
+  .puppet-roster.generated {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .puppet-card {
     padding: 7px 5px 9px;

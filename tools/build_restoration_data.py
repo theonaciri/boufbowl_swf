@@ -41,6 +41,8 @@ def audit(root=ROOT):
     root=Path(root)
     portrait_path=root/'assets/site/restoration/portraits.json'
     portrait_manifest=json.loads(portrait_path.read_text()) if portrait_path.is_file() else {}
+    fan=root/'resources/fan_puppets.json'
+    generated=set(json.loads(fan.read_text())) if fan.is_file() else set()
     exists=lambda p:(root/p).is_file() and (root/p).stat().st_size>0 and (root/p).resolve().is_relative_to(root.resolve())
     sounds=json.loads((root/'resources/sound.json').read_text())
     stadium_config=json.loads((root/'resources/stadiums.json').read_text())['stadiums']
@@ -64,7 +66,8 @@ def audit(root=ROOT):
         poses={pose:'assets/site/restoration/'+identity+'-'+pose+'.webp' for pose in POSES}
         return {'id':identity,'class_id':cls,'class_name':CLASSES[cls-1],'name':name or CLASSES[cls-1],
             'gender':gender,'hero':hero,'icon':'assets/site/restoration/grid-icons/'+str(skin)+'.png',
-            'body_available':exists(body),'body_path':body,'poses':{k:v for k,v in poses.items() if exists(v)},
+            'body_available':exists(body) and str(skin) not in generated,
+            'body_generated':exists(body) and str(skin) in generated,'body_path':body,'poses':{k:v for k,v in poses.items() if exists(v)},
             'palette_status':'review','illustration_archive_available':exists('assets/artworks/cutscene-boufbowler-repository.swf')}
     characters=[character(f'{slug}-{gender}',i,gender) for i,slug in enumerate(SLUGS,1) for gender in (1,2)]
     catalog=json.loads((root/'resources/offline_characters.json').read_text())
@@ -92,7 +95,8 @@ def audit(root=ROOT):
         for pose in POSES:
             path='assets/site/restoration/'+c['id']+'-'+pose+'.webp'
             record(path, 'illustrations', exists(path))
-        record(c['body_path'], 'bodies', c['body_available'])
+        # A generated body is playable, but the original is still wanted.
+        record(c['body_path'], 'bodies', c['body_available'], 'generated' if c['body_generated'] else None)
     for stadium in stadiums:
         record(stadium['image'], 'surfaces', stadium['surface_available'])
         record(stadium['model_path'], 'geometry', stadium['original_geometry_available'],
@@ -102,7 +106,8 @@ def audit(root=ROOT):
                'restored_low_quality' if sound['restored_low_quality'] else None)
     asset_groups = [
         {'label':'Illustrations recensées', 'found':sum(len(c['poses']) for c in characters), 'expected':len(POSES)*len(characters)},
-        {'label':'Corps animés, légendes comprises', 'found':sum(c['body_available'] for c in characters), 'expected':len(characters)},
+        {'label':'Corps animés, légendes comprises', 'found':sum(c['body_available'] for c in characters), 'expected':len(characters),
+         'generated':sum(c['body_generated'] for c in characters)},
         {'label':'Fonds tactiques', 'found':sum(s['surface_available'] for s in stadiums), 'expected':len(stadiums)},
         {'label':'Décors 3D originaux', 'found':sum(s['original_geometry_available'] for s in stadiums), 'expected':len(stadiums)},
         {'label':'Audio, musiques comprises', 'found':sum(a['available'] for a in audio_files), 'expected':len(audio_files)},
@@ -124,7 +129,8 @@ def audit(root=ROOT):
                    'audio_low_quality':sum(a['restored_low_quality'] for a in audio_files),
                    'assets_found':sum(g['found'] for g in asset_groups),'assets_expected':sum(g['expected'] for g in asset_groups),
             'bodies_found':sum(c['body_available'] for c in characters if not c['hero']),
-            'bodies_expected':28,'geometry_found':sum(s['original_geometry_available'] for s in stadiums),
+            'bodies_expected':28,'bodies_generated':sum(c['body_generated'] for c in characters if not c['hero']),
+            'legends_generated':sum(c['body_generated'] for c in characters if c['hero']),'geometry_found':sum(s['original_geometry_available'] for s in stadiums),
             'geometry_expected':len(stadiums),'audio_found':sum(a['available'] for a in audio_files),'audio_expected':len(audio_files)}}
 
 def main():

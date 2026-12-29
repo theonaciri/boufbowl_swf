@@ -17,6 +17,41 @@ Native clients retain their original per-cell caches without a parent cache.
 Child changes invalidate the browser's parent cache. The cache covers cells only;
 players, ball and order arrows remain in separate layers.
 
+`--cast mixed` replaces the ten Iops with ten different players, legends included.
+`--skins <dir>` serves other skin libraries, to compare two builds of the puppets.
+
+## Canvas copies — December 2026
+
+SwiftShader frame rates are noisy, so count the work given to WebGL per frame:
+`drawElements` calls and `blitFramebuffer` copies of the whole canvas. Ruffle ends
+its render pass and copies the canvas several times for every object with a
+"multiply", "overlay" or similar blend mode, whatever its size. "add" is free.
+
+Same client with and without `ClientRuntime.isolateBlend`, 638×373, HIGH quality,
+ten different players:
+
+| Scene | Copies per frame | Software frame rate |
+| --- | ---: | ---: |
+| Orders | 46 → 31 | 5.0 → 5.8 |
+| 3D | 17 → 2 | 10.0 → 15.5 |
+
+The five colour marks of the chat caused fifteen copies in every scene. They are now
+blended once, in the cached bitmap of their panel. The menu goes from 18 copies per
+frame to 1.8, together with the cached team drawing (`WelcomeView`).
+Clicking a channel still updates it; screenshots match except faint tints.
+
+The remaining copies of the orders screen come from six "overlay" icons and the
+order cube. Caching their parents removes them, but the fire and earth icons vanish
+in Ruffle 2026-12-29: rejected. Try again after a Ruffle update.
+
+Generated puppets store each stack of colours as one shape. With one shape per
+colour, the 3D scene took about 1,350 draw calls per frame instead of 680.
+
+Two probe callbacks help to find such costs: `benchmarkInspect(threshold)` lists
+blend modes, filters, caches and heavy subtrees; `benchmarkTune(class, action)`
+hides, caches or clicks every object of a class. Caches and entry animations change
+the cost of the menu over time: compare the same moment of two separate runs.
+
 ## Workload and interpretation
 
 The command compiles cached diagnostic SWFs under `.local/client-probes`, then

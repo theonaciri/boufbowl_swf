@@ -166,6 +166,8 @@ package com.ankamagames.boufbowl.client.matchmaking.view
       {
          this._clubIllustration.update(this._boufbowlers.toArray());
          illustrationHolder.addChild(this._clubIllustration);
+         // Ten detailed drawings which never move: one image for the browser.
+         this._clubIllustration.cacheAsBitmap = com.ankamagames.boufbowl.BoufbowlClient.ruffleRuntime;
          illustrationHolder.scaleX = illustrationHolder.scaleY = 0.85;
       }
       

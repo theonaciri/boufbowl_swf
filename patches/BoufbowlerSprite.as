@@ -24,6 +24,10 @@ package com.ankamagames.boufbowl.resolution.display.animation
       
       public static const ANIMATION_PROVIDER_CHANGED:String = "com.ankamagames.boufbowl.resolution.display.animation.BoufbowlerSprite.ANIMATION_PROVIDER_CHANGED";
       
+      // Skins found in assets/sprites/skins, original or drawn for this project.
+      // The others fall back to the Cra of the same gender.
+      private static const PUPPETS:Array = [11,12,21,22,31,32,41,42,51,52,61,62,71,72,81,82,92,101,102,111,112,121,122,131,132,501,505,506,509,511,516];
+      
       private static const LOOK_PATTERN:RegExp = /\{(.+)\|(.*)\|(.*)\}/i;
       
       private static const INDEXED_COLOR_PATTERN:RegExp = /(.+)=#(.+)/i;
@@ -163,7 +167,7 @@ package com.ankamagames.boufbowl.resolution.display.animation
          if(this._sprite == null)
          {
             this._sprite = new TiphonSprite(this._entityLook);
-            if((this.isUniqueCharacter || [11,12,32,42,61].indexOf(this._boufbowlerClass * 10 + this._gender) < 0)
+            if(PUPPETS.indexOf(this.puppet) < 0
                && SharedObject.getLocal("BoufbowlPreferences","/").data.fanArt === true)
                this._sprite.addEventListener(Event.ADDED,this.decorateArm,true);
          }
@@ -247,10 +251,13 @@ package com.ankamagames.boufbowl.resolution.display.animation
          var skins:Vector.<uint> = this._entityLook.getSkins();
          if(skins != null)
          {
+            var legend:Boolean = this.isUniqueCharacter && PUPPETS.indexOf(this.puppet) >= 0;
             this._entityLook.resetSkins();
             for each(var skin:uint in skins)
             {
-               if([0,1,2,11,12,32,42,61].indexOf(skin) < 0)
+               // A complete legend replaces the skin of its class.
+               if(skin > 2 && skin < 501 && legend) continue;
+               if(skin > 2 && PUPPETS.indexOf(skin) < 0)
                {
                   if(skin >= 501) continue;
                   skin = this._gender == 2 ? 12 : 11;
@@ -260,6 +267,12 @@ package com.ankamagames.boufbowl.resolution.display.animation
          }
       }
       
+      // Legends have a complete skin of their own, without the one of their class.
+      private function get puppet() : int
+      {
+         return this.isUniqueCharacter ? int(this._uniqueCharacter) : this._boufbowlerClass * 10 + this._gender;
+      }
+
       private function buildEntity() : String
       {
          var _loc4_:Color3 = null;
@@ -267,17 +280,10 @@ package com.ankamagames.boufbowl.resolution.display.animation
          var _loc1_:String = "{0|0,";
          _loc1_ += this._gender.toString();
          _loc1_ += ",";
-         var requestedSkin:int = parseInt(this._boufbowlerClass.toString() + this._gender.toString());
-         var available:Array = [11,12,32,42,61];
-         var heroAvailable:Boolean = false;
-         var renderSkin:int = requestedSkin;
-         if(this.isUniqueCharacter && !heroAvailable || available.indexOf(requestedSkin) < 0)
+         var renderSkin:int = this.puppet;
+         if(PUPPETS.indexOf(renderSkin) < 0)
             renderSkin = this._gender == 2 ? 12 : 11;
          _loc1_ += renderSkin.toString();
-         if(this.isUniqueCharacter && heroAvailable)
-         {
-            _loc1_ += "," + this.uniqueCharacter;
-         }
          _loc1_ += "|";
          var _loc2_:Boolean = true;
          var _loc3_:IMapIterator = this._colors.getMapIterator();

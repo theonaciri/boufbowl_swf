@@ -10,9 +10,9 @@ import tempfile
 import urllib.request
 import zipfile
 
-FFDEC_VERSION = '26.3.0'
+FFDEC_VERSION = '26.6.0'
 FFDEC_URL = f'https://github.com/jindrapetrik/jpexs-decompiler/releases/download/version{FFDEC_VERSION}/ffdec_{FFDEC_VERSION}.zip'
-FFDEC_SHA256 = '35f4930eb7c380afe66f2117f90b006deac0631473ad7500bb39c78f68645ecd'
+FFDEC_SHA256 = '91ca988d223ba111e0c73b70b2c4929e1d042083cae9c5be13bf605c5f5c2615'
 CACHE = Path(os.environ.get('XDG_CACHE_HOME', Path.home()/'.cache'))/'boufbowl-flash-tools'
 
 

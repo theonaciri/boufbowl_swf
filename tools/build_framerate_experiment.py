@@ -22,7 +22,7 @@ def cached_tool(name: str) -> Path | None:
     cache = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache"))
     candidates = {
         "ffdec": [
-            cache / "boufbowl-flash-tools/ffdec-26.3.0/ffdec.jar",
+            cache / "boufbowl-flash-tools/ffdec-26.6.0/ffdec.jar",
             cache / "boufbowl-flash-tools/ffdec/ffdec.jar",
         ],
         "java": [cache / "boufbowl-flash-tools/jdk-17/jdk-17.0.20.1+1/bin/java"],

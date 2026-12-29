@@ -1,6 +1,6 @@
 # Inspect, export, and patch the binary
 
-Use JDK 17 and FFDec 26.3.0 with the [build environment](BUILD.md#tools-and-inputs).
+Use JDK 17 and FFDec 26.6.0 with the [build environment](BUILD.md#tools-and-inputs).
 The SWF holds AS3 logic, UI, and embedded artwork. External animation, sound,
 stadium, and video libraries also live under `assets/`.
 

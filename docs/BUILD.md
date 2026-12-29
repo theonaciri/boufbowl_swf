@@ -57,8 +57,8 @@ support `--qcolor`. Distribution packages on current systems normally provide th
 
 **Do not set `FFDEC_JAR` unless you want a custom FFDec installation.** The build
 finds Java 17+ and FFDec automatically. If FFDec is absent, it downloads version
-26.3.0 from its official GitHub release, verifies the pinned SHA-256, and caches it
-under `${XDG_CACHE_HOME:-$HOME/.cache}/boufbowl-flash-tools/ffdec-26.3.0`.
+26.6.0 from its official GitHub release, verifies the pinned SHA-256, and caches it
+under `${XDG_CACHE_HOME:-$HOME/.cache}/boufbowl-flash-tools/ffdec-26.6.0`.
 
 The required game input is already tracked:
 `bin/base/boufbowl-client-1.9.6.swf`, SHA-256

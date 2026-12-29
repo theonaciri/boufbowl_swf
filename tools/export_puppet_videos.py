@@ -1,4 +1,4 @@
-"""Export five native Tiphon character animations as 530 px, 30 fps website loops."""
+"""Export native Tiphon character animations as 530 px, 30 fps website loops."""
 import argparse
 import hashlib
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -22,6 +22,33 @@ ANIMATIONS = [
     ('enutrof-2', 'AnimStatiqueTerre', 'Préparation · Terre'),
     ('eniripsa-2', 'AnimEsquive', 'Esquive'),
     ('iop-1', 'AnimLancer', 'Lancer'),
+    # Generated for this project, from the references of the game.
+    ('ecaflip-1', 'AnimCourseNormale', 'Course'),
+    ('ecaflip-2', 'AnimStatiqueFeuV2', 'Préparation · Feu'),
+    ('eniripsa-1', 'AnimEsquive', 'Esquive'),
+    ('enutrof-1', 'AnimLancer', 'Lancer'),
+    ('feca-1', 'AnimStatiqueEau', 'Préparation · Eau'),
+    ('feca-2', 'AnimReception', 'Réception'),
+    ('iop-2', 'AnimStatiqueAir', 'Préparation · Air'),
+    ('osamodas-1', 'AnimTacleOk', 'Tacle'),
+    ('osamodas-2', 'AnimStatiqueTerre', 'Préparation · Terre'),
+    ('pandawa-1', 'AnimRamassageCourseD', 'Ramassage'),
+    ('pandawa-2', 'AnimCourseNormale', 'Course'),
+    ('roublard-2', 'AnimStatiqueFeuV2', 'Préparation · Feu'),
+    ('sacrieur-1', 'AnimEsquive', 'Esquive'),
+    ('sacrieur-2', 'AnimLancer', 'Lancer'),
+    ('sadida-1', 'AnimStatiqueEau', 'Préparation · Eau'),
+    ('sadida-2', 'AnimReception', 'Réception'),
+    ('sram-1', 'AnimStatiqueAir', 'Préparation · Air'),
+    ('sram-2', 'AnimTacleOk', 'Tacle'),
+    ('xelor-1', 'AnimStatiqueTerre', 'Préparation · Terre'),
+    ('xelor-2', 'AnimRamassageCourseD', 'Ramassage'),
+    ('hero-501', 'AnimCourseNormale', 'Course'),
+    ('hero-505', 'AnimStatiqueFeuV2', 'Préparation · Feu'),
+    ('hero-506', 'AnimEsquive', 'Esquive'),
+    ('hero-509', 'AnimLancer', 'Lancer'),
+    ('hero-511', 'AnimStatiqueEau', 'Préparation · Eau'),
+    ('hero-516', 'AnimReception', 'Réception'),
 ]
 OUTPUT_FPS = 30
 
@@ -47,7 +74,7 @@ def main():
         if args.character and character not in args.character:
             continue
         palette = next(t for t in plans if t['character']==character)
-        tasks.append({**{k: palette[k] for k in ('character','cls','gender','colors')},
+        tasks.append({**{k: palette[k] for k in ('character','cls','gender','hero','colors')},
                       'animation':animation, 'label':label, 'id':character+'-'+animation.lower()})
     dependencies = renderer_fingerprint(ROOT, ['tools/site_puppet_capture.as.inc', 'tools/website/puppet-videos.mjs'])
     manifest_path = output/'videos.json'

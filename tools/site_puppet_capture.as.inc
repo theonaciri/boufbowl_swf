@@ -16,12 +16,12 @@
             }
             return null;
          };
-         flash.external.ExternalInterface.addCallback("puppetCreate",function(cls:int,gender:int,animation:String,hair:uint,skin:uint,eyes:uint):String {
+         flash.external.ExternalInterface.addCallback("puppetCreate",function(cls:int,gender:int,animation:String,hair:uint,skin:uint,eyes:uint,hero:int=0):String {
             try {
                if(puppetProxy.state!=3)return "LOADING";
                if(puppetModel!=null)puppetModel.release();
                while(puppetStage.numChildren>0)puppetStage.removeChildAt(puppetStage.numChildren-1);
-               puppetModel=new com.ankamagames.boufbowl.resolution.display.animation.BoufbowlerSprite(cls,gender,0,Color3.fromRgbUInt(hair),Color3.fromRgbUInt(eyes),Color3.fromRgbUInt(skin),Color3.fromRgbUInt(0xb51e27));
+               puppetModel=new com.ankamagames.boufbowl.resolution.display.animation.BoufbowlerSprite(cls,gender,hero,Color3.fromRgbUInt(hair),Color3.fromRgbUInt(eyes),Color3.fromRgbUInt(skin),Color3.fromRgbUInt(0xb51e27));
                puppetProvider=puppetModel.getAnimationProvider();
                puppetProvider.setAnimationAndAngle(new com.ankamagames.boufbowl.resolution.display.animation.AnimationKey(animation),60);
                puppetDisplay=puppetProvider.currentAnimation;

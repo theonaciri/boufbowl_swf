@@ -25,7 +25,7 @@ try {
    await page.waitForFunction(task=>{
      try {
        const result=window.puppetPlayer.ruffle().callExternalInterface('puppetCreate',task.cls,task.gender,task.animation,
-           parseInt(task.colors.hair,16),parseInt(task.colors.skin,16),parseInt(task.colors.eyes,16));
+           parseInt(task.colors.hair,16),parseInt(task.colors.skin,16),parseInt(task.colors.eyes,16),task.hero||0);
        if(String(result).startsWith('ERROR:'))throw Error(result);
        return result==='READY';
      }catch(e){if(String(e).includes('ERROR:'))throw e;return false;}

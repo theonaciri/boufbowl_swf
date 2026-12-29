@@ -10,11 +10,29 @@
          ruffleRuntime = allowBrowser && loaderInfo.parameters.clientRuntime == "ruffle";
          if(ruffleRuntime && flash.external.ExternalInterface.available)
             flash.external.ExternalInterface.addCallback("setMeasurementActive",setMeasurementActive);
+         if(ruffleRuntime && stage != null)
+            stage.addEventListener(Event.ADDED_TO_STAGE,isolateBlend,true);
          if(ruffleRuntime && loaderInfo.parameters.webFps != null)
          {
             var requested:Number = Number(loaderInfo.parameters.webFps);
             if(requested >= 25 && requested <= 240) browserFrameRate = requested;
          }
+      }
+
+      // Ruffle copies the whole canvas several times for each "multiply" object, on
+      // every frame, however small it is. The five colour marks of the chat stay on
+      // screen in every scene: blend them once, in the bitmap of their small panel.
+      // The panel holds what is below them: a cache around one button only makes
+      // the disabled channels paler. Do not extend this to the order panel, whose
+      // "overlay" icons vanish in a cached parent (nightly 2026-12-29).
+      private function isolateBlend(event:Event) : void
+      {
+         var object:flash.display.DisplayObject = event.target as flash.display.DisplayObject;
+         if(!(object is com.ankamagames.xgaming.client.components.SquaredColorableZone) || object.blendMode != "multiply") return;
+         var panel:flash.display.DisplayObjectContainer = object.parent;
+         while(panel != null && panel.parent != null && panel.parent != stage && panel.parent.width <= 110 && panel.parent.height <= 110)
+            panel = panel.parent;
+         if(panel != null) panel.cacheAsBitmap = true;
       }
 
       // Pure authored-canvas transform. Android retains its own pinch policy.

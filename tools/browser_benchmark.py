@@ -14,8 +14,18 @@ from tools.build_mock_fixture import build_fixture
 from tools.flash_protocol import Codec
 
 
-def create_fixture():
+# Ten different players: every one loads its own skin, as in an ordinary match.
+MIXED = [(6, 2, 0), (7, 2, 0), (11, 1, 0), (8, 2, 0), (3, 1, 0), (12, 2, 0), (5, 1, 0), (10, 1, 501), (6, 1, 505), (11, 2, 506)]
+
+
+def create_fixture(cast='iop'):
     fixture = build_fixture()
+    if cast == 'mixed':
+        match = fixture['steps'][0]['decoded']
+        players = [*match['leftRoster']['characters'][:5], *match['rightRoster']['characters'][:5]]
+        for player, (cls, gender, hero) in zip(players, MIXED, strict=True):
+            player.update(boufbowlerClass=cls, gender=gender, **({'uniqueCharacter': hero} if hero else {}))
+        fixture['steps'][0]['hex'] = Codec().envelope('MATCH_INFORMATION', match).hex()
     # All ten actors run the same deterministic zigzag for forty game seconds.
     scenario = fixture['steps'][2]['decoded']
     for track in scenario['boufbowlerTracks']:
@@ -36,12 +46,12 @@ def create_fixture():
     return fixture
 
 
-def build():
+def build(cast='iop'):
     if not (ROOT / 'bin/boufbowl-client-1.9.6.swf').is_file():
         raise SystemExit('Build the game first: bun run build')
     output = ROOT / '.local/browser-benchmark'
     output.mkdir(parents=True, exist_ok=True)
-    fixture = create_fixture()
+    fixture = create_fixture(cast)
     data = json.dumps(fixture, sort_keys=True).encode()
     (output / 'fixture.json').write_bytes(data)
 
@@ -62,6 +72,8 @@ def build():
             return {scale:_wheelGameView.scaleX,x:_wheelGameView.x,y:_wheelGameView.y};
          });
          flash.external.ExternalInterface.addCallback("benchmarkSample",benchmarkSample);
+         flash.external.ExternalInterface.addCallback("benchmarkInspect",benchmarkInspect);
+         flash.external.ExternalInterface.addCallback("benchmarkTune",benchmarkTune);
          flash.external.ExternalInterface.addCallback("benchmarkPositions",benchmarkPositions);
          flash.external.ExternalInterface.addCallback("benchmarkState",benchmarkState);
          flash.external.ExternalInterface.addCallback("benchmarkStart",StartUpApplicationCommand.benchmarkStart);
@@ -114,7 +126,7 @@ def build():
                 'client_sha256': hashlib.sha256(client.read_bytes()).hexdigest(),
                 'ruffle': json.loads((ROOT / 'vendor/ruffle/package.json').read_text())['version'],
                 'reference_client_sha256': hashlib.sha256(reference.read_bytes()).hexdigest(),
-                'actors': 10, 'stadium': 'Cania', 'turn_ticks': 800}
+                'actors': 10, 'cast': cast, 'stadium': 'Cania', 'turn_ticks': 800}
     (output / 'manifest.json').write_text(json.dumps(manifest))
     return client, output, reused, reference
 
@@ -124,10 +136,12 @@ def main():
     parser.add_argument('--port', type=int, default=9927)
     parser.add_argument('--host', default='127.0.0.1')
     parser.add_argument('--build-only', action='store_true')
+    parser.add_argument('--cast', choices=('iop', 'mixed'), default='iop', help='Ten identical Iops, or ten different players')
+    parser.add_argument('--skins', type=Path, help='Serve these skin libraries in place of the game ones, for a comparison')
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
         parser.error('port must be between1 and65535')
-    client, output, reused, reference = build()
+    client, output, reused, reference = build(args.cast)
     print(json.dumps({'client': str(client), 'reused': reused}), flush=True)
     if args.build_only:
         return
@@ -146,6 +160,13 @@ def main():
                      '/benchmark-manifest.json': output / 'manifest.json'}
             if route not in files:
                 filename = (ROOT / route.lstrip('/')).resolve()
+                skin = args.skins and route.startswith('/assets/sprites/skins/') and args.skins / filename.name
+                if skin and skin.is_file():
+                    self.send_response(200)
+                    self.send_header('Content-Length', str(skin.stat().st_size))
+                    self.end_headers()
+                    self.wfile.write(skin.read_bytes())
+                    return
                 allowed = [ROOT / 'assets', ROOT / 'resources', ROOT / 'vendor/ruffle', ROOT / 'tools/browser-benchmark']
                 if not any(filename.is_relative_to(directory) for directory in allowed) or not filename.is_file():
                     self.send_error(404)

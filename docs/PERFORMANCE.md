@@ -1,6 +1,8 @@
 # Client performance
 
 Latest browser-runtime review: [December 20 nightly audit](RUFFLE_RENDERING.md).
+Latest browser gain: [canvas copies](BROWSER_BENCHMARK.md#canvas-copies--december-2026),
+17 → 2 per frame in 3D. The game page also preloads Ruffle's WebAssembly.
 Chat layout and scale9 artwork defects still reproduce without our workarounds.
 
 ## Web chat layout

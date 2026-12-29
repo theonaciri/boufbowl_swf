@@ -1,6 +1,12 @@
 # Ruffle nightly rendering audit — 2026-12-20
 
-Bundled runtime: `0.9.0-nightly.2026.12.20`, previously October 31 (0.8.0).
+Update 2026-12-29: the bundled runtime is now `0.9.0-nightly.2026.12.29`. The built
+site, connected to an isolated backend, played a CPU match through placement, orders,
+3D resolution and acknowledgement to turn 2, with every workaround kept. The
+primitives below were not tested again. New finding: some "overlay" children vanish
+inside a `cacheAsBitmap` parent; see [canvas copies](BROWSER_BENCHMARK.md).
+
+Runtime then: `0.9.0-nightly.2026.12.20`, previously October 31 (0.8.0).
 [Official release](https://github.com/ruffle-rs/ruffle/releases/tag/nightly-2026-12-20).
 The archive URL and verified SHA-256 are pinned in `vendor/ruffle/UPSTREAM.json`.
 

@@ -120,7 +120,7 @@ class AssetContributionTests(unittest.TestCase):
         self.assertEqual(self.manager.db.execute("SELECT action FROM decisions ORDER BY id DESC LIMIT 1").fetchone()[0],'archive')
         with self.assertRaises(ServiceError):self.manager.original(identity)
     def test_standalone_element_swf_has_static_main_frame_preview(self):
-        if not (Path.home()/'.cache/boufbowl-flash-tools/ffdec-26.3.0/ffdec.jar').is_file():self.skipTest('FFDec unavailable')
+        if not (Path.home()/'.cache/boufbowl-flash-tools/ffdec-26.6.0/ffdec.jar').is_file():self.skipTest('FFDec unavailable')
         folder=Path(self.temp.name)/'standalone';folder.mkdir();path=folder/'source.swf'
         bits='01100'+''.join(format(n,'012b') for n in (0,2000,0,2000));bits+='0'*(-len(bits)%8)
         rect=int(bits,2).to_bytes(len(bits)//8,'big')
@@ -135,7 +135,7 @@ class AssetContributionTests(unittest.TestCase):
         metadata=self.manager.validate(path,folder,'assets/sprites/skins/61.swl')
         self.assertEqual(metadata['kind'],'flash');self.assertTrue(metadata['symbols'])
         self.assertGreater(metadata['tags'][39],0)
-        if (Path.home()/'.cache/boufbowl-flash-tools/ffdec-26.3.0/ffdec.jar').is_file():
+        if (Path.home()/'.cache/boufbowl-flash-tools/ffdec-26.6.0/ffdec.jar').is_file():
             self.assertGreater(metadata['thumbnails'],0)
     def test_malformed_or_infected_file_never_becomes_reviewable(self):
         identity,path,_=self.receive(b'<html>not a PNG</html>');self.manager.process(identity)
