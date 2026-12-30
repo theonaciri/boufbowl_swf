@@ -16,6 +16,7 @@ from .tint import Tint
 HERE = Path(__file__).parent
 ROOT = HERE.parents[1]
 SKINS = ROOT / "assets/sprites/skins"
+RETOUCHES = HERE / "retouches"
 # Players drawn for this project. The website and the tests read this list.
 MANIFEST = ROOT / "resources/fan_puppets.json"
 ACTORS = {
@@ -40,7 +41,7 @@ def linked(names):
     return pickle.loads(path.read_bytes())
 
 
-def package(id):
+def artwork(id):
     """Library of one player: head in every angle, then the parts of its class."""
     actor = player(id)
     tint = Tint(id)
@@ -57,12 +58,11 @@ def package(id):
         # Hair belongs to the head symbols, except from behind.
         return []
 
-    names = (*heads, *limbs)
-    raw = sw.package(names, draw, lambda extra: linked((*names, *extra)))
+    cache = {}
+    parts = {name: draw(name, cache) for name in (*heads, *limbs)}
     colors = tint.palette()
     return (
-        id,
-        raw,
+        parts,
         {
             "name": ACTORS[id],
             "gender": 2 if actor.female else 1,
@@ -71,6 +71,22 @@ def package(id):
             "skin": colors.get("skin", actor.skin()),
         },
     )
+
+
+def encode(parts):
+    return sw.package(
+        parts, lambda name, cache: parts[name], lambda extra: linked((*parts, *extra))
+    )
+
+
+def package(id):
+    parts, info = artwork(id)
+    sheet = RETOUCHES / f"{id}.svg"
+    if sheet.exists():
+        from .faces import apply
+
+        apply(sheet, sheet.read_bytes(), id, parts)
+    return id, encode(parts), info
 
 
 def make(selected=(), jobs=4):

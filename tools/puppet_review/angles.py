@@ -186,6 +186,15 @@ def eyes(id, name, view):
         for i in symbol(lib, name)
         if i["tint"] != SKIN and i["fill"] not in ("808080", "54514a")
     ]
+    # The Cra F keeps an untinted copy of her iris under the tinted one.
+    if any(i["fill"] == "cccccc" and i["tint"] != EYES for i in items):
+        items = [
+            i
+            for i in items
+            if i["tint"] == EYES
+            or i["fill"] != "cccccc"
+            and (i["fill"], i["line"]) != ("", "0000004d")
+        ]
     if limit := face.get("hood"):
         # Under the hood: the eyes, and the mouth below its edge.
         items = [

@@ -66,3 +66,36 @@ python3 -m tools.puppet_review.grid_video      # animations.mp4 et animations.cs
 après un changement. Le fichier `directions.json` fixe le cadrage commun.
 En match, `python3 -m tools.browser_benchmark --cast mixed` fait courir dix
 personnages différents en 3D.
+
+## Retoucher les visages dans Inkscape
+
+Dans l’environnement Python de construction, ajouter `defusedxml` et
+`resvg-py`. Depuis la racine du dépôt, exporter un ou plusieurs numéros
+séparés par des espaces. La commande refuse d’écraser une planche existante.
+
+```sh
+python3 -m tools.puppet_review.faces export 62
+```
+
+Ouvrir `.local/retouche/planches/62.svg` dans Inkscape. Dans **Calques et objets**,
+choisir le visage puis la pièce. Modifier l’original pour corriger ses clones
+ensemble. Pour une seule expression, sélectionner le clone et le délier
+(**Maj+Alt+D**). On peut déplacer, ajouter, supprimer et réordonner les tracés.
+Pour déplacer une pièce avec ses clones, régler d’abord **Préférences >
+Comportement > Clones** sur le déplacement en parallèle. Par défaut, Inkscape
+laisse les clones en place quand on déplace un calque entier, mais pas quand on
+déplace ses tracés.
+Les calques « teinte » suivent les couleurs du joueur. Y reprendre une teinte
+existante à la pipette. Garder les calques des visages, les repères et le nom du
+fichier. Utiliser des aplats, sans dégradé, texte, image, filtre, masque ni
+découpe. Enregistrer en **SVG Inkscape**.
+
+```sh
+python3 -m tools.puppet_review.faces import
+```
+
+Cette commande traite tous les SVG du dossier, remplace chaque bibliothèque
+validée et produit `.local/retouche/comparaisons/62-avant-apres.png`. Conserver
+dans Git les planches importées de `tools/puppet_review/retouches/`. La prochaine
+génération réutilise tous les visages de chaque planche et prévient si le dessin
+de départ a changé. Un nouvel export reprend la dernière planche importée.
