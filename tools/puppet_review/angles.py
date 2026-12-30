@@ -6,7 +6,6 @@ native heads, so the timelines of the game animate them unchanged.
 """
 
 import hashlib
-import pickle
 from pathlib import Path
 
 import cv2
@@ -14,6 +13,7 @@ import numpy as np
 
 from . import shapes as sw
 from .hair import BUILT
+from .measured import cached
 from .native import SHAPES, dim, grouped, placed
 from .tint import EYES, HAIR, SKIN, TONES
 from .trace import Z, curves, disc, flatten
@@ -253,17 +253,16 @@ def hair(id, view, tint, folder, part):
         Path(__file__).with_name(f"{f}.py").read_bytes()
         for f in ("angles", "hair", "volume", "trace", "tint")
     )
-    path = folder / f"hair-{id}-{view}{part}-{hashlib.md5(code).hexdigest()[:10]}.pkl"
-    if not path.exists():
-        folder.mkdir(parents=True, exist_ok=True)
+    name = f"hair-{id}-{view}{part}-{hashlib.md5(code).hexdigest()[:10]}.pkl"
+
+    def make():
         solids = BUILT[id]()
         if part:
             solids = [s for s in solids if beard(s) == (part == "beard")]
         d = drawing(solids, ANGLES[view], skull=silhouette(id, view))
-        path.write_bytes(
-            pickle.dumps([tuple(p) for p in d.pieces(tint=tint)] if d else [])
-        )
-    return pickle.loads(path.read_bytes())
+        return [tuple(p) for p in d.pieces(tint=tint)] if d else []
+
+    return cached(folder, name, make)
 
 
 def solids(id, view, tint, folder, part="", at=(0, 0)):

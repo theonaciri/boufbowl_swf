@@ -69,33 +69,91 @@ personnages différents en 3D.
 
 ## Retoucher les visages dans Inkscape
 
-Dans l’environnement Python de construction, ajouter `defusedxml` et
-`resvg-py`. Depuis la racine du dépôt, exporter un ou plusieurs numéros
-séparés par des espaces. La commande refuse d’écraser une planche existante.
+Les [26 planches](planches/) sont prêtes à ouvrir. **Git et Inkscape suffisent
+pour dessiner.** Depuis la racine du dépôt, récupérer les dernières retouches
+avec `git pull --ff-only`. Ouvrir par exemple [62.svg](planches/62.svg), modifier
+les tracés puis enregistrer en **SVG Inkscape**, sous le même nom. Vérifier les
+fichiers à partager et envoyer uniquement les planches travaillées.
 
 ```sh
-python3 -m tools.puppet_review.faces export 62
+git status --short
+git add tools/puppet_review/planches/62.svg
+git commit -m "Retouche du visage de la Iop"
+git push
 ```
 
-Ouvrir `.local/retouche/planches/62.svg` dans Inkscape. Dans **Calques et objets**,
-choisir le visage puis la pièce. Modifier l’original pour corriger ses clones
-ensemble. Pour une seule expression, sélectionner le clone et le délier
-(**Maj+Alt+D**). On peut déplacer, ajouter, supprimer et réordonner les tracés.
-Pour déplacer une pièce avec ses clones, régler d’abord **Préférences >
-Comportement > Clones** sur le déplacement en parallèle. Par défaut, Inkscape
-laisse les clones en place quand on déplace un calque entier, mais pas quand on
-déplace ses tracés.
+Le dépôt est public. Vérifier que le SVG ne contient ni chemin local
+d’export ni information personnelle.
+
+### Où trouver chaque angle
+
+La première rangée présente les sept dessins neutres. Les suffixes des symboles
+de [l’index des animations](../../assets/sprites/bones/0.xml) distinguent le
+profil (`3`), deux trois-quarts avant (`2`, `2b`), la face (`f`), deux trois-quarts
+arrière (`4`, `4b`) et le dos (`d`). Les variantes en `b` sont des dessins distincts,
+plus proches de la face ou du dos. Viennent ensuite les expressions 01 à 09
+pour chaque angle avant et le profil, puis « Triste » de face. Certains dessins
+sont identiques. Les trois vues arrière ont chacune un calque de chevelure
+séparé et aucune autre expression.
+
+La plupart des animations, dont `AnimStatique`, fournissent les directions
+`2`, `3` et `4`, tournées vers la gauche de l’écran. Pour l’autre côté,
+`TiphonSprite` retourne l’animation horizontalement selon
+`TiphonUtility.getFlipDirection`. Le profil `3` donne `0`, la diagonale avant
+`2` donne `1` et la diagonale arrière `4` donne `5`. **Le côté miroir suit
+automatiquement.** Si l’animation fournit déjà la direction demandée, le jeu
+l’utilise directement, par exemple pour certains lancers et ramassages.
+
+### Pièces et clones
+
+Dans **Calques et objets**, choisir le visage puis la pièce. Modifier l’original
+pour corriger ses clones ensemble. Pour une seule expression, sélectionner le
+clone et le délier (**Maj+Alt+D**). Pour déplacer une pièce avec ses clones,
+régler d’abord **Préférences > Comportement > Clones** sur le déplacement en
+parallèle. Par défaut, Inkscape laisse les clones en place quand on déplace
+un calque entier. Déplacer les tracés à l’intérieur du calque les entraîne.
+
 Les calques « teinte » suivent les couleurs du joueur. Y reprendre une teinte
-existante à la pipette. Garder les calques des visages, les repères et le nom du
-fichier. Utiliser des aplats, sans dégradé, texte, image, filtre, masque ni
-découpe. Enregistrer en **SVG Inkscape**.
+existante à la pipette. Garder les calques des visages et les repères. Utiliser
+des aplats, sans dégradé, texte, image, filtre, masque ni découpe.
+
+### Contrôler et importer les changements
+
+Sur la machine de construction, ajouter `defusedxml` et `resvg-py` à
+l’environnement Python décrit plus haut. Après `git pull --ff-only`, lancer
+depuis la racine du dépôt les commandes suivantes.
 
 ```sh
+python3 -m tools.puppet_review.faces status
 python3 -m tools.puppet_review.faces import
 ```
 
-Cette commande traite tous les SVG du dossier, remplace chaque bibliothèque
-validée et produit `.local/retouche/comparaisons/62-avant-apres.png`. Conserver
-dans Git les planches importées de `tools/puppet_review/retouches/`. La prochaine
-génération réutilise tous les visages de chaque planche et prévient si le dessin
-de départ a changé. Un nouvel export reprend la dernière planche importée.
+`status` ne fait qu’afficher les différences. Les deux commandes comparent les
+tracés à la dernière version importée ou au dessin généré par défaut, à la
+précision de Flash (1/20 de pixel). Elles ignorent les changements de mise en
+forme du SVG et signalent les déplacements, changements de forme ou de couleur,
+ajouts, suppressions et changements d’ordre. Chaque ligne indique l’angle, les
+expressions touchées, le calque et les identifiants des tracés. Un avertissement
+signale les clones restés en place quand leur original a bougé.
+
+`import` reconstruit uniquement les pantins modifiés. Il produit dans
+`.local/retouche/comparaisons/` un grand avant/après des seules vues modifiées.
+Pour comparer toutes les vues, choisir `import --full` dès le premier import.
+Une planche invalide figure au bilan avec son erreur et la commande renvoie
+un code non nul. Les autres planches sont traitées normalement.
+
+Conserver dans Git les bibliothèques modifiées et les planches importées
+de `retouches/`. La prochaine génération par `cast` les réutilisera et préviendra
+si le dessin de départ a changé. Réimporter la même planche ne fait rien.
+Pour annuler une correction, remettre la pièce dans son état initial dans
+`planches/`, puis réimporter. Quand tout le visage retrouve son état généré,
+l’import retire la copie devenue inutile dans `retouches/`.
+
+Pour récupérer une planche manquante, lancer par exemple
+`python3 -m tools.puppet_review.faces export 62`. L’export reprend la dernière
+version importée et refuse d’écraser un SVG existant. Sans numéro, il vise
+tous les personnages. Les aperçus PNG restent dans `.local/retouche/apercus/`.
+
+Pour travailler sur des copies, utiliser `export 62 --out .local/essai` puis
+`status .local/essai`. La commande `import .local/essai` lit les copies et met
+à jour les bibliothèques et les retouches du dépôt.

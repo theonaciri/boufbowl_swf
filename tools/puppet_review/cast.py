@@ -41,9 +41,9 @@ def linked(names):
     return pickle.loads(path.read_bytes())
 
 
-def artwork(id):
+def artwork(id, *, folder=CACHE):
     """Library of one player: head in every angle, then the parts of its class."""
-    actor = player(id)
+    actor = player(id, folder)
     tint = Tint(id)
     heads = [n for n in symbols(11) if n.startswith(("tete_", "cheveux", "natte"))]
     limbs = native.names(id)
@@ -52,7 +52,7 @@ def artwork(id):
         if name.startswith("tete_") and name.endswith("_3"):
             return actor.draw(name, cache, tint)
         if name.startswith(("tete_", "cheveux")):
-            return angles.draw(id, name, tint, cache, CACHE)
+            return angles.draw(id, name, tint, cache, folder)
         if name in limbs:
             return actor.wing() if name == "aile_3" else native.costume(id, name)
         # Hair belongs to the head symbols, except from behind.

@@ -1,13 +1,16 @@
 """Round trips and edits on real generator layers, without touching live skins."""
 
+import io
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 from xml.etree import ElementTree as ET
 
-from . import cast, faces
+from . import cast, faces, measured
 from .face_svg import LABEL, LINK, SVG, paint, read, tone
+from .test_cast import contents, tags, unpack
 
 
 class FaceSheets(unittest.TestCase):
@@ -134,3 +137,116 @@ class FaceSheets(unittest.TestCase):
         with self.assertWarnsRegex(UserWarning, "générateur"):
             faces.apply("62.svg", self.data, 62, changed)
         self.assertEqual(changed, self.parts)
+
+    def test_sheets_cover_the_libraries(self):
+        sheets = {int(p.stem): p for p in faces.SHEETS.glob("*.svg")}
+        self.assertEqual(set(sheets), set(cast.ACTORS))
+        for actor, path in sheets.items():
+            with self.subTest(actor=actor):
+                names, clips, _ = contents(unpack(cast.SKINS / f"{actor}.swl")[1])
+                expected = {
+                    name
+                    for name, sid in names.items()
+                    if name.startswith(("tete_", "cheveux", "natte"))
+                    and any(code == 26 for _, code, _ in tags(clips[sid], sprite=True))
+                }
+                root = ET.parse(path).getroot()
+                actual = [
+                    n.get("data-symbol") for n in root if "data-symbol" in n.attrib
+                ]
+                self.assertCountEqual(actual, expected)
+                heads = [name for name in actual if name.startswith("tete_")]
+                self.assertEqual(heads, [f"tete_{e}_{v}" for e, v in faces.CELLS])
+
+    def test_reframe_preserves_inkscape_paths(self):
+        path = cast.RETOUCHES / "62.svg"
+        original = ET.parse(path).getroot()
+        parts = self.parts.copy()
+        faces.apply(path, path.read_bytes(), 62, parts)
+        data = faces.sheet(62, self.info, parts, stored=original)
+        before = {p.get("id"): p.attrib for p in original.iter(SVG + "path")}
+        after = {p.get("id"): p.attrib for p in ET.fromstring(data).iter(SVG + "path")}
+        self.assertEqual(before, after)
+        result = self.parts.copy()
+        faces.apply(path, data, 62, result)
+        self.assertEqual(parts, result)
+
+    def test_cold_cache_read_only(self):
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(measured, "CACHE", Path(tmp)),
+        ):
+            self.assertEqual(measured.cached(None, "cold.pkl", lambda: 23), 23)
+            self.assertEqual(list(Path(tmp).iterdir()), [])
+
+    def test_changes_and_compensated_clones(self):
+        root = ET.fromstring(self.data)
+        face = root.find("./*[@data-symbol='tete_neutre_f']")
+        hair = face.find("./*[@data-channel='1']")
+        old, new = {}, {}
+        read(self.data, 62, set(faces.heads(self.parts)), old)
+
+        def inspect():
+            after = self.parts.copy()
+            faces.apply("62.svg", ET.tostring(root), 62, after, new)
+            with redirect_stdout(io.StringIO()) as log:
+                cells = faces.report(self.parts, after, old, new)
+            return cells, log.getvalue()
+
+        hair.set("transform", "translate(12 0)")
+        cells, report = inspect()
+        self.assertEqual(len(cells), 11)
+        self.assertIn("11 expressions", report)
+        self.assertNotIn("Attention", report)
+        for clone in root.findall(f".//*[@{LINK}='#{hair.get('id')}']"):
+            clone.set("transform", "translate(-12.000001 0)")
+        cells, report = inspect()
+        self.assertEqual(cells, [("neutre", "f")])
+        self.assertIn("Face · f / neutre / Cheveux", report)
+        self.assertIn("clones sont restés", report)
+
+    def test_import_only_changes_once_then_restores(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            path = folder / "62.svg"
+            skin = folder / "62.swl"
+            stored = folder / "stored"
+            root = ET.fromstring(self.data)
+            g = root.find("./*[@data-symbol='cheveux_d']")[0]
+            g[0].set("transform", "translate(.00001 0)")
+            path.write_bytes(ET.tostring(root))
+            with (
+                patch.object(cast, "SKINS", folder),
+                patch.object(cast, "RETOUCHES", stored),
+                patch.object(faces, "baseline", return_value=(self.parts, self.info)),
+                patch.object(cast, "encode", return_value=b"skin") as encode,
+                patch.object(faces, "png", return_value=b"png") as render,
+                redirect_stdout(io.StringIO()) as log,
+            ):
+                self.assertFalse(faces.restore(path, folder))
+                removed = g[1].get("id")
+                g[0].set("fill", "#153648")
+                del g[1]
+                ET.SubElement(g, SVG + "circle", id="pastille", cx="10", cy="20", r="5")
+                path.write_bytes(ET.tostring(root))
+                self.assertTrue(faces.restore(path, None, dry_run=True))
+                self.assertIn("Dos · d / neutre", log.getvalue())
+                self.assertIn("supprimé · " + removed, log.getvalue())
+                self.assertIn("ajouté · pastille", log.getvalue())
+                self.assertIn("modifié · " + g[0].get("id"), log.getvalue())
+                encode.assert_not_called()
+                render.assert_not_called()
+                self.assertEqual(list(folder.iterdir()), [path])
+                (folder / "00.svg").write_bytes(b"bad")
+                self.assertEqual(faces.process(folder, folder), 1)
+                self.assertIn("Échec · 00.svg", log.getvalue())
+                self.assertEqual(skin.read_bytes(), b"skin")
+                preview = ET.fromstring(render.call_args.args[0])
+                self.assertEqual(preview.get("width"), "1000")
+                self.assertEqual(len(preview.findall("./*[@data-symbol]")), 4)
+                self.assertFalse(faces.restore(path, folder))
+                encode.assert_called_once()
+                path.write_bytes(self.data)
+                self.assertTrue(faces.restore(path, folder))
+                self.assertFalse((stored / path.name).exists())
+                self.assertEqual(encode.call_args.args[0], self.parts)

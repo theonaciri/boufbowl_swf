@@ -2,6 +2,7 @@
 
 import math
 import re
+from typing import NamedTuple
 from xml.etree import ElementTree as ET
 
 from defusedxml.ElementTree import fromstring
@@ -201,7 +202,16 @@ def decode(node, m, attrs, palette):
     return layers
 
 
-def read(data, actor, expected):
+class Trace(NamedTuple):
+    """One rendered path, with its Inkscape origin for the change report."""
+
+    ink: tuple
+    layer: str
+    key: str
+    clone: bool
+
+
+def read(data, actor, expected, traces=None):
     root = fromstring(data, forbid_dtd=True)
     if root.tag != SVG + "svg" or root.get("data-actor") != str(actor):
         raise ValueError(f"planche attendue pour le personnage {actor}")
@@ -222,7 +232,9 @@ def read(data, actor, expected):
     active = set()
     budget = 100000
 
-    def visit(node, m, attrs, stack=None, channel=0):
+    decoded = {}
+
+    def visit(node, m, attrs, stack=None, channel=0, log=None, layer="", clone=False):
         nonlocal budget
         kind = node.tag.removeprefix(SVG)
         if kind in ("title", "desc", "metadata", "defs", SODI + "namedview"):
@@ -245,12 +257,15 @@ def read(data, actor, expected):
                 x, y = map(float, node.attrib["data-origin"].split())
                 m = Transform().translate(-x, -y).transform(m)
                 stack = parts[name] = []
+                if traces is not None:
+                    log = traces[name] = []
+                    layer = label
             if kind == "use":
                 ref = node.get("href") or node.get(LINK, "")
                 if not ref.startswith("#") or ref[1:] not in ids:
                     raise ValueError(f"clone sans original « {ref} »")
                 m = m.translate(float(node.get("x", 0)), float(node.get("y", 0)))
-                visit(ids[ref[1:]], m, attrs, stack, channel)
+                visit(ids[ref[1:]], m, attrs, stack, channel, log, layer, True)
             elif kind in ("g", "svg"):
                 inner = stack
                 if "data-channel" in node.attrib:
@@ -261,8 +276,10 @@ def read(data, actor, expected):
                         raise ValueError("teinte inconnue")
                     if channel:
                         inner = []
+                if node.get(LABEL) and kind == "g":
+                    layer = label
                 for child in node:
-                    visit(child, m, attrs, inner, channel)
+                    visit(child, m, attrs, inner, channel, log, layer, clone)
                 if inner is not stack and inner:
                     stack.append(("tint", channel, tuple(inner)))
             else:
@@ -282,7 +299,16 @@ def read(data, actor, expected):
                     "data-fill" in node.attrib or "data-stroke" in node.attrib
                 ):
                     raise ValueError("objet teinté hors de son calque de couleur")
-                stack.extend(decode(node, m, attrs, palette[channel]))
+                # Clones often repeat an entire head in identical local coordinates.
+                key = node, m, tuple(attrs.items()), channel
+                if key not in decoded:
+                    decoded[key] = decode(node, m, attrs, palette[channel])
+                stack.extend(decoded[key])
+                if log is not None:
+                    for item in decoded[key]:
+                        log.append(
+                            Trace((channel, item), layer, node.get("id", label), clone)
+                        )
         except (
             ValueError,
             KeyError,

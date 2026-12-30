@@ -75,7 +75,7 @@ def lower_lock(image, mask, origin):
 class Player:
     """Profile of one player, measured on the field sheet of its class."""
 
-    def __init__(self, id):
+    def __init__(self, id, folder=CACHE):
         from .sources import frames, source
 
         self.id = id
@@ -87,7 +87,7 @@ class Player:
         image, mask = source(id)
         if id == 111:
             image, mask = lower_lock(image, mask, origin)
-        self.drawing = _cached(id, image, mask)
+        self.drawing = _cached(id, image, mask, folder)
         frame = anatomy.Frame(self.drawing.area.shape, self.female, origin, self.scale)
         # The glasses of the Fecas reach out of the face.
         tidy(self.drawing, frame.polygon(GLASSES) if id in (51, 52) else None)
@@ -170,8 +170,8 @@ class Legend(Player):
         return SKINS[self.id]
 
 
-def player(id):
-    return Legend(id) if id in HEADS else Player(id)
+def player(id, folder=CACHE):
+    return Legend(id) if id in HEADS else Player(id, folder)
 
 
 def tidy(d, keep=None, least=45, passes=3):
@@ -217,14 +217,22 @@ def encode(pieces, place):
     )
 
 
-def _cached(id, image, mask):
+def cached(folder, name, make):
+    """Reuse existing drawings even when the caller disables cache writes."""
+    path = (folder or CACHE) / name
+    if path.exists():
+        return pickle.loads(path.read_bytes())
+    value = make()
+    if folder is not None:
+        folder.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(pickle.dumps(value))
+    return value
+
+
+def _cached(id, image, mask, folder):
     code = (HERE / "trace.py").read_bytes()
     key = hashlib.md5(code + image.tobytes() + mask.tobytes()).hexdigest()[:12]
-    path = CACHE / f"{id}-{key}.pkl"
-    if not path.exists():
-        CACHE.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(pickle.dumps(Drawing(image, mask)))
-    return pickle.loads(path.read_bytes())
+    return cached(folder, f"{id}-{key}.pkl", lambda: Drawing(image, mask))
 
 
 def _bytes(color):
