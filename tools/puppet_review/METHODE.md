@@ -176,7 +176,7 @@ Regarder à la taille du match autant qu’en grand. Défauts déjà rencontrés
 | Trop de pointes, trop fines | Trois à six pointes larges suffisent, comme sur le Iop M |
 
 `test_rig` refait les cinq originaux à partir de leur profil et compare les
-silhouettes : 85 % de surface commune en moyenne, 76 % au moins. Il vérifie aussi
+silhouettes : 84 % de surface commune en moyenne, 75 % au moins. Il vérifie aussi
 le nombre de courbes. Il ne juge ni les ombres ni les mèches. **Après un
 changement de `rig.py`, regarder `look originals` et les 26 têtes.**
 
