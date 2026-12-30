@@ -28,7 +28,7 @@ Start at the relevant entry point; read dependencies only as needed.
 | Scene updates | `ResolutionMediator.as` → `SceneController.as` → UI, scripts, model | shared smoke + ResolutionDone/MATCH_END |
 | Sprite redraw | `BoufbowlerPresenter.positionUpdated` → `MovieClipSpritePresenter.as` → shared Away3D vertex | shared smoke; move/no-op/invalidate/swap |
 | Retained scene children | `View3D.render` → `SpriteSession.placeChild/render` | shared session smoke: depth order, culling, pooled shapes, lifecycle |
-| Character puppets | `BoufbowlerSprite.PUPPETS` → `assets/sprites/skins/<id>.swl`; generated ones: `tools/puppet_review` → `resources/fan_puppets.json` | `tools.puppet_review.test_cast`; `browser_benchmark --cast mixed`; [guide](../tools/puppet_review/README.md) |
+| Character puppets | `BoufbowlerSprite.PUPPETS` → `assets/sprites/skins/<id>.swl`; generated ones: `tools/puppet_review` → `resources/fan_puppets.json` | `tools.puppet_review.test_cast`; `browser_benchmark --cast mixed`; [guide](../tools/puppet_review/README.md); draw or fix one: [method](../tools/puppet_review/METHODE.md) |
 | Animation timing | `FrameController.as` → frame/completion events → controlled movie clips | shared smoke; loop, completion, no-skip |
 | Running cadence | `Boufbowler.moveTo/Duration` → segment distance/duration → `FpsControler.setPlaybackRate` | shared Android/desktop compilation; visual gait verification |
 | Travel/idle pacing | `BoufbowlerMovementFunction.travelDuration/buildNodes` → ordinary route → remaining-slot wait; `MovingBoufbowlersByTickBuilder` → footsteps | minimum70% normal travel speed; interaction join time preserved |

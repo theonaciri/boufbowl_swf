@@ -5,6 +5,8 @@ génère à partir des images du jeu, sous forme de bibliothèques Flash `.swl`
 vectorielles. Ce ne sont pas des originaux : le site et l'inventaire les
 comptent à part.
 
+**Pour corriger une tête ou ajouter un personnage, suivre [METHODE.md](METHODE.md).**
+
 - Bibliothèques : `assets/sprites/skins/<numéro>.swl`.
 - Liste et couleurs de référence : `resources/fan_puppets.json`.
 - Choix du pantin dans le client : `PUPPETS` dans `patches/BoufbowlerSprite.as`.
@@ -35,6 +37,7 @@ propres à une classe sont redessinées. La tête est entièrement générée.
 | `rig.py` | Crâne tournant mesuré sur les têtes du jeu, et pièces vectorielles posées dessus |
 | `wigs.py` | Coiffures, coiffes, cornes et barbes des 26 personnages, relevées sur leur profil |
 | `angles.py` | Autres angles : tête nue, yeux et expressions du jeu, puis les pièces de `wigs.py` |
+| `look.py` | Planches de contrôle : règle, angles, expressions, poses, avant et après |
 | `originals.py`, `originals.json` | Les cinq pantins d’origine refaits à partir de leur seul profil, pour juger la méthode |
 | `native.py`, `native_shapes.json` | Pièces de costume, bandages, queues et ailes sur les formes du jeu |
 | `tint.py` | Lien entre les teintes et les couleurs du joueur |
@@ -58,8 +61,9 @@ Ombre des cheveux, oreilles et trait fin reprennent ceux des originaux. Chaque
 contour devient quelques courbes quadratiques, coins vifs conservés.
 
 `test_rig` refait les cinq originaux et compare leur silhouette à celle du jeu
-dans les six autres vues. Après un changement de `rig.py`, vérifier aussi à l’œil :
-ce score ne juge ni les ombres ni les mèches.
+dans les six autres vues. Ce score ne juge ni les ombres ni les mèches : regarder
+aussi `look originals`. Les pièces, leurs réglages et les défauts connus sont dans
+[METHODE.md](METHODE.md).
 
 Points à respecter :
 
@@ -75,11 +79,12 @@ Points à respecter :
 ## Reconstruire et vérifier
 
 Outils : SDK AIR 51, Java, FFDec, Bun, Chromium de Playwright, et un environnement
-Python avec `numpy opencv-python-headless pillow fonttools potracer shapely`.
+Python avec `numpy opencv-python-headless pillow fonttools potracer shapely
+defusedxml resvg-py`.
 
 ```sh
 python3 -m tools.puppet_review.cast            # ou les numéros voulus
-python3 -m unittest tools.puppet_review.test_cast tools.puppet_review.test_rig
+python3 -m unittest tools.puppet_review.test_cast tools.puppet_review.test_rig tools.puppet_review.test_look
 python3 -m tools.puppet_review.probe           # client de contrôle, après bun run build
 cd .local/cast && export PYTHONPATH=../..
 POSES=AnimStatique_2,AnimStatique_4 bun ../../tools/puppet_review/batch.mjs 62 112

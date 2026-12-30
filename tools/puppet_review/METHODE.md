@@ -1,0 +1,209 @@
+# Dessiner un pantin à partir de son profil
+
+Guide pour reprendre le travail : corriger un des 26 pantins générés ou en
+ajouter un. Le [README](README.md) décrit les fichiers, la construction et les
+retouches dans Inkscape. Ce guide explique **comment dessiner et juger**.
+
+## La consigne
+
+- Le profil fait foi : c’est la seule vue montrée par le jeu. Les autres angles
+  s’en déduisent, sans contredire les illustrations du site.
+- Les cinq pantins d’origine donnent le style : Crâ F (12), Éniripsa F (32),
+  Crâ M (11), Enutrof F (42) et Iop M (61). Aplats, une seule ombre par teinte,
+  trait fin, peu de mèches, courbes faites avec peu de points.
+- Une pièce est placée **une seule fois dans l’espace**, puis tournée. Ne jamais
+  corriger un angle seul : c’est ainsi que les angles se contredisaient avant.
+- Les pantins générés restent signalés comme tels, à part des originaux.
+
+## Installer les outils
+
+SDK AIR 51, Java, FFDec et Bun viennent de la [construction du jeu](../../docs/BUILD.md).
+Le dessin et les planches de contrôle demandent seulement Python 3.12, ici avec
+[uv](https://docs.astral.sh/uv/) :
+
+```sh
+uv venv --python 3.12 .local/retouche/env && . .local/retouche/env/bin/activate
+uv pip install numpy opencv-python-headless pillow fonttools potracer shapely \
+  defusedxml resvg-py ruff
+bun run build:website --output .local/website/essai   # exporte les illustrations
+```
+
+Les illustrations manquent dans un dépôt neuf. `look heads` les remplace alors par
+un carré vide et tout le reste fonctionne.
+
+| Outil | Usage |
+| --- | --- |
+| `shapely` | Union, découpe et masquage des pièces, sur des formes exactes |
+| `numpy` | Projection, courbes et ajustement des tracés |
+| `opencv`, `potracer` | Mesure du profil sur les planches du jeu |
+| `fonttools` | Courbes cubiques vers les courbes quadratiques de Flash |
+| `resvg-py` | Aperçus PNG sans navigateur, en quelques secondes |
+| SDK AIR, FFDec | Classes de liaison des `.swl` et client de contrôle |
+| Ruffle dans Chromium | Capture du vrai client, avec `batch.mjs` |
+
+## Les planches de contrôle
+
+`look.py` dessine depuis le code, sans toucher aux bibliothèques. Les images vont
+dans `.local/cast/look/`. Sans numéro, tous les personnages sont dessinés.
+
+| Commande `python3 -m tools.puppet_review.look …` | Ce qu’elle montre |
+| --- | --- |
+| `grid 51` | Le profil sous une règle, avec le crâne en azimuts et hauteurs |
+| `heads 51` | Deux illustrations, le vrai profil, le profil recalculé, les six autres angles |
+| `expressions 51` | Les expressions dans les trois angles avant |
+| `bodies 51` | La tête sur le corps, dans des poses du jeu |
+| `before 51 --since <révision>` | Avant et après, face à une révision Git |
+| `originals` | Les cinq originaux refaits par la méthode, vrai contour en rouge |
+
+## Le repère
+
+Les cinq originaux partagent un crâne. Ses sections (`EGG`), l’angle et le centre
+de chaque vue (`VIEWS`) et la plongée de la caméra (`PITCH`, 12°) ont été mesurés
+sur leurs dessins. **Ne pas les régler pour un seul personnage.**
+
+| Vue | `f` | `2b` | `2` | `3` | `4` | `4b` | `d` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Rotation | 0° | 20° | 43° | 64° | 128° | 152° | 180° |
+| Dessin | face | ¾ avant | ¾ avant | profil | ¾ arrière | ¾ arrière | dos |
+
+- Le « profil » du jeu est donc tourné de 64° et non de 90°.
+- Le personnage regarde vers la gauche. L’unité est le pixel des symboles du jeu.
+- Sur le crâne, un point est un azimut et une hauteur : 0 sur le nez, 90 sur
+  l’oreille visible, 180 derrière, négatif de l’autre côté. La hauteur va de 0 au
+  sommet à 22,6 au menton.
+- La caméra regarde un peu vers le bas. Vu de face, ce qui est derrière monte et
+  ce qui est devant descend. De dos, c’est l’inverse.
+
+| Lecture | Donne |
+| --- | --- |
+| `S(x, y)` | Point du crâne vu à cet endroit du profil |
+| `F(x, y)` | Point du crâne vu à cet endroit de la face |
+| `P(az, y, out)` | Point de l’espace, à `out` pixels au-dessus du crâne |
+| `Q(x, y, n)` | Point de l’espace vu à cet endroit du profil, à `n` pixels sur le côté |
+
+Dans une liste de points, une troisième valeur à `1` marque un coin vif.
+
+## Les pièces
+
+| Pièce | Pour | Réglages utiles |
+| --- | --- | --- |
+| `cap` | Chevelure posée sur le crâne, au-dessus d’une ligne | `far` : ligne de l’autre côté ; `out` : épaisseur devant, sur le côté, derrière |
+| `Patch` | Bandeau, masque, tache | `decor`, `shades` |
+| `Line` | Raie, couture, ride | `out`, `only` |
+| `Lock` | Mèche, corne, tresse, le long d’une courbe | largeurs, `wide` : sens de la largeur, `flat` : épaisseur |
+| `Puff` | Masse au contour lu sur le profil, gonflée des deux côtés | `thick` : demi-épaisseur, `soft` : arrondi, `bulge` : 1 rond, 0 lame |
+| `Ball` | Chignon, perle, pompon | `glint` |
+| `Plate` | Dessin plat tenu dans l’espace : pétale, os, ruban | origine et deux directions |
+| `Curtain` | Barbe ou voile autour de la mâchoire | `fall` |
+| `Drawn` | Dessin fait à la main vue par vue, en dernier recours | `level` |
+
+- `twin(...)` copie une pièce de l’autre côté. `ears(...)` pose les oreilles du jeu.
+- Un même `group` réunit des pièces sous un seul contour, avec des plis à
+  l’intérieur. Une `*` finale donne un groupe par côté.
+- `dusk` décale l’ombre commune des cheveux, `behind` place une masse derrière
+  le visage, `under` sous les cheveux et `only` limite les vues.
+- `NAPE` est le bas des cheveux derrière la tête, commun aux originaux.
+
+## Corriger un personnage
+
+1. Lancer `heads` et `bodies`, et nommer le défaut avant de toucher au code.
+2. Lancer `grid`, puis corriger la fonction du personnage dans `wigs.py`.
+3. Relancer `heads`. Le **profil recalculé** doit ressembler au vrai profil :
+   sinon une pièce est mal placée et tous les angles seront faux.
+4. Comparer les silhouettes d’un angle au suivant. Hauteur, largeur et nombre de
+   pointes changent peu.
+5. Contrôler `expressions` et `bodies`, puis livrer.
+
+Si la tête a été retouchée à la main, sa planche dans `retouches/` s’applique
+par-dessus le nouveau dessin. `cast` prévient quand le dessin de départ a changé.
+Demander avant d’écarter une retouche.
+
+## Ajouter un personnage
+
+Il manque le Roublard M (91), les deux Zobals (141, 142) et douze légendes :
+
+| Numéro | Légende | Classe | Numéro | Légende | Classe |
+| --- | --- | --- | --- | --- | --- |
+| 502 | Pita Smisse, F | Roublard | 512 | Brumen Tinctorias, M | Eniripsa |
+| 503 | Maude, F | Sacrieur | 513 | Comte Harebourg, M | Xélor |
+| 504 | Le Boufbowler Masqué, M | Sram | 514 | Pan Diego, M | Pandawa |
+| 507 | Miranda, F | Ecaflip | 515 | Ironman, M | Féca |
+| 508 | Evangelyne, F | Crâ | 517 | Armand, M | Sadida |
+| 510 | Chauchane, F | Eniripsa | 518 | Skunk, M | Zobal |
+
+Aucune capture de match n’est connue pour ces quinze-là. Chercher d’abord une vraie
+capture. À défaut, partir des illustrations
+`assets/site/restoration/<personnage>-<pose>.webp` et le dire : le profil devient
+alors lui aussi une interprétation. Une légende garde le profil, l’œil et le corps
+de sa classe. Ses couleurs sont dans `docs/site/media-sources.json`.
+
+1. **Profil.** Avec une planche du jeu : cadre dans `sources.py` (`frames`), ancre
+   des pieds dans `measured.py` (`ANCHORS`) et, si besoin, `COLLARS`. Sans
+   planche : tracés dans `legends.py` (`HEADS`) et peau dans `measured.py`
+   (`SKINS`). Partir de `man()` et `eye()`, ou d’une légende de même sexe.
+2. **Sexe.** Pour une légende féminine, compléter les listes de
+   `measured.Legend`, `native.library` et `test_cast.py`.
+3. **Couleurs.** `tint.py` (`TONES`) : teinte principale puis nuances des cheveux,
+   des yeux et de la peau. Elles suivent alors les choix du joueur. Une couleur
+   absente de la liste reste fixe.
+4. **Expressions du profil.** `portraits.py` : `EYES` si l’œil n’est pas trouvé,
+   `MASKS` sans paupières, `BEARDS` quand la barbe cache la bouche.
+5. **Visage des autres angles.** `angles.py` (`FACES`) : pantin d’origine qui prête
+   ses yeux (`lib`), iris, encre et peau fixe.
+6. **Coiffure.** Lancer `grid`, puis écrire sa fonction dans `wigs.py` et
+   l’ajouter à `BUILT`. Partir du personnage le plus proche.
+7. **Tenue.** `native.py` (`WORN`, `costume`) pour les pièces propres au
+   personnage. Le reste garde le corps du jeu et la couleur de l’équipe.
+8. **Déclarer.** `cast.py` (`ACTORS`), `PUPPETS` dans
+   `patches/BoufbowlerSprite.as`, puis `ANIMATIONS` dans
+   `tools/export_puppet_videos.py` pour la vidéo du site. L’inventaire du site
+   suit `resources/fan_puppets.json`, écrit par `cast`.
+
+## Juger le dessin
+
+Regarder à la taille du match autant qu’en grand. Défauts déjà rencontrés :
+
+| Défaut | Cause et remède |
+| --- | --- |
+| Colonne de cheveux de face (Féca M) | Un `Puff` épais monte d’un bloc. Garder la masse près du crâne, puis poser des `Lock` larges, ouverts en éventail et couchés vers l’arrière |
+| Pointe devenue une bosse | Elle vise la caméra. Le rig la retire dans un groupe `hair` : l’écarter avec `n` si elle doit rester |
+| Mèche au bon endroit de profil seulement | Son `n` est faux. Le profil ne montre pas cette distance : vérifier `f` et `d` |
+| Cheveux visibles à travers le visage | Ajouter `behind=True`, ou les placer dans la nuque |
+| Chapeau ou casque qui flotte | `out` trop grand. Le trait doit toucher le crâne en `2b` |
+| Petit trait isolé de dos | Limiter la `Line` aux vues avant avec `only` |
+| Frange identique des deux côtés | Lire l’autre côté sur les illustrations et le donner dans `far` |
+| Yeux dessinés deux fois | Des symboles d’origine empilent plusieurs images : voir `symbol` et `eyes` |
+| Trop de pointes, trop fines | Trois à six pointes larges suffisent, comme sur le Iop M |
+
+`test_rig` refait les cinq originaux à partir de leur profil et compare les
+silhouettes : 85 % de surface commune en moyenne, 76 % au moins. Il vérifie aussi
+le nombre de courbes. Il ne juge ni les ombres ni les mèches. **Après un
+changement de `rig.py`, regarder `look originals` et les 26 têtes.**
+
+## Livrer
+
+```sh
+python3 -m tools.puppet_review.cast 51                  # bibliothèque du jeu
+rm tools/puppet_review/planches/51.svg                  # après `faces status`
+python3 -m tools.puppet_review.faces export 51
+python3 -m unittest tools.puppet_review.test_cast tools.puppet_review.test_rig \
+  tools.puppet_review.test_faces tools.puppet_review.test_look
+```
+
+Avant d’effacer une planche, lancer `faces status` (environ deux minutes pour les
+26) : une retouche pas encore importée serait perdue. Contrôler ensuite dans le vrai
+client, comme décrit dans le [README](README.md#reconstruire-et-vérifier).
+Regrouper les personnages, puis :
+
+```sh
+bun run version:bump patch                    # le client change
+bun run build:players --no-website            # Windows, Linux et Android
+python3 -m tools.export_puppet_videos         # vidéos des pantins sur le site
+bun tools/website/build.mjs --output .local/website/essai   # copie à relire
+bun run build:website:quick                   # publication
+```
+
+Les illustrations et les films du site viennent des dessins du jeu : seules les
+vidéos des pantins changent. Elles sont toutes refaites dès qu’une bibliothèque
+change. La dernière commande met le site en ligne : attendre l’accord du
+responsable. Ne pas redémarrer le serveur du jeu, qui ne dépend pas des pantins.
