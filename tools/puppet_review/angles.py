@@ -172,6 +172,44 @@ def hood(id, view, limit):
     return out
 
 
+def glasses(view):
+    """Thin metal rims, with enough transparency to see every expression."""
+    frames = {"f": (159, 293, 42), "2b": (96, 235, 39), "2": (12, 111, 32)}
+    left, right, rx = frames[view]
+    y = 337
+    rim = "67797e"
+    bridge = f"M{left + rx} {y} Q{(left + right) // 2} {y - 24} {right - rx} {y}"
+    paths = [(bridge, "", rim, 5)]
+    for x in (left, right):
+        paths.append((sw.ellipse(x, y, rx, 50), "c7f5ff24", rim, 5))
+        glint = f"M{x - rx + 10} {y - 10} Q{x - rx + 12} {y - 28} {x - 9} {y - 38}"
+        paths.append((glint, "", "ffffffce", 6))
+    return sw.shape(paths, lambda x, y: (x, y))
+
+
+def chin_guard(view):
+    """Kabrok's angular collar sits behind his jaw, as in the profile."""
+    corners = {"f": (56, 226, 396), "2b": (28, 152, 370), "2": (-28, 57, 326)}
+    left, tip, right = corners[view]
+    return sw.shape(
+        [
+            (
+                f"M{left} 429 L{left + 38} 358 L{right - 32} 358 L{right} 427 L{tip} 505Z",
+                "d0cbbb",
+                "87826e",
+                8,
+            ),
+            (
+                f"M{left + 5} 428 L{tip} 484 L{right - 4} 414 L{right - 4} 426 L{tip} 500Z",
+                "aea893",
+                "",
+                0,
+            ),
+        ],
+        lambda x, y: (x, y),
+    )
+
+
 def eyes(id, name, view):
     face = FACES[id]
     lib = face["lib"]
@@ -223,6 +261,17 @@ def eyes(id, name, view):
                     ),
                 )
             )
+    # The donor's open mouth comes with a longer jaw. Fit its teeth, fill
+    # and outline (which share one matrix) to our neutral skull in twips.
+    mouth = next((i["m"] for i in items if i["fill"] == "993333"), None)
+
+    def shout(x, y):
+        if view == "2":
+            return 39 + 12 * x - y, 412 + 6 * y
+        if view == "2b":
+            return 149 + 12 * x - 4 * y, 423 - 3 * x + 10 * y
+        return 208 + 13 * x - 6 * y, 408 - 3 * x + 10 * y
+
     for i in items:
         fill, channel = i["fill"], 0
         if i["tint"] == EYES:
@@ -236,9 +285,10 @@ def eyes(id, name, view):
             fill = face.get("white", "ffffff")
         elif fill == "000000":
             fill = face.get("ink", "0b0706")
-        entries.append(
-            (channel, sw.shape([(i["d"], fill, i["line"], 1)], fitted(i, lib, view)))
-        )
+        place = shout if i["m"] == mouth else fitted(i, lib, view)
+        entries.append((channel, sw.shape([(i["d"], fill, i["line"], 1)], place)))
+    if id in (51, 52):
+        entries.append((0, glasses(view)))
     return entries
 
 
@@ -297,6 +347,8 @@ def draw(id, name, tint, cache, folder):
     over = once(("hair", view), lambda: solids(id, view, tint, folder, part))
     if view in BACK:
         return [*base, *over]
+    if id == 511:
+        base = [*chin_guard(view), *base]
     look = once(("eyes", view, same), lambda: eyes(id, name, view))
     return [*base, *over, *look] if FACES[id].get("over") else [*base, *look, *over]
 

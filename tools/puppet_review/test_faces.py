@@ -8,9 +8,12 @@ from pathlib import Path
 from unittest.mock import patch
 from xml.etree import ElementTree as ET
 
-from . import cast, faces, measured
+import cv2
+
+from . import angles, cast, face_svg, faces, measured
 from .face_svg import LABEL, LINK, SVG, paint, read, tone
 from .test_cast import contents, tags, unpack
+from .trace import flatten
 
 
 class FaceSheets(unittest.TestCase):
@@ -24,6 +27,37 @@ class FaceSheets(unittest.TestCase):
         faces.apply("62.svg", self.data, 62, parts)
         self.assertEqual(parts, self.parts)
         self.assertEqual(len(faces.heads(parts)), 47)
+
+    def test_open_mouth_fits_the_neutral_jaw(self):
+        # The three donor libraries normally extend the jaw for this pose.
+        for actor in (21, 22, 101):
+            for view in ("2", "2b", "f"):
+                with self.subTest(actor=actor, view=view):
+                    skull = angles.skull(actor, "tete_neutre_" + view, view)
+                    jaw = skull[0][1][0]
+                    contour = max(flatten(face_svg.path(jaw.edges)[0]), key=len).astype(
+                        "float32"
+                    )
+                    look = angles.eyes(actor, "tete_expression09_" + view, view)
+                    (mouth,) = [
+                        item
+                        for _, layers in look
+                        for item in layers
+                        if item.fill and item.styles[2:5] == bytes.fromhex("993333")
+                    ]
+                    for loop in flatten(face_svg.path(mouth.edges)[0]):
+                        for point in loop:
+                            self.assertGreater(
+                                cv2.pointPolygonTest(contour, tuple(point), False), 0
+                            )
+
+    def test_glasses_keep_both_eyes_visible(self):
+        for view in ("2", "2b", "f"):
+            lenses = [item for item in angles.glasses(view) if item.fill]
+            self.assertEqual(len(lenses), 2)
+            for lens in lenses:
+                self.assertTrue(lens.line)
+                self.assertLess(lens.styles[5], 128)
 
     def test_saturated_channels(self):
         item = faces.sw.shape(

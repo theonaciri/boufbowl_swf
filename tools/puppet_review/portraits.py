@@ -228,17 +228,17 @@ class Face:
         if name == "expression09" and self.id not in BEARDS:
             front = 34 if self.female else 33
             mouth = [
-                (front - 14, -177),
-                (front - 1, -178.5),
-                (front - 1.5, -171),
-                (front - 7, -167.5),
-                (front - 13, -170),
+                (front - 10, -176.5),
+                (front - 2, -177.5),
+                (front - 2.7, -174),
+                (front - 6, -172.8),
+                (front - 9, -173.6),
             ]
             m = self.body.polygon(mouth) & self.head
             yield Piece(curves(m), "8d2b26")
             m = (
                 self.body.polygon(
-                    [mouth[0], mouth[1], (front - 1.5, -175), (front - 13.6, -174)]
+                    [mouth[0], mouth[1], (front - 2.3, -176), (front - 9.5, -174.4)]
                 )
                 & self.head
             )

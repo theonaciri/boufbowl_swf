@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="2600" height="1548" viewBox="0 0 9000 5360.0" data-layout="angles" data-actor="112" data-source="6b6d790ef76eb5121952cb7f9c57e8cbb90fa3fd74d9070f62e4667498dfdf8b" data-palette="b9cb0c 5e0607 9a6034" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="2600" height="1548" viewBox="0 0 9000 5360.0" data-layout="angles" data-actor="112" data-source="bf82542483859fa60e2093843104ad5186f5f4c11802c957ca537969c1cadefb" data-palette="b9cb0c 5e0607 9a6034" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round">
   <g inkscape:groupmode="layer" inkscape:label="Repères • verrouillés" id="reperes" sodipodi:insensitive="true">
     <rect x="0" y="0" width="9000" height="5360.0" fill="#dce3e5" />
     <rect x="0" y="0" width="9000" height="220" fill="#173444" />
@@ -754,8 +754,8 @@
       <path id="piece75-0" d="M44 303Q55 297 61 293Q68 289 73 286Q85 279 103 266Q121 253 121 251Q121 250 119 248Q117 244 91 258Q65 273 42 291Q31 300 29 302Q28 304 29 306Q31 309 33 309Q34 309 44 303" fill="#15100f" stroke="none" />
     </g>
     <g inkscape:groupmode="layer" inkscape:label="Bouche" id="piece76" data-channel="0">
-      <path id="piece76-0" d="M99 439Q107 436 107 435Q107 435 110 416Q113 397 112 396Q112 396 95 394Q77 392 59 389Q41 387 40 387Q39 387 40 401Q42 415 43 418Q54 435 71 433Q80 432 80 434Q80 443 89 443Q91 443 99 439" fill="#8d2b26" stroke="none" />
-      <path id="piece76-1" d="M111 410Q113 396 112 396Q111 396 76 391Q40 387 40 388Q39 388 41 398Q42 407 43 408Q43 408 59 409Q74 411 91 412Q107 414 109 414Q110 414 111 410" fill="#ffffff" stroke="none" />
+      <path id="piece76-0" d="M77 418L85 416L88 408Q91 399 90 399Q90 399 68 396Q46 393 45 393Q45 394 47 404L49 414L59 417Q68 421 68 421Q69 420 77 418" fill="#8d2b26" stroke="none" />
+      <path id="piece76-1" d="M89 405Q91 400 90 399Q90 399 73 396Q55 394 50 393L45 393L46 397Q47 402 47 402Q47 402 67 407Q86 411 87 411Q88 411 89 405" fill="#ffffff" stroke="none" />
     </g>
   </g>
   <g inkscape:groupmode="layer" inkscape:label="¾ avant · 2  /  Expression 01" transform="translate(274 2743)" data-symbol="tete_expression01_2" data-origin="274 2743">
@@ -996,9 +996,9 @@
   <g inkscape:groupmode="layer" inkscape:label="¾ avant · 2  /  Expression 09" transform="translate(8274 2743)" data-symbol="tete_expression09_2" data-origin="8274 2743">
     <use xlink:href="#piece11" inkscape:label="Peau • clone" />
     <g inkscape:groupmode="layer" inkscape:label="Bouche" id="piece95" data-channel="0">
-      <path id="piece95-0" d="M22 428Q34 422 52 425Q74 425 92 437L92 438L69 438Q42 436 22 428" fill="#ffffff" stroke="none" data-pad="1" />
-      <path id="piece95-1" d="M22 428Q42 436 69 438L92 438L92 437Q104 442 110 455L111 460Q109 466 95 465Q49 459 37 450L25 437L22 428" fill="#993333" stroke="none" data-pad="1" />
-      <path id="piece95-2" d="M92 437Q74 425 52 425Q34 422 22 428Q42 436 69 438L92 438L92 437Q104 442 110 455L111 460Q109 466 95 465Q49 459 37 450L25 437L22 428" fill="none" stroke="#000000" data-pad="1" stroke-opacity="0.450980" stroke-width="1" />
+      <path id="piece95-0" d="M39 414Q46 411 56 412Q68 413 77 419L77 420L64 420Q49 418 39 414" fill="#ffffff" stroke="none" data-pad="1" />
+      <path id="piece95-1" d="M39 414Q49 418 64 420L77 420L77 419Q83 422 85 428L86 431Q84 434 76 434Q51 430 45 426L39 419L39 414" fill="#993333" stroke="none" data-pad="1" />
+      <path id="piece95-2" d="M77 419Q68 413 56 412Q46 411 39 414Q49 418 64 420L77 420L77 419Q83 422 85 428L86 431Q84 434 76 434Q51 430 45 426L39 419L39 414" fill="none" stroke="#000000" data-pad="1" stroke-opacity="0.450980" stroke-width="1" />
     </g>
     <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece96" data-channel="0">
       <path id="piece96-0" d="M92 422Q145 390 180 390L187 353Q180 332 154 305Q75 332 80 378Q80 399 88 413L92 422" fill="#ffffff" stroke="none" data-pad="1" />
@@ -1218,9 +1218,9 @@
   <g inkscape:groupmode="layer" inkscape:label="¾ avant · 2b  /  Expression 09" transform="translate(8278 3725)" data-symbol="tete_expression09_2b" data-origin="8278 3725">
     <use xlink:href="#piece26" inkscape:label="Peau • clone" />
     <g inkscape:groupmode="layer" inkscape:label="Bouche" id="piece119" data-channel="0">
-      <path id="piece119-0" d="M142 446Q156 434 171 432Q190 427 200 440L200 441L179 448Q155 453 142 446" fill="#ffffff" stroke="none" data-pad="1" />
-      <path id="piece119-1" d="M142 446Q155 453 179 448L200 441L200 440Q208 444 207 462L205 470Q200 479 188 482Q149 486 143 475L138 460L142 446" fill="#993333" stroke="none" data-pad="1" />
-      <path id="piece119-2" d="M200 440Q190 427 171 432Q156 434 142 446Q155 453 179 448L200 441L200 440Q208 444 207 462L205 470Q200 479 188 482Q149 486 143 475L138 460L142 446" fill="none" stroke="#000000" data-pad="1" stroke-opacity="0.450980" stroke-width="1" />
+      <path id="piece119-0" d="M148 426Q156 420 166 419Q177 417 183 425L183 426L170 429Q156 431 148 426" fill="#ffffff" stroke="none" data-pad="1" />
+      <path id="piece119-1" d="M148 426Q156 431 170 429L183 426L183 425Q188 428 187 438L186 443Q183 448 175 449Q152 450 148 443L146 434L148 426" fill="#993333" stroke="none" data-pad="1" />
+      <path id="piece119-2" d="M183 425Q177 417 166 419Q156 420 148 426Q156 431 170 429L183 426L183 425Q188 428 187 438L186 443Q183 448 175 449Q152 450 148 443L146 434L148 426" fill="none" stroke="#000000" data-pad="1" stroke-opacity="0.450980" stroke-width="1" />
     </g>
     <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece120" data-channel="0">
       <path id="piece120-0" d="M136 423Q94 378 68 371L59 332Q62 313 79 292Q140 337 141 382L140 416L136 423" fill="#ffffff" stroke="none" data-pad="1" />
@@ -1393,9 +1393,9 @@
     </g>
     <use xlink:href="#piece124" inkscape:label="Iris • clone" />
     <g inkscape:groupmode="layer" inkscape:label="Bouche" id="piece138" data-channel="0">
-      <path id="piece138-0" d="M201 421Q213 409 225 408Q240 404 247 421L246 423L230 428Q211 431 201 421" fill="#ffffff" stroke="none" data-pad="1" />
-      <path id="piece138-1" d="M201 421Q211 431 230 428L246 423L247 421Q252 427 249 448L247 457Q242 467 233 468Q203 468 200 455L198 437L201 421" fill="#993333" stroke="none" data-pad="1" />
-      <path id="piece138-2" d="M247 421Q240 404 225 408Q213 409 201 421Q211 431 230 428L246 423L247 421Q252 427 249 448L247 457Q242 467 233 468Q203 468 200 455L198 437L201 421" fill="none" stroke="#000000" data-pad="1" stroke-opacity="0.450980" stroke-width="1" />
+      <path id="piece138-0" d="M206 412Q216 405 226 404Q239 402 243 410L243 411L229 414Q213 416 206 412" fill="#ffffff" stroke="none" data-pad="1" />
+      <path id="piece138-1" d="M206 412Q213 416 229 414L243 411L243 410Q248 413 245 423L243 428Q238 433 231 434Q206 435 204 428L202 419L206 412" fill="#993333" stroke="none" data-pad="1" />
+      <path id="piece138-2" d="M243 410Q239 402 226 404Q216 405 206 412Q213 416 229 414L243 411L243 410Q248 413 245 423L243 428Q238 433 231 434Q206 435 204 428L202 419L206 412" fill="none" stroke="#000000" data-pad="1" stroke-opacity="0.450980" stroke-width="1" />
     </g>
     <use xlink:href="#piece38" inkscape:label="Coiffe et contours • clone" />
     <use xlink:href="#piece39" inkscape:label="Cheveux • clone" />

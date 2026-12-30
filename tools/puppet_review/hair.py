@@ -232,14 +232,10 @@ def sacrieur_f():
     return [
         bandana(),
         ball((-50, 26, 0), (19, 19, 19), hair, ink="8c8c8c", shade=0.45),
-        ball((-68, 34, 0), (6, 17, 15), dark, rotate=turn("N", 28)),
-        lock([(-72, 36, 0), (-92, 56, 0), (-86, 84, 0)], [13, 20, 0.5], hair, 0.9, **g),
-        lock(
-            [(-72, 36, 0), (-96, 44, 0), (-120, 60, 0)], [13, 20, 0.5], hair, 0.9, **g
-        ),
-        lock(
-            [(-72, 32, 0), (-98, 28, 0), (-127, 22, 0)], [13, 18, 0.5], hair, 0.9, **g
-        ),
+        ball((-65, 34, 0), (8, 17, 15), dark, rotate=turn("N", 28)),
+        lock([(-74, 39, 0), (-92, 56, 0), (-86, 84, 0)], [8, 20, 0.5], hair, 0.6, **g),
+        lock([(-74, 39, 0), (-96, 44, 0), (-120, 60, 0)], [8, 20, 0.5], hair, 0.6, **g),
+        lock([(-76, 35, 0), (-98, 28, 0), (-127, 22, 0)], [7, 18, 0.5], hair, 0.6, **g),
         *pair(
             lock(
                 [(16, -24, 32), (22, -38, 31), (35, -53, 20)],
@@ -255,6 +251,7 @@ def sacrieur_f():
                 hair,
                 0.6,
                 ink="8c8c8c",
+                front=True,
             ),
         ),
     ]
@@ -273,7 +270,7 @@ def sacrieur_m():
             group="knot",
         ),
         lock(
-            [(-40, -28, -2), (-52, -36, -5), (-64, -45, -8)],
+            [(-40, -28, -2), (-52, -36, -5), (-64, -41, -8)],
             [4, 8, 9],
             cloth,
             0.3,
@@ -281,7 +278,7 @@ def sacrieur_m():
         ),
         *pair(
             lock(
-                [(6, -26, 32), (10, -36, 31), (22, -49, 22)],
+                [(6, -26, 32), (10, -36, 31), (14, -48, 23)],
                 [11, 8, 0.5],
                 hair,
                 0.4,
@@ -647,11 +644,6 @@ def sram_m():
     ]
 
 
-def glasses():
-    ring = {"ink": "8f9698", "front": True}
-    return pair(ball((46, -30, 11), (1.6, 8.5, 6), ("fdfefd", "eef2f2"), **ring))
-
-
 def feca_f():
     hair = ("76f0dc", "43baa6")
     g = {"group": "hair", "ink": "33776d"}
@@ -698,7 +690,6 @@ def feca_f():
         ),
         lock([(-34, 40, 0), (-84, 52, 0), (-52, 94, 0)], [11, 19, 0.5], hair, 0.7, **g),
         lock([(-30, 42, 0), (-42, 58, 0), (-38, 80, 0)], [11, 8, 0.5], hair, 0.8, **g),
-        *glasses(),
     ]
 
 
@@ -763,7 +754,6 @@ def feca_m():
                 **g,
             ),
         ),
-        *glasses(),
     ]
 
 
@@ -865,7 +855,7 @@ def xelor_m():
 def enutrof_m():
     hair = ("fdfed6", "d5d3a4")
     g = {"group": "hair", "ink": "9d9a80"}
-    b = {"group": "beard", "ink": "9d9a80"}
+    b = {"group": "beard", "ink": "9d9a80", "front": True}
     w = {"wide": (0, 1, 0)}
     return [
         *pair(
@@ -909,7 +899,6 @@ def enutrof_m():
                 [6, 5, 0.5],
                 hair,
                 0.5,
-                front=True,
                 **b,
             ),
             lock(
@@ -917,7 +906,6 @@ def enutrof_m():
                 [6, 5, 0.5],
                 hair,
                 0.5,
-                front=True,
                 **b,
                 **w,
             ),
@@ -935,7 +923,7 @@ def enutrof_m():
                 0.6,
                 **b,
             ),
-            ball((25, -43, 19), (7, 7, 6), "100c0a", ink="100c0a"),
+            ball((25, -43, 19), (7, 7, 6), "100c0a", ink="100c0a", front=True),
             ball((25, -56, 20), (8.4, 9, 7), hair, **b),
         ),
         lock(
@@ -1021,6 +1009,7 @@ def goultard():
                 0.7,
                 wide=(0, 0, 1),
                 group="beard",
+                front=True,
                 **ink,
             ),
             lock(
@@ -1030,8 +1019,18 @@ def goultard():
                 0.7,
                 wide=(0, 0, 1),
                 group="beard",
+                front=True,
                 **ink,
             ),
+        ),
+        # Gather the hair into the tie even when seen from behind.
+        lock(
+            [(-37, 16, 0), (-55, -8, 0), (-76, -12, 0)],
+            [26, 19, 8],
+            hair,
+            1.0,
+            group="hair",
+            **ink,
         ),
         ball((-76, -12, 0), (13, 11, 12), "0b0705", ink="0b0705"),
         lock(
@@ -1081,7 +1080,7 @@ def amalia():
 
 def ruel():
     hair = ("fdfcdc", "e0dab2")
-    b = {"ink": "8f8b66", "group": "beard"}
+    b = {"ink": "8f8b66", "group": "beard", "front": True}
     return [
         ball((-52, 9, 0), (11, 14, 13), ("7a0f0e", "560807")),
         lock(
@@ -1097,7 +1096,6 @@ def ruel():
                 [5, 11, 5],
                 hair,
                 0.4,
-                front=True,
                 **b,
             ),
             lock(
@@ -1114,7 +1112,7 @@ def ruel():
                 0.5,
                 **b,
             ),
-            ball((26, -56, 20), (8, 8, 6), hair, ink="8f8b66"),
+            ball((26, -56, 20), (8, 8, 6), hair, ink="8f8b66", front=True),
         ),
     ]
 
@@ -1128,14 +1126,13 @@ def kabrok():
                 [(4, 0, 34), (-26, 4, 42), (-61, -27, 42)], [22, 20, 0.5], fur, 0.4, **f
             ),
             lock(
-                [(2, -14, 34), (-16, -32, 40), (-28, -54, 36)],
+                [(2, -14, 34), (-16, -32, 40), (-28, -47, 36)],
                 [18, 15, 0.5],
                 fur,
                 0.4,
                 **f,
             ),
         ),
-        ball((13, -49, 0), (36, 9, 28), ("d0cbbb", "aea893"), ink="87826e"),
         ball(
             (39, 12, 12),
             (6, 11, 9),
