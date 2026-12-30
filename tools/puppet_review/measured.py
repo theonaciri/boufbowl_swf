@@ -12,7 +12,8 @@ from . import anatomy, portraits
 from . import shapes as sw
 from .legends import HEADS
 from .native import grouped
-from .trace import Drawing, Piece, Z, curves, disc, hexa, lab, painted, rgb
+from .rig import redraw
+from .trace import Drawing, Piece, Z, curves, disc, flatten, hexa, lab, painted, rgb
 
 HERE = Path(__file__).parent
 CACHE = HERE.parents[1] / ".local/cast/measured"
@@ -152,12 +153,12 @@ class Player:
         out = []
         for key, make in self.face.layers(name.split("_")[1], tint):
             if key not in cache:
-                cache[key] = encode(make(), self.place)
+                cache[key] = encode(make(), self.place, 3.6 * self.scale)
             out += cache[key]
         return out
 
     def wing(self):
-        return encode(self.feathers, wing(self.origin, self.scale))
+        return encode(self.feathers, wing(self.origin, self.scale), 3.6 * self.scale)
 
 
 SKINS = {
@@ -229,10 +230,15 @@ def wing(origin, scale):
     return local
 
 
-def encode(pieces, place):
-    return grouped(
-        [(p.tint, sw.shape([(p.path, p.color, "", 0)], place)) for p in pieces]
-    )
+def encode(pieces, place, density=3.6):
+    """Traced areas with few curves. `density` is in reference pixels per pixel."""
+    out = []
+    for p in pieces:
+        d = redraw([q / density for q in flatten(p.path)])
+        if d:
+            paths = [(d, p.color, "", 0)]
+            out.append((p.tint, sw.shape(paths, lambda x, y: place(x * density, y * density))))  # fmt: skip
+    return grouped(out)
 
 
 def cached(folder, name, make):

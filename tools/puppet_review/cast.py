@@ -52,7 +52,7 @@ def artwork(id, *, folder=CACHE):
         if name.startswith("tete_") and name.endswith("_3"):
             return actor.draw(name, cache, tint)
         if name.startswith(("tete_", "cheveux")):
-            return angles.draw(id, name, tint, cache, folder)
+            return angles.draw(id, name, cache)
         if name in limbs:
             return actor.wing() if name == "aile_3" else native.costume(id, name)
         # Hair belongs to the head symbols, except from behind.

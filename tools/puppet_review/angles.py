@@ -1,103 +1,79 @@
 """Heads seen from the angles which no reference shows.
 
-The native face, with its eyes and expressions, is placed under the solids of
-`hair.py`. Everything goes in the head symbols, in the coordinates of the
-native heads, so the timelines of the game animate them unchanged.
+Every piece of a head is measured on its profile and placed once on the skull of
+`rig.py` by `wigs.py`. This file adds the bare head and the eyes of the original
+players, which keep their expressions, and puts each piece in the symbol which
+the timelines of the game expect.
 """
 
-import hashlib
-from pathlib import Path
+from functools import lru_cache
+from itertools import pairwise
 
-import cv2
 import numpy as np
+from shapely.geometry import Polygon, box
+from shapely.ops import unary_union
 
+from . import rig
 from . import shapes as sw
-from .hair import BUILT
-from .measured import cached
 from .native import SHAPES, dim, grouped, placed
-from .tint import EYES, HAIR, SKIN, TONES
-from .trace import Z, curves, disc, flatten
-from .volume import ANGLES, CENTER, SIZE, drawing
+from .portraits import BEARDS
+from .tint import EYES, HAIR, SKIN, TONES, Tint
+from .trace import flatten
+from .wigs import BUILT
 
 VIEWS = ("2", "2b", "f", "4", "4b", "d")
 BACK = ("4", "4b", "d")
-# Middle of the skull in each native head, in Flash pixels.
-MIDDLE = {"2": 10.0, "2b": 10.4, "4": 10.5, "4b": 11.0, "f": 11.3, "d": 11.2}
-# The native heads are a little wider than the solids in these views.
-STRETCH = {"2b": 1.04, "4b": 1.07}
 # From the head to the hair symbol, which the game draws over the neck.
 HAIR_AT = {"4": (-0.06, -0.16), "4b": (0.7, -0.04), "d": (0.16, -0.4)}
-CHIN = 22.65
+# The class sheets draw the heads a little larger than the native ones.
 GROW = 1.07
-SKULL_Y = 8.1
+LINE = rig.WIDTH
 
 # Donor of the face, then what differs from a plain tinted skin.
 FACES = {
     62: {"lib": 12, "ears": True}, 72: {"lib": 12, "white": "f1d29b", "iris": "0a0708"},
-    71: {"lib": 11, "white": "efd198", "iris": "102f2f"}, 102: {"lib": 12}, 101: {"lib": 61, "ring": 2.0},
+    71: {"bald": True, "lib": 11, "white": "efd198", "iris": "102f2f"}, 102: {"lib": 12}, 101: {"lib": 61, "ring": 2.0},
     112: {"lib": 12, "iris": "5e0607"},
-    111: {"lib": 11, "iris": "050401", "channel": HAIR, "ink": "6d7208"},
-    82: {"lib": 12, "iris": "040302", "base": ("fefefe", "faebc9"), "patch": "584e29"},
-    81: {"lib": 11, "iris": "040302", "base": ("fefefe", "faebc9"), "patch": "584e29"},
+    111: {"bald": True, "lib": 11, "iris": "050401", "channel": HAIR, "ink": "6d7208"},
+    82: {"bald": True, "lib": 12, "iris": "040302", "base": ("fefefe", "faebc9"), "patch": "584e29"},
+    81: {"bald": True, "lib": 11, "iris": "040302", "base": ("fefefe", "faebc9"), "patch": "584e29"},
     31: {"lib": 11, "iris": "030102", "ears": True}, 22: {"lib": 12, "iris": "d48a56"},
-    21: {"lib": 11, "iris": "d88649"}, 122: {"lib": 12, "iris": "6497a3", "ears": True},
-    121: {"lib": 61, "base": ("f0e2af", "cdbd86"), "white": "020101", "ink": "897a49", "fixed": True},
-    516: {"lib": 61, "base": ("d9d8d0", "a9a89d"), "white": "060505", "ink": "6f6d63", "fixed": True},
+    21: {"bald": True, "lib": 11, "iris": "d88649"}, 122: {"lib": 12, "iris": "6497a3", "ears": True},
+    121: {"lib": 61, "base": ("f0e2af", "cdbd86"), "white": "020101", "ink": "897a49", "fixed": True, "over": True},
+    516: {"lib": 61, "base": ("d9d8d0", "a9a89d"), "white": "060505", "ink": "6f6d63", "fixed": True, "over": True},
     52: {"lib": 12, "iris": "5cc9b4"}, 51: {"lib": 11, "iris": "5edcc9", "ink": "8a7a66", "ears": True},
     132: {"lib": 11, "base": ("e0e2d9", "a9a99d"), "round": True, "ink": "3d3d3c", "over": True, "fixed": True},
     131: {"lib": 11, "base": ("e0e2d9", "a9a99d"), "round": True, "ink": "3d3d3c", "over": True, "fixed": True},
-    41: {"lib": 11, "iris": "112829", "ears": True, "ink": "7a4a30"},
+    41: {"bald": True, "lib": 11, "iris": "112829", "ears": True, "ink": "7a4a30"},
     501: {"lib": 61, "ink": "2a1026"}, 505: {"lib": 61}, 506: {"lib": 12, "iris": "5e0607"},
-    509: {"lib": 11, "iris": "c9281d", "ears": True}, 511: {"lib": 11, "iris": "cd3120", "ink": "101b22"},
-    92: {"lib": 12, "round": True, "ink": "352e21", "hood": 19.6},
+    509: {"bald": True, "lib": 11, "iris": "c9281d", "ears": True}, 511: {"lib": 11, "iris": "cd3120", "ink": "101b22"},
+    92: {"lib": 12, "round": True, "ink": "352e21", "hood": 19.6, "over": True},
 }  # fmt: skip
 
 
-def middle(lib, view):
-    # The Iop heads sit one pixel aside in the front and back views.
-    return MIDDLE[view] + (1.0 if lib == 61 and view == "f" else 0.0)
+def fitted(item, view, tall=1.0, aside=0.0):
+    """Native drawing to twips of the generated head."""
 
-
-def fitted(item, lib, view):
     def place(x, y):
         u, v = placed(item, x, y)
-        u = MIDDLE[view] + (u - middle(lib, view)) * GROW
-        return u * 20, (CHIN + (v - CHIN) * GROW) * 20
+        u -= aside
+        v = 20.3 + (v - 20.3) * tall if tall != 1 else v
+        return grown(u, v, view)
 
     return place
 
 
+def grown(u, v, view, at=(0, 0)):
+    cx = rig.VIEWS[view][1]
+    return (cx + (u - cx) * GROW - at[0]) * 20, (rig.CHIN + (v - rig.CHIN) * GROW - at[1]) * 20  # fmt: skip
+
+
 def symbol(lib, name):
     heads = SHAPES["heads"][str(lib)]
-    return heads.get(name) or heads["tete_neutre_" + name.rsplit("_", 1)[1]]
-
-
-def without_ears(items, limit=None):
-    """Contour of the skull alone, for heads whose hair hides the ears.
-
-    `limit` cuts it at a height, for a hood which leaves the chin free.
-    """
-    main = max(
-        (i for i in items if i["fill"] == "808080"),
-        key=lambda i: np.ptp(points(i)[:, 0]) * np.ptp(points(i)[:, 1]),
-    )
-    fine = 12
-    m = np.zeros((30 * fine, 30 * fine), "uint8")
-    # Some heads have their jaw apart. Ears are the pieces on the sides.
-    jaw = [
-        i
-        for i in items
-        if i["fill"] == "808080" and np.ptp(points(i)[:, 0]) > 8 and i is not main
-    ]
-    for i in (main, *jaw):
-        p = (points(i) + 3) * fine
-        cv2.fillPoly(m, [np.round(p).astype("int32")], 1)
-    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, disc(3.4 * fine)) > 0
-    if limit:
-        m[round((limit + 3) * fine) :] = False
-    path = curves(m, turd=20, smooth=1.5)
-    scale = Z / fine
-    return path, lambda x, y: (x * scale - 3, y * scale - 3)
+    items = heads.get(name) or heads["tete_neutre_" + name.rsplit("_", 1)[1]]
+    # One symbol of the Cra F has several frames, stored one after the other.
+    again = [k for k, i in enumerate(items) if k and (i["d"], i["m"]) == (items[0]["d"], items[0]["m"])]  # fmt: skip
+    return items[: again[0]] if len(again) > 2 else items
 
 
 def points(item):
@@ -105,109 +81,45 @@ def points(item):
     return np.stack(placed(item, q[:, 0], q[:, 1]), 1)
 
 
-def silhouette(id, view):
-    """Drawn head on the canvas of the solids."""
-    lib = FACES[id]["lib"]
-    items = [i for i in symbol(lib, "tete_neutre_" + view) if i["tint"] == SKIN]
-    path, back = without_ears(items)
-    m = np.zeros((SIZE[1] * Z, SIZE[0] * Z), "uint8")
-    for q in flatten(path):
-        x, y = back(q[:, 0], q[:, 1])
-        wide = GROW * 3.6 / STRETCH.get(view, 1)
-        x = CENTER[0] - (x - middle(lib, view)) * wide
-        y = CENTER[1] + (CHIN + (y - CHIN) * GROW - SKULL_Y) * 3.6
-        cv2.fillPoly(m, [np.round(np.stack([x, y], 1) * Z).astype("int32")], 1)
-    return m > 0
+@lru_cache(None)
+def bare(view):
+    """Outline and shade of the head which the original players share."""
+    items = [i for i in symbol(12, "tete_neutre_" + view) if i["tint"] == SKIN and i["fill"] in ("808080", "54514a")]  # fmt: skip
+    wide = [i for i in items if np.ptp(points(i)[:, 0]) > 8]
+    whole = unary_union([rig.solid(points(i)) for i in wide]).buffer(0.1).buffer(-0.1)
+    # Below the hair line the native outline, above it the solid which turns.
+    top = box(-9, -9, 40, 12.5 if view not in ("2b", "4b") else 18.4)
+    head = (whole & rig.skull(view, 0.05) & top) | (whole - top)
+    shade = [i for i in wide if i["fill"] == "54514a"]
+    dark = unary_union([rig.solid(points(i)) for i in shade]) if shade else Polygon()
+    return rig.solid(head.buffer(0.3).buffer(-0.3)), dark
 
 
-def skull(id, name, view):
-    """Bare head: skin, shade and ears."""
+def skin(id, view):
+    """Bare head: skin and its shade."""
     face = FACES[id]
-    lib = face["lib"]
-    items = [i for i in symbol(lib, name) if i["tint"] == SKIN]
-    channel = face.get("channel", SKIN)
-    base = face.get("base")
-    if base:
-        channel = 0
-
-    def tone(grey):
-        if not base:
-            return grey
-        return base[1] if grey == "54514a" else base[0]
-
-    out = []
-    if not face.get("ears"):
-        path, back = without_ears(items)
-
-        def place(x, y):
-            u, v = back(x, y)
-            u = MIDDLE[view] + (u - middle(lib, view)) * GROW
-            return u * 20, (CHIN + (v - CHIN) * GROW) * 20
-
-        out += sw.shape([(path, tone("808080"), "00000073", 1)], place)
-        items = [i for i in items if i["fill"] == "54514a"]
-    for i in items:
-        fill = tone(i["fill"]) if i["fill"] else ""
-        out += sw.shape([(i["d"], fill, i["line"], 1)], fitted(i, lib, view))
-    if limit := face.get("hood"):
-        return [(channel, out), *hood(id, view, limit)]
-    return [(channel, out)]
+    head, dark = bare(view)
+    light, shadow = face.get("base") or ("808080", "54514a")
+    channel = 0 if face.get("base") else face.get("channel", SKIN)
+    paths = [(rig.outline(head), light, "", 0)]
+    if face.get("bald") and view in BACK:
+        dark = rig.night(view, head, 4.0)
+    if not dark.is_empty:
+        paths.append((rig.outline(dark & head), shadow, "", 0))
+    paths.append((rig.stroke(head.boundary), "", rig.LINE, LINE))
+    return [(channel, sw.shape(paths, lambda x, y: grown(x, y, view)))]
 
 
-def hood(id, view, limit):
-    """Tight cloth on the skull, down to a height."""
-    lib = FACES[id]["lib"]
-    items = [i for i in symbol(lib, "tete_neutre_" + view) if i["tint"] == SKIN]
-    path, back = without_ears(items, None if view in BACK else limit)
-
-    def place(x, y):
-        u, v = back(x, y)
-        u = MIDDLE[view] + (u - middle(lib, view)) * GROW
-        return u * 20, (CHIN + (v - CHIN) * GROW) * 20
-
-    shades = [i for i in items if i["fill"] == "54514a" and view in BACK]
-    out = [(HAIR, sw.shape([(path, "808080", "120f09ff", 6)], place))]
-    for i in shades:
-        out.append((HAIR, sw.shape([(i["d"], "54514a", "", 0)], fitted(i, lib, view))))
-    return out
-
-
-def glasses(view):
-    """Thin metal rims, with enough transparency to see every expression."""
-    frames = {"f": (159, 293, 42), "2b": (96, 235, 39), "2": (12, 111, 32)}
-    left, right, rx = frames[view]
-    y = 337
-    rim = "67797e"
-    bridge = f"M{left + rx} {y} Q{(left + right) // 2} {y - 24} {right - rx} {y}"
-    paths = [(bridge, "", rim, 5)]
-    for x in (left, right):
-        paths.append((sw.ellipse(x, y, rx, 50), "c7f5ff24", rim, 5))
-        glint = f"M{x - rx + 10} {y - 10} Q{x - rx + 12} {y - 28} {x - 9} {y - 38}"
-        paths.append((glint, "", "ffffffce", 6))
-    return sw.shape(paths, lambda x, y: (x, y))
-
-
-def chin_guard(view):
-    """Kabrok's angular collar sits behind his jaw, as in the profile."""
-    corners = {"f": (56, 226, 396), "2b": (28, 152, 370), "2": (-28, 57, 326)}
-    left, tip, right = corners[view]
-    return sw.shape(
-        [
-            (
-                f"M{left} 429 L{left + 38} 358 L{right - 32} 358 L{right} 427 L{tip} 505Z",
-                "d0cbbb",
-                "87826e",
-                8,
-            ),
-            (
-                f"M{left + 5} 428 L{tip} 484 L{right - 4} 414 L{right - 4} 426 L{tip} 500Z",
-                "aea893",
-                "",
-                0,
-            ),
-        ],
-        lambda x, y: (x, y),
-    )
+def eyeballs(items, aside):
+    """Outline of both eyes, with their lashes, the far one first."""
+    whole = unary_union([
+        rig.solid(np.stack(placed(i, q[:, 0], q[:, 1]), 1) - [aside, 0])
+        for i in items
+        if i["tint"] != SKIN and i["fill"].startswith(("000000", "ffffff"))
+        for q in flatten(i["d"])
+        if len(q) > 3 and np.ptp(q[:, 1]) > 3
+    ])  # fmt: skip
+    return sorted(rig.areas(whole.buffer(0.05)), key=lambda k: k.centroid.x)
 
 
 def eyes(id, name, view):
@@ -217,6 +129,9 @@ def eyes(id, name, view):
         name = "tete_neutre_" + view
     if face.get("round"):
         name = "tete_expression05_" + view
+    tall = face.get("tall", 1.0)
+    # The Iop M stands one pixel aside from the front.
+    aside = 1.15 if lib == 61 and view == "f" else 0.0
     entries = []
     # A few expressions repeat the jaw or an ear without its tint.
     items = [
@@ -224,6 +139,9 @@ def eyes(id, name, view):
         for i in symbol(lib, name)
         if i["tint"] != SKIN and i["fill"] not in ("808080", "54514a")
     ]
+    # Her neutral face at 2b still has the angry eyes of the Cra M below her own.
+    if lib == 12 and view == "2b" and name.split("_")[1] in ("neutre", "expression01"):
+        items = items[4:]
     # The Cra F keeps an untinted copy of her iris under the tinted one.
     if any(i["fill"] == "cccccc" and i["tint"] != EYES for i in items):
         items = [
@@ -240,16 +158,28 @@ def eyes(id, name, view):
             for i in items
             if i["fill"] in ("ffffff", "000000") or points(i)[:, 1].min() > limit
         ]
+    if id in BEARDS:
+        # The moustache hides the mouth, as in the profile.
+        items = [i for i in items if points(i)[:, 1].min() < 20.4]
+    if face.get("fixed") and not face.get("round"):
+        items = [i for i in items if i["fill"] or points(i)[:, 1].max() < 20.6]
     dark = [i for i in items if i["fill"] == "000000"]
     if face.get("patch"):
-        # Dark fur around the eyes, wider than their outline.
-        for i in (i for i in items if i["fill"].startswith("000000")):
-            entries.append(
-                (
-                    HAIR,
-                    sw.shape([(i["d"], "808080", "808080", 62)], fitted(i, lib, view)),
-                )
-            )
+        # Dark fur around the eyes. It keeps its shape when they close.
+        fur = [
+            *eyeballs(symbol(lib, "tete_neutre_" + view), aside),
+            *eyeballs(items, aside),
+        ]
+        middle = np.mean([k.centroid.x for k in fur[:2]])
+        far, near = (
+            unary_union([k for k in fur if (k.centroid.x < middle) == left])
+            .buffer(1.35)
+            .buffer(-0.3)
+            for left in (True, False)
+        )
+        inside = bare(view)[0].buffer(-0.12)
+        around = (far - near.buffer(0.18)) | (near - far.buffer(0.18))
+        entries.append((HAIR, sw.shape([(rig.outline(around & inside), "808080", "", 0)], lambda x, y: grown(x, y, view))))  # fmt: skip
     if face.get("ring"):
         for i in dark:
             entries.append(
@@ -257,7 +187,7 @@ def eyes(id, name, view):
                     0,
                     sw.shape(
                         [(i["d"], "000000", "000000", round(10 * face["ring"]))],
-                        fitted(i, lib, view),
+                        fitted(i, view, tall, aside),
                     ),
                 )
             )
@@ -275,54 +205,83 @@ def eyes(id, name, view):
         elif fill == "000000":
             fill = face.get("ink", "0b0706")
         entries.append(
-            (channel, sw.shape([(i["d"], fill, i["line"], 1)], fitted(i, lib, view)))
+            (
+                channel,
+                sw.shape(
+                    [(i["d"], fill, i["line"], LINE)], fitted(i, view, tall, aside)
+                ),
+            )
         )
     if id in (51, 52):
         entries.append((0, glasses(view)))
     return entries
 
 
-def beard(solid):
-    """What hangs from the face stays with the head, behind the neck."""
-    return solid.p[:, 0].mean() > 12
+def glasses(view):
+    """Round glasses in front of the native eyes. The far one turns away."""
+    rims = {
+        "f": [(15.1, 17.4, 3.7), (7.2, 17.4, 3.7)],
+        "2b": [(12.0, 18.6, 3.6), (5.1, 18.0, 2.9)],
+        "2": [(6.9, 18.5, 3.7), (1.5, 17.2, 1.7)],
+    }[view]
+    (x0, y0, r0), (x1, y1, r1) = rims
+    paths = [(f"M{x0 - r0} {y0 - 0.5}Q{(x0 - r0 + x1 + r1) / 2} {min(y0, y1) - 1.6} {x1 + r1} {y1 - 0.5}", "", "67797e", 7)]  # fmt: skip
+    for x, y, r in rims:
+        paths.append((round_path(x, y, r, 3.8), "e6fbff38", "67797e", 7))
+        paths.append((f"M{x - r * 0.62} {y - 1.2}Q{x - r * 0.45} {y - 2.5} {x - r * 0.05} {y - 2.9}", "", "ffffffd8", 8))  # fmt: skip
+    return sw.shape(paths, lambda x, y: grown(x, y, view))
 
 
-def hair(id, view, tint, folder, part):
-    """Solids of the character, projected once and kept on disk."""
-    code = b"".join(
-        Path(__file__).with_name(f"{f}.py").read_bytes()
-        for f in ("angles", "hair", "volume", "trace", "tint")
-    )
-    name = f"hair-{id}-{view}{part}-{hashlib.md5(code).hexdigest()[:10]}.pkl"
-
-    def make():
-        solids = BUILT[id]()
-        if part:
-            solids = [s for s in solids if beard(s) == (part == "beard")]
-        d = drawing(solids, ANGLES[view], skull=silhouette(id, view))
-        return [tuple(p) for p in d.pieces(tint=tint)] if d else []
-
-    return cached(folder, name, make)
+def round_path(x, y, rx, ry):
+    """Oval in eight curves."""
+    a = np.arange(9) * np.pi / 4
+    k = 1 / np.cos(np.pi / 8)
+    d = f"M{x + rx:.2f} {y:.2f}"
+    for b, c in pairwise(a):
+        m = (b + c) / 2
+        d += f"Q{x + rx * k * np.cos(m):.2f} {y + ry * k * np.sin(m):.2f} {x + rx * np.cos(c):.2f} {y + ry * np.sin(c):.2f}"  # fmt: skip
+    return d + "Z"
 
 
-def solids(id, view, tint, folder, part="", at=(0, 0)):
-    def place(x, y):
-        u = MIDDLE[view] - (x - CENTER[0]) / 3.6 * STRETCH.get(view, 1) - at[0]
-        return u * 20, (SKULL_Y + (y - CENTER[1]) / 3.6 - at[1]) * 20
+def pieces(id, view, paths, at=(0, 0)):
+    """Paths of the rig in the colour channels of the player.
 
-    return [
-        (channel, sw.shape([(path, color, "", 0)], place))
-        for path, color, channel in hair(id, view, tint, folder, part)
-    ]
+    A tone is a colour of the reference, or `s` and a grey for the bare skin.
+    """
+    known = Tint(id)
+    face = FACES[id]
+    base = face.get("base")
+
+    def tint(tone):
+        if len(tone) == 7:
+            if base:
+                return 0, base[tone[1:] == "54514a"]
+            return face.get("channel", SKIN), tone[1:]
+        return known(tone)
+
+    out = []
+    channel = 0
+    for d, fill, line, width in paths:
+        if fill:
+            channel, fill = tint(fill)
+        # Black ink darkens any colour. Another ink keeps its own.
+        own = 0 if line and not line.startswith("000000") else channel
+        out.append((own, sw.shape([(d, fill, line, width)], lambda x, y: grown(x, y, view, at))))  # fmt: skip
+    return out
 
 
-def draw(id, name, tint, cache, folder):
+@lru_cache(None)
+def built(id, view):
+    return rig.render(BUILT[id](), view, bare(view)[0])
+
+
+def draw(id, name, cache):
     """Layers of one head symbol, or of the hair seen from behind."""
     if name.startswith("cheveux"):
         view = name.split("_")[1]
         if view not in BACK:
             return []
-        return grouped(solids(id, view, tint, folder, "hair", HAIR_AT[view]))
+        return grouped(pieces(id, view, built(id, view)[1], HAIR_AT[view]))
     _, expression, view = name.split("_")
     fixed = FACES[id].get("fixed") or FACES[id].get("round")
     same = "neutre" if fixed or view in BACK else expression
@@ -332,13 +291,11 @@ def draw(id, name, tint, cache, folder):
             cache[key] = grouped(make())
         return cache[key]
 
-    base = once(("skull", view), lambda: skull(id, "tete_neutre_" + view, view))
-    part = "beard" if view in BACK else ""
-    over = once(("hair", view), lambda: solids(id, view, tint, folder, part))
+    behind, front = built(id, view)
+    base = once(("skull", view), lambda: [*pieces(id, view, behind), *skin(id, view)])
     if view in BACK:
-        return [*base, *over]
-    if id == 511:
-        base = [*chin_guard(view), *base]
+        return base
+    over = once(("hair", view), lambda: pieces(id, view, front))
     look = once(("eyes", view, same), lambda: eyes(id, name, view))
     return [*base, *over, *look] if FACES[id].get("over") else [*base, *look, *over]
 

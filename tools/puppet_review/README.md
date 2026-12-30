@@ -17,7 +17,9 @@ Ils gardent le Crâ de leur sexe.
 Les trois planches `assets/site/restoration/field-classes-{1,2,3}.webp` montrent
 les classes de profil. Les captures `field-references/` montrent les légendes et
 la Roublarde en match. Aucune ne montre un autre angle : les vues de face et de
-dos sont une interprétation.
+dos sont une interprétation. Elles partent du profil, et les illustrations du
+site (`<classe>-default.webp`, `-winner.webp`, `-draw.webp`) tranchent ce qu’il
+cache, comme l’autre côté d’une frange.
 
 ## Construction
 
@@ -30,11 +32,34 @@ propres à une classe sont redessinées. La tête est entièrement générée.
 | `sources.py`, `anatomy.py`, `trace.py` | Détoure un personnage, isole sa tête et mesure ses aplats et ses traits, convertis en courbes |
 | `measured.py`, `portraits.py` | Profil (`tete_*_3`) et ses dix expressions |
 | `legends.py` | Profil dessiné des légendes et de la Roublarde, à partir du pantin de leur classe |
-| `hair.py`, `volume.py` | Coiffures, coiffes, cornes et barbes en solides 3D, projetés sous chaque angle |
-| `angles.py` | Autres angles : visage, yeux et expressions du jeu, puis les solides |
+| `rig.py` | Crâne tournant mesuré sur les têtes du jeu, et pièces vectorielles posées dessus |
+| `wigs.py` | Coiffures, coiffes, cornes et barbes des 26 personnages, relevées sur leur profil |
+| `angles.py` | Autres angles : tête nue, yeux et expressions du jeu, puis les pièces de `wigs.py` |
+| `originals.py`, `originals.json` | Les cinq pantins d’origine refaits à partir de leur seul profil, pour juger la méthode |
 | `native.py`, `native_shapes.json` | Pièces de costume, bandages, queues et ailes sur les formes du jeu |
 | `tint.py` | Lien entre les teintes et les couleurs du joueur |
 | `shapes.py`, `build.py`, `cast.py` | Encodage SWF, classes de liaison (SDK AIR) et bibliothèques |
+
+### Tourner une tête
+
+Les cinq pantins d’origine partagent un crâne. `rig.py` en garde la demi-largeur,
+la demi-profondeur et le milieu à chaque hauteur, l’angle de chaque vue et la
+plongée de la caméra (12°). Dans `wigs.py`, chaque pièce est lue sur le profil,
+une seule fois :
+
+- `S(x, y)` donne le point du crâne vu à cet endroit du profil, `Q(x, y, n)` un
+  point de l’espace, à `n` pixels sur le côté, et `F(x, y)` un point lu de face ;
+- `cap` et `Patch` se posent sur le crâne (chevelure, bandeau, masque), `Lock`
+  est une mèche, `Puff` un volume au contour du profil, `Ball` une boule ;
+- les pièces d’un même `group` partagent un seul contour, comme dans le jeu. Le
+  crâne cache ce qui passe derrière lui.
+
+Ombre des cheveux, oreilles et trait fin reprennent ceux des originaux. Chaque
+contour devient quelques courbes quadratiques, coins vifs conservés.
+
+`test_rig` refait les cinq originaux et compare leur silhouette à celle du jeu
+dans les six autres vues. Après un changement de `rig.py`, vérifier aussi à l’œil :
+ce score ne juge ni les ombres ni les mèches.
 
 Points à respecter :
 
@@ -50,11 +75,11 @@ Points à respecter :
 ## Reconstruire et vérifier
 
 Outils : SDK AIR 51, Java, FFDec, Bun, Chromium de Playwright, et un environnement
-Python avec `numpy opencv-python-headless pillow fonttools potracer`.
+Python avec `numpy opencv-python-headless pillow fonttools potracer shapely`.
 
 ```sh
 python3 -m tools.puppet_review.cast            # ou les numéros voulus
-python3 -m unittest tools.puppet_review.test_cast
+python3 -m unittest tools.puppet_review.test_cast tools.puppet_review.test_rig
 python3 -m tools.puppet_review.probe           # client de contrôle, après bun run build
 cd .local/cast && export PYTHONPATH=../..
 POSES=AnimStatique_2,AnimStatique_4 bun ../../tools/puppet_review/batch.mjs 62 112

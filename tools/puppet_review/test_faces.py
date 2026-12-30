@@ -102,9 +102,15 @@ class FaceSheets(unittest.TestCase):
             )
             current[idx] = ("tint", 1, layers[:-1])
             if name == "tete_expression01_f":
+                # The run of the eyes: last path first, first one gone, second redrawn.
                 self.assertEqual(len(current), len(old) + 2)
-                self.assertEqual(current[2], old[9])
-                self.assertNotEqual(current[3], old[2])
+                start = 0
+                for label, channel, layers in faces.pieces(old, "f"):
+                    if label.startswith("Yeux"):
+                        break
+                    start += 1 if channel else len(layers)
+                self.assertEqual(current[start], old[start + len(layers) - 1])
+                self.assertNotEqual(current[start + 1], old[start + 1])
             else:
                 self.assertEqual(current, old)
 
@@ -167,10 +173,12 @@ class FaceSheets(unittest.TestCase):
                 self.assertEqual(heads, [f"tete_{e}_{v}" for e, v in faces.CELLS])
 
     def test_reframe_preserves_inkscape_paths(self):
-        path = cast.RETOUCHES / "62.svg"
-        original = ET.parse(path).getroot()
+        # A path moved by hand keeps its own nodes when the sheet is laid out again.
+        path = "62.svg"
+        original = ET.fromstring(self.data)
+        next(original.iter(SVG + "path")).set("transform", "translate(3 5)")
         parts = self.parts.copy()
-        faces.apply(path, path.read_bytes(), 62, parts)
+        faces.apply(path, ET.tostring(original), 62, parts)
         data = faces.sheet(62, self.info, parts, stored=original)
         before = {p.get("id"): p.attrib for p in original.iter(SVG + "path")}
         after = {p.get("id"): p.attrib for p in ET.fromstring(data).iter(SVG + "path")}

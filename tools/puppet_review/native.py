@@ -329,7 +329,7 @@ def tail(id, angle):
 
 
 def wing(name):
-    colors = {"ffffdb": "23211d"}
+    colors = {"ffffdb2c": "23211d"}
     items = [
         {**i, "line": "0a0908ff" if i["line"] else ""} for i in SHAPES["wings"][name]
     ]

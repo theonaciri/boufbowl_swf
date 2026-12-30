@@ -1,0 +1,84 @@
+"""The rotating head must give back the angles which the game has."""
+
+import json
+import unittest
+from itertools import product
+from multiprocessing import Pool
+from pathlib import Path
+
+import numpy as np
+from shapely.geometry import Polygon
+from shapely.ops import unary_union
+
+from . import angles, originals, rig, wigs
+from .cast import ACTORS
+
+OUTLINES = json.loads(Path(__file__).with_name("originals.json").read_text())
+SEEN = ("2", "2b", "f", "4", "4b", "d")
+
+
+def silhouette(pieces, view):
+    """Everything which a head covers on the canvas."""
+    head = rig.skull(view) if view == "3" else angles.bare(view)[0]
+    bodies = [p.body(view) for p in pieces if not isinstance(p, rig.Line) and (not p.only or view in p.only)]  # fmt: skip
+    return unary_union([head, *bodies])
+
+
+def shared(a, b):
+    return (a & b).area / (a | b).area
+
+
+def drawn(place):
+    behind, front = angles.built(*place)
+    return *place, [d for d, *_ in (*behind, *front)]
+
+
+class RotatingHead(unittest.TestCase):
+    def test_original_players_from_their_profile(self):
+        scores = {}
+        for id, views in OUTLINES.items():
+            pieces = originals.BUILT[int(id)]()
+            for view in SEEN:
+                drawn = unary_union([Polygon(q).buffer(0) for q in views[view]])
+                scores[id, view] = shared(silhouette(pieces, view), drawn)
+        for key, score in scores.items():
+            self.assertGreater(score, 0.72, key)
+        self.assertGreater(np.mean(list(scores.values())), 0.83)
+
+    def test_skull_follows_the_native_heads(self):
+        for view in ("2", "2b", "f"):
+            self.assertGreater(shared(rig.skull(view), angles.bare(view)[0]), 0.9, view)
+
+    def test_places_of_the_profile_come_back(self):
+        for x, y in ((2, 9), (8, 12), (14, 16), (18, 6)):
+            az, down, _ = rig.S(x, y)
+            np.testing.assert_allclose(
+                rig.on_canvas(az, down, "3")[:2], (x, y), atol=1e-6
+            )
+            for n in (-6, 0, 7):
+                np.testing.assert_allclose(
+                    rig.project(rig.Q(x, y, n), "3")[:2], (x, y), atol=1e-6
+                )
+
+    def test_curves_have_few_points(self):
+        t = np.linspace(0, 2 * np.pi, 400)
+        round_ = rig.fit(np.c_[9 * np.cos(t), 11 * np.sin(t)])
+        self.assertLessEqual(round_.count("Q"), 12)
+        square = rig.fit(np.array([(0, 0), (9, 0), (9, 9), (0, 9), (0, 0)], float))
+        self.assertEqual((square.count("L"), square.count("Q")), (4, 0))
+
+    def test_every_player_in_every_angle(self):
+        self.assertEqual(set(wigs.BUILT), set(ACTORS))
+        with Pool(4) as pool:
+            for id, view, paths in pool.imap_unordered(drawn, product(ACTORS, SEEN), 6):
+                with self.subTest(id=id, view=view):
+                    self.assertTrue(paths)
+                    self.assertNotIn("nan", "".join(paths))
+                    # A hand can edit it: the traced heads had thousands of curves.
+                    self.assertLess(
+                        sum(d.count("Q") + d.count("L") for d in paths), 420
+                    )
+
+
+if __name__ == "__main__":
+    unittest.main()
