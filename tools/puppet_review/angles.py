@@ -261,17 +261,6 @@ def eyes(id, name, view):
                     ),
                 )
             )
-    # The donor's open mouth comes with a longer jaw. Fit its teeth, fill
-    # and outline (which share one matrix) to our neutral skull in twips.
-    mouth = next((i["m"] for i in items if i["fill"] == "993333"), None)
-
-    def shout(x, y):
-        if view == "2":
-            return 39 + 12 * x - y, 412 + 6 * y
-        if view == "2b":
-            return 149 + 12 * x - 4 * y, 423 - 3 * x + 10 * y
-        return 208 + 13 * x - 6 * y, 408 - 3 * x + 10 * y
-
     for i in items:
         fill, channel = i["fill"], 0
         if i["tint"] == EYES:
@@ -285,8 +274,9 @@ def eyes(id, name, view):
             fill = face.get("white", "ffffff")
         elif fill == "000000":
             fill = face.get("ink", "0b0706")
-        place = shout if i["m"] == mouth else fitted(i, lib, view)
-        entries.append((channel, sw.shape([(i["d"], fill, i["line"], 1)], place)))
+        entries.append(
+            (channel, sw.shape([(i["d"], fill, i["line"], 1)], fitted(i, lib, view)))
+        )
     if id in (51, 52):
         entries.append((0, glasses(view)))
     return entries
