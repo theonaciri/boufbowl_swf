@@ -1,6 +1,6 @@
 # Dessiner un pantin à partir de son profil
 
-Guide pour reprendre le travail : corriger un des 26 pantins générés ou en
+Guide pour reprendre le travail : corriger un des 28 pantins générés ou en
 ajouter un. Le [README](README.md) décrit les fichiers, la construction et les
 retouches dans Inkscape. Ce guide explique **comment dessiner et juger**.
 
@@ -131,7 +131,30 @@ tombe sur le raccord visible au profil du Xélor M.
 ### Tatouages
 
 `native.flames` dessine l’encre des Sacrieurs et de Kriss sur chaque `avantBras_*`,
-au-dessus de la peau du jeu : celle-ci garde la couleur du joueur.
+au-dessus de la peau du jeu : celle-ci garde la couleur du joueur. `native.heart` pose
+le cœur brisé de Kriss sur les torses vus de face, à sa gauche.
+
+### Barbichette de Kriss
+
+Touffe blanche, tube gainé et embout ivoire : `legends.GOATEE` les décrit une fois, le
+long d’un axe, et `CHIN` donne le menton et la pointe de chaque vue. Le profil la reçoit
+en tracé exact, car la vectorisation effacerait des pièces aussi fines. Elle descend
+avec le menton quand la bouche s’ouvre (`expression09`).
+
+### Masque du Zobal
+
+Un masque blanc devant une crinière rouge, d’après cinq petites captures de match (deux
+diagonales de face, deux de dos, un profil) et les illustrations. `angles.MASK` donne le
+bord bas du masque : le menton garde dessous la couleur de peau du joueur. `legends.NOSE`
+place le nez, un cône devant les yeux, comme la barbichette de Kriss. Aucune paupière ne
+bouge : le profil est encodé en tracé exact, sans vectorisation.
+
+### Capuche noire des Roublards
+
+Leur paupière prend la teinte de la capuche. Un œil fermé est dessiné en clair, sinon il
+disparaît sur le noir (`shut` dans `angles.eyes`). Le Roublard porte la même capuche que
+la Roublarde : seuls la queue, les yeux, le bijou et les manches changent. La boufballe
+de la capture n’appartient pas au pantin.
 
 ## Corriger un personnage
 
@@ -149,7 +172,7 @@ Demander avant d’écarter une retouche.
 
 ## Ajouter un personnage
 
-Il manque le Roublard M (91), les deux Zobals (141, 142) et douze légendes :
+Il manque la Zobal F (142) et douze légendes :
 
 | Numéro | Légende | Classe | Numéro | Légende | Classe |
 | --- | --- | --- | --- | --- | --- |
@@ -160,7 +183,7 @@ Il manque le Roublard M (91), les deux Zobals (141, 142) et douze légendes :
 | 508 | Evangelyne, F | Crâ | 517 | Armand, M | Sadida |
 | 510 | Chauchane, F | Eniripsa | 518 | Skunk, M | Zobal |
 
-Aucune capture de match n’est connue pour ces quinze-là. Chercher d’abord une vraie
+Aucune capture de match n’est connue pour ces treize-là. Chercher d’abord une vraie
 capture. À défaut, partir des illustrations
 `assets/site/restoration/<personnage>-<pose>.webp` et le dire : le profil devient
 alors lui aussi une interprétation. Une légende garde le profil, l’œil et le corps
@@ -221,7 +244,7 @@ Regarder à la taille du match autant qu’en grand. Défauts déjà rencontrés
 `test_rig` refait les cinq originaux à partir de leur profil et compare les
 silhouettes : 84 % de surface commune en moyenne, 75 % au moins. Il vérifie aussi
 le nombre de courbes. Il ne juge ni les ombres ni les mèches. **Après un
-changement de `rig.py`, regarder `look originals` et les 26 têtes.**
+changement de `rig.py`, regarder `look originals` et les 28 têtes.**
 
 ## Garder un dessin léger
 
@@ -259,7 +282,7 @@ python3 -m unittest tools.puppet_review.test_cast tools.puppet_review.test_rig \
 ```
 
 Avant d’effacer une planche, lancer `faces status` (environ deux minutes pour les
-26) : une retouche pas encore importée serait perdue. Contrôler ensuite dans le vrai
+28) : une retouche pas encore importée serait perdue. Contrôler ensuite dans le vrai
 client, comme décrit dans le [README](README.md#reconstruire-et-vérifier).
 Regrouper les personnages, puis :
 

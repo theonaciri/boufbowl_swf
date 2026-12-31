@@ -26,6 +26,7 @@ from .rig import (
     Veil,
     cap,
     ears,
+    project,
     spot,
     twin,
 )
@@ -538,11 +539,11 @@ def sram_f():
     ]  # fmt: skip
 
 
-def skullcap(edge, tones):
+def skullcap(edge, tones, low=((112, 17.8), (150, 18.6)), **more):
     """Back of a skull, behind the line which runs over its top."""
-    line = [S(*q) for q in edge]
-    back = [(360 - a, y, *c) for a, y, *c in line[::-1]]
-    return Patch([*line, (112, 17.8), (150, 18.6), (210, 18.6), (248, 17.8), *back, (270, 0, 1), (90, 0, 1)], *tones, dusk=1.0, out=0.1)  # fmt: skip
+    half = [*(S(*q) for q in edge), *low]
+    back = [(360 - a, y, *c) for a, y, *c in half[::-1]]
+    return Patch([*half, *back, (270, 0, 1), (90, 0, 1)], *tones, **{"dusk": 1.0, "out": 0.1, **more})  # fmt: skip
 
 
 def teeth():
@@ -807,8 +808,6 @@ def kriss():
         Drawn(tufts, hair[0], level=0.25),
         *twin(sidelock([Q(13.2, 13.0, 7.6), Q(13.5, 16.4, 8.6), Q(12.4, 19.6, 7.8)], [1.3, 1.4, 0.9, 0], hair, group="side*", under=True, cut=None)),
         Patch(strip(low, top), *band, out=0.7, lift=0.1, shades=[strip([(a, y + 0.8, *c) for a, y, *c in low], mid)]),
-        # Rooted under the chin, then bent forward to a point.
-        Lock([Q(4.9, 20.6), Q(5.4, 24.6), Q(2.0, 27.8)], [1.25, 1.35, 0.8, 0], "3b3320", "241e11", wide=(1, 0, 0), flat=0.95, cut=0.2, lift=-30, ink="1d180dff"),
     ]  # fmt: skip
 
 
@@ -900,6 +899,17 @@ def jack():
     ]  # fmt: skip
 
 
+def roublard():
+    cloth, bead = ("352e21", "231d12"), ("b3211d", "7a1210")
+    return [
+        cap([(0, 17.4), S(5, 19.6), S(9, 20.3), (100, 18.6), (140, 18.8), (180, 19.0)], *cloth),
+        *ears(SKIN, over=True),
+        *twin(Ball(Q(13.6, 18.9, 7.6), 1.6, *bead, glint="e2584c", group="earring*")),
+        # The tail comes straight out of the hood.
+        Puff([(17.4, 1.2), (20.4, -2.2), (23.6, -3.7), (27.0, -1.8), (29.6, 1.2), (31.6, 4.0), (32.9, 6.6, 1), (29.6, 5.8), (25.6, 5.8, 1), (25.0, 8.4), (23.9, 10.4, 1), (22.2, 8.6), (19.6, 7.4)], *cloth, thick=2.8, soft=2.6, bulge=0.4, group="tail", dark_low=0.55, dark_in=[(19, 4.4), (25.6, 5.8), (33, 6.8, 1), (27, 12), (19, 10)]),
+    ]  # fmt: skip
+
+
 def roublarde():
     cloth, gold = ("352e21", "231d12"), ("f7d70f", "c9a80a")
     return [
@@ -911,9 +921,51 @@ def roublarde():
     ]  # fmt: skip
 
 
+def lobe(view, wide, high=2.15):
+    """Ear moulded in a mask: its outline starts behind and dies on the cheek."""
+    x, y, _ = project(P(94, 13.2), view)
+    turn = lambda *degrees: [(x + wide * np.cos(np.radians(a)), y + high * np.sin(np.radians(a))) for a in degrees]  # fmt: skip
+    line = [*turn(115, 70, 20, -30, -80, -130), (x - 0.98 * wide, y - 0.15 * high)]
+    return Drawn({view: turn(*range(0, 360, 45))}, "ffffff", line=False, seams={view: [line]}, level=9.0 if view[0] == "4" else 3.0, only=(view,))  # fmt: skip
+
+
+def zobal_m():
+    red, bone, gold = ("e72739", "b71b2d"), ("ffffff", "c9c9c9"), ("e0a53a", "b8601a")
+    # On each angle: grey lids over the eyes, then the torn paint at their outer corner.
+    lids = {
+        "f": [(12.3, 16.8, 1), (12.4, 14.6), (13.8, 12.7), (16.0, 12.2), (17.4, 13.2), (17.7, 14.6, 1)],
+        "2b": [(8.6, 18.2, 1), (8.8, 15.6), (10.4, 13.8), (12.6, 13.4), (14.3, 14.4), (14.9, 16.0, 1)],
+        "2": [(4.1, 17.2, 1), (4.0, 15.0), (5.2, 13.2), (7.2, 12.8), (9.0, 13.8), (9.7, 15.9, 1)],
+    }  # fmt: skip
+    torn = {
+        "f": [(17.0, 15.0, 1), (18.2, 16.6, 1), (17.4, 17.2, 1), (17.9, 19.0, 1), (16.6, 18.8, 1), (16.4, 20.6, 1), (15.0, 20.0, 1)],
+        "2b": [(14.0, 16.6, 1), (15.9, 18.0, 1), (14.4, 18.8, 1), (14.9, 20.7, 1), (13.4, 20.4, 1), (12.6, 22.0, 1), (11.6, 21.0, 1)],
+        "2": [(9.0, 16.4, 1), (11.2, 17.7, 1), (9.6, 18.6, 1), (10.2, 20.5, 1), (8.6, 20.2, 1), (7.8, 21.6, 1), (6.6, 20.6, 1)],
+    }  # fmt: skip
+    far = {
+        "lid": {"f": flank(lids["f"], "f"), "2b": [(2.7, 14.6, 1), (3.0, 12.6), (4.6, 12.6), (6.4, 14.6), (7.1, 17.6, 1)], "2": [(0.2, 13.2, 1), (0.9, 11.6), (1.8, 13.0), (2.4, 17.0, 1)]},
+        "torn": {"f": flank(torn["f"], "f"), "2b": [(2.8, 15.4, 1), (2.7, 18.2, 1), (3.7, 18.0, 1), (4.0, 20.0, 1), (5.0, 19.6, 1)]},
+    }  # fmt: skip
+    return [
+        skullcap([(8.6, 0.4), (11.4, 3.0), (13.2, 7), (13.7, 11), (13.3, 15), (12.6, 18.4)], red, ((112, 19.8), (150, 21.0), (180, 21.4)), group="hair", crease=None),
+        *(Line([(a - 13, 3.6), (a - 19, 6.4), (a - 20, 9.4)], "c9c9c9", out=0.02) for a in (0, 6)),
+        *(Drawn(k, "b1b1b1", line=False) for k in (far["lid"], lids)),
+        *(Drawn(k, "7b1b21", line=False) for k in (far["torn"], torn)),
+        *twin(
+            Ball(P(94, 13.2), (2.1, 2.1, 1.5), *bone, group="ear*", only=("f", "d")),
+            Ball(P(92, 17.0, 0.4), (1.1, 1.3, 1.0), *gold, glint="f7d58a", group="earring*"),
+        ),
+        *(lobe(view, *rest) for view, *rest in (("2", 1.9), ("2b", 1.5), ("4", 1.8), ("4b", 1.7))),
+        # Hair behind the mask, then its flames: the highest at the back, a lower one on each side.
+        mane([(9.5, 0.6), (12.4, -1.6), (17, -3.2), (22, -3.4), (24.6, 0.4), (25, 6), (24.4, 11), (22.6, 15.6), (20.5, 18.4), (13, 19)], red, 7.4, 7.0, waist=[(-4, 0.35), (0, 0.6), (5, 0.95), (9, 1.0)]),
+        mane([(11, 0), (13, -1.8), (16.9, -4.6, 1), (19, -3.2, 1), (22, -6), (26, -9.4, 1), (25.4, -4), (25.6, 1.0, 1), (29.0, 0, 1), (27.6, 5), (25.2, 8.6, 1), (28.2, 9.8, 1), (25, 14.6), (20.5, 18.4), (14, 14)], red, 5.0, 3.4, bulge=0.0),
+        *twin(mane([(13, 1), (16.4, -1.6), (21.6, -5.4, 1), (22.4, 0), (23.6, 6), (20, 13), (14, 12)], red, 3.8, 2.8, bulge=0.0, aside=4.0)),
+    ]  # fmt: skip
+
+
 BUILT = {
     62: iop_f, 72: osamodas_f, 71: osamodas_m, 102: sacrieur_f, 101: sacrieur_m, 112: sadida_f, 111: sadida_m,
     82: lambda: pandawa(True), 81: lambda: pandawa(False), 31: eniripsa_m, 22: ecaflip_f, 21: ecaflip_m,
     122: sram_f, 121: sram_m, 52: feca_f, 51: feca_m, 132: xelor_f, 131: xelor_m, 41: enutrof_m,
-    501: kriss, 505: goultard, 506: amalia, 509: ruel, 511: kabrok, 516: jack, 92: roublarde,
+    501: kriss, 505: goultard, 506: amalia, 509: ruel, 511: kabrok, 516: jack, 92: roublarde, 91: roublard, 141: zobal_m,
 }  # fmt: skip

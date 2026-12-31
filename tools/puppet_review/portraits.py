@@ -61,7 +61,7 @@ EYES = {
     ],
     92: [(12, -199), (18, -207), (31, -207), (33, -190), (25, -178), (14, -182)],
 }
-MASKS = (121, 131, 132, 516)  # Skulls and goggles: no eyelid to close.
+MASKS = (121, 131, 132, 141, 516)  # Skulls and goggles: no eyelid to close.
 BEARDS = (41, 505, 509)
 SETS = ("neutre",) + tuple(f"expression0{i}" for i in range(1, 10))
 
@@ -124,7 +124,7 @@ class Face:
         lid = ids[count.argmax()]
         # Prefer bare skin to a fringe or a hat next to the eye.
         near = [k for k in ids if np.linalg.norm(drawing.color[k] - skin) < 12]
-        if near and id != 92:
+        if near and id not in (91, 92):
             lid = max(near, key=lambda k: count[list(ids).index(k)])
         if patch:
             lid = max(patch, key=lambda k: (area == k).sum())

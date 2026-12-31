@@ -26,7 +26,7 @@ package com.ankamagames.boufbowl.resolution.display.animation
       
       // Skins found in assets/sprites/skins, original or drawn for this project.
       // The others fall back to the Cra of the same gender.
-      private static const PUPPETS:Array = [11,12,21,22,31,32,41,42,51,52,61,62,71,72,81,82,92,101,102,111,112,121,122,131,132,501,505,506,509,511,516];
+      private static const PUPPETS:Array = [11,12,21,22,31,32,41,42,51,52,61,62,71,72,81,82,91,92,101,102,111,112,121,122,131,132,141,501,505,506,509,511,516];
       
       private static const LOOK_PATTERN:RegExp = /\{(.+)\|(.*)\|(.*)\}/i;
       

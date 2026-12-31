@@ -1,4 +1,4 @@
-"""Heads of the legends and of the Roublarde.
+"""Heads of the legends, of the Roublards and of the Zobal.
 
 A legend keeps the profile and the eye of its class (docs/site/media-sources.json
 gives the class). Hair, beard and head accessories are drawn as plain curves over
@@ -8,6 +8,9 @@ fill, an ink colour and an optional line width. The outfits are in native.py.
 
 import re
 
+from shapely.geometry import Polygon
+
+from .rig import LINE, WIDTH, outline, spline
 from .shapes import ellipse
 
 INK = "8a6a48"
@@ -107,19 +110,73 @@ KRISS_LOCK = [
     ),
 ]
 # Pointed goatee, rooted under the chin.
-KRISS_BEARD = [
-    (
-        "M18.6 -173 L27.6 -173 Q28.2 -166 31 -160 Q33 -154.6 34.6 -149 Q29 -151.6 25.6 -157.4 Q21.2 -165 18.6 -173Z",
-        "3b3320",
-        "1d180d",
-    ),
-    (
-        "M22.6 -170 Q25.4 -161.6 31.8 -153.6M26.6 -170 Q27.6 -163.6 31 -158",
-        "",
-        "6d6040",
-        0.9,
-    ),
-]
+# Goatee of Kriss, along its axis then across, in pixels of the head: a tube bound with
+# leather, a flared ivory tip, then the white tuft which bites the edge of the chin.
+# Each part gives its tone, its shade, and their outlines. The shade is towards the neck.
+GOATEE = (
+    ("4e2a22", "341a15", [(1.2, -1.0), (1.2, 1.0), (5.3, 0.52), (5.3, -0.52)], [(1.2, 0.25), (1.2, 1.0), (5.3, 0.52), (5.3, 0.12)]),
+    ("fffbe9", "cfc3b2", [(5.2, -0.5), (5.2, 0.5), (8.0, 1.2), (8.3, -1.05)], [(5.2, 0.15), (5.2, 0.5), (8.0, 1.2), (8.1, 0.45)]),
+    ("fffbe9", "cfc3b2",
+     [(-0.4, 2.1), (0.4, 1.2), (-0.7, 0.75), (-0.1, 0.2), (-0.9, -0.35), (0.0, -0.8), (-0.5, -1.6), (1.8, -1.0), (1.4, 0.0), (1.9, 0.95)],
+     [(-0.4, 2.1), (0.4, 1.2), (0.1, 0.95), (1.5, 0.2), (1.9, 0.95)]),
+)  # fmt: skip
+BINDING = ([(2.2, -0.88), (3.0, 0.78)], [(3.3, -0.74), (3.9, 0.66)], [(4.5, -0.6), (4.9, 0.55)])  # fmt: skip
+# On each angle, the edge of the chin and the tip.
+CHIN = {
+    "3": ((4.7, 21.9), (1.7, 29.4)), "2": ((5.0, 22.5), (2.9, 30.1)), "2b": ((8.7, 23.2), (7.5, 31.0)), "f": ((11.15, 22.4), (11.15, 30.2)),
+    "4": ((5.2, 22.2), (2.8, 28.7)), "4b": ((6.5, 22.4), (5.1, 28.7)), "d": ((11.35, 22.4), (11.35, 28.7)),
+}  # fmt: skip
+
+
+def goatee(view, drop=0.0):
+    """Parts of the goatee and its bindings, lower when the mouth opens."""
+    root, tip = ((x, y + drop) for x, y in CHIN[view])
+    long = GOATEE[1][2][2][0]
+    along = [(b - a) / long for a, b in zip(root, tip, strict=True)]
+    size = (along[0] ** 2 + along[1] ** 2) ** 0.5
+    # Across the axis, towards the back of the head.
+    across = along[1] / size, -along[0] / size
+    at = lambda q: [(root[0] + u * along[0] + v * across[0], root[1] + u * along[1] + v * across[1]) for u, v in q]  # fmt: skip
+    parts = [(tone, dark, at(shape), at(shade)) for tone, dark, shape, shade in GOATEE]
+    return parts, [at(q) for q in BINDING]
+
+
+def goatee_paths(name):
+    """The goatee on one symbol of the head, as paths in pixels of the head."""
+    _, expression, view = name.split("_")
+    parts, binding = goatee(view, 0.9 if expression == "expression09" else 0.0)
+    line = lambda q: "M" + "L".join(f"{x:.2f} {y:.2f}" for x, y in q)
+    paths = []
+    for n, (tone, dark, shape, shade) in enumerate(parts):
+        paths += [(line(shape) + "Z", tone, LINE, WIDTH), (line(shade) + "Z", dark, "", 0)]  # fmt: skip
+        if n == 0:
+            paths += [(line(q), "", LINE, WIDTH) for q in binding]
+    return paths
+
+
+# Cone of the Zobal on each angle: its outline, then its shade. A third value is a corner.
+NOSE = {
+    "3": ([(2.0, 15.5), (0.4, 14.9), (-1.2, 16.3), (-3.0, 19.9, 1), (0.8, 19.1), (2.4, 17.3)], [(2.3, 16.5, 1), (0.0, 17.7), (-3.0, 19.9, 1), (0.8, 19.1), (2.4, 17.3)]),
+    "2": ([(3.9, 16.1), (2.3, 16.0), (1.3, 17.7), (0.9, 21.1, 1), (3.5, 19.7), (4.7, 17.7)], [(4.6, 17.1, 1), (2.7, 18.5), (0.9, 21.1, 1), (3.5, 19.7), (4.7, 17.7)]),
+    "2b": ([(8.8, 16.4), (7.2, 16.6), (6.6, 18.4), (6.9, 21.6, 1), (9.0, 19.8), (9.7, 17.8)], [(9.6, 17.4, 1), (8.0, 18.8), (6.9, 21.6, 1), (9.0, 19.8), (9.7, 17.8)]),
+    "f": ([(11.15, 16.3), (10.0, 17.0), (9.9, 18.6), (11.15, 21.4, 1), (12.4, 18.6), (12.3, 17.0)], [(12.35, 17.2, 1), (11.8, 18.6), (11.15, 21.4, 1), (12.4, 18.6)]),
+}  # fmt: skip
+
+
+def nose_paths(name):
+    view = name.split("_")[2]
+    if view not in NOSE:
+        return []
+    shape, shade = (outline(Polygon(spline(q, True))) for q in NOSE[view])
+    return [(shape, "b32536", LINE, WIDTH), (shade, "7b1b21", "", 0)]
+
+
+def topping(id, name):
+    """What stands in front of a head: over the eyes, but hidden from behind."""
+    paths = {501: goatee_paths, 141: nose_paths}.get(id)
+    return paths(name) if paths else []
+
+
 GOULTARD_BACK = [
     (
         "M-54 -206 Q-66 -215 -82 -214 L-104 -208 Q-110 -196 -109 -186 L-95 -180 Q-103 -168 -103 -156 L-88 -146 L-72 -139 Q-66 -148 -65 -158 L-49 -150 L-37 -161 Q-40 -186 -50 -198Z",
@@ -471,9 +528,68 @@ ROUBLARDE = [
     (ellipse(22.2, -194.8, 7.4, 11.4, 0.17), "ffffff", ""),
 ]
 
+# The Roublard, from a capture of a match: no ring on his tail, and a red bead.
+ROUBLARD = [
+    ("M-12 -244 L-24 -254 Q-36 -264 -48 -268 Q-62 -262 -70 -251 Q-79 -240 -83.7 -229 Q-74 -231.4 -64.4 -231 Q-59 -231 -54.9 -231.7 Q-53.6 -222 -49.2 -214 Q-44 -221 -36 -224 L-18 -226Z", "2f291d", "120f09"),
+    ("M-30 -240 Q-42 -236 -54.9 -231.7 Q-53.6 -222 -49.2 -214 Q-44 -221 -36 -224Z", "1c170e", ""),
+    ("M2 -188 L40 -192 Q35 -184.4 36.3 -179.6 Q36.4 -174.4 31.5 -171 Q26 -168 17 -169 Q8 -170.6 2 -176Z", "c99957", "7c5a2c"),
+    ("M24 -174.4 Q28 -176.6 32.6 -175", "", "6b4128", 1.1),
+    ("M-10 -181 Q-32 -194 -38 -212 Q-43 -234 -27 -249 Q-16 -260 2 -260 Q29 -259 40 -235 Q46 -215 41.4 -197 Q39 -189.6 35 -184 Q21 -178 4 -176.4 Q-4 -177 -10 -181Z", "352e21", "120f09"),
+    ("M-39 -224 Q-26 -211 -1 -210 Q6 -192 5 -176.8 Q-4 -177 -10 -181 Q-32 -194 -38 -212Z", "231d12", ""),
+    ("M-22 -200 Q-11 -202.6 -4.4 -195 Q-1.6 -189.6 -4 -184.6 L-12 -184.6 Q-16.4 -192.6 -22 -200Z", "c99957", "7c5a2c"),
+    (ellipse(-8.6, -180.4, 5.4, 5.4), "b3211d", "5a0d0b"),
+    (ellipse(-10, -182, 1.9, 1.8), "e2584c", ""),
+]  # fmt: skip
+
+# The Zobal, from the captures of a match and the illustrations: a mask in front of
+# red hair. His nose is a cone apart, see `NOSE`.
+ZOBAL = [
+    (
+        (
+            "M6.4 -253 Q-7 -266 -22 -272.6 L-31 -264.6 Q-42 -278 -57.6 -289 Q-56 -270 -55.2 -250 L-69 -252.8 Q-64 -234 -54 -220.6"
+            " L-65 -216.4 Q-58 -190 -36 -182 Q-20 -176.6 -4 -178 L6 -200Z"
+        ),
+        "e72739",
+        LINE,
+    ),
+    (
+        "M-55.2 -250 L-69 -252.8 Q-64 -234 -54 -220.6 L-65 -216.4 Q-58 -190 -36 -182 Q-20 -176.6 -4 -178 L6 -200 L-6 -204 Q-34 -212 -55.2 -250Z",
+        "b71b2d",
+        "",
+    ),
+    ("M-31 -264.6 L-28.4 -257", "", LINE),
+    ("M-8 -190 Q0 -172.6 17 -168.8 Q27 -168 33 -171 Q37 -175 37 -181 L20 -192Z", "b7ab8d", LINE),
+    (
+        (
+            "M8.6 -258.6 Q-3 -246 -8 -228 Q-11.6 -210 -8 -194 Q-5 -183 1 -178.6 Q8 -176.4 16 -179 Q25 -182.4 37.4 -178.4"
+            " Q38.4 -185 42.6 -198 Q47.6 -214 43 -232 Q33.6 -257 8.6 -258.6Z"
+        ),
+        "ffffff",
+        LINE,
+    ),
+    ("M-8 -196 Q0 -197 5 -190 Q8 -184 14 -178.6 Q8 -176.6 1.4 -178.8 Q-5 -183 -8 -196Z", "c9c9c9", ""),
+    # Grey lid, torn paint, then the eye.
+    ("M12.4 -205 Q11.4 -217 20 -223.4 Q29 -225.6 35 -217 Q38 -209 37.6 -196Z", "b1b1b1", ""),
+    (
+        "M12.6 -207 L5.4 -198.4 L11.6 -194.4 L7.6 -186 L15 -186.6 L17.4 -179.4 L22.6 -183 Q34 -180 38.4 -194.4Z",
+        "7b1b21",
+        "",
+    ),
+    ("M15.6 -204 L36.4 -194.6 Q32 -182 24.4 -180.6 Q15 -184 15.6 -204Z", "030303", ""),
+    ("M12.6 -207 L38.4 -194.4", "", LINE),
+    # The ear is moulded in the mask: its line dies on the cheek.
+    (ellipse(-5, -200, 8.2, 7.6), "ffffff", ""),
+    ("M1.4 -194.6 Q-4 -190.8 -9.8 -193.8 Q-14.4 -197.8 -12.8 -203.2 Q-10.4 -208 -4.4 -207.6 Q1.4 -207 2.8 -201.6", "", LINE),
+    (ellipse(-7.6, -187.4, 4.6, 5.2), "e0a53a", LINE),
+    ("M-11.8 -186 Q-7 -182.6 -3.2 -186.6 Q-3.8 -182.2 -7.6 -182.2 Q-11 -182.4 -11.8 -186Z", "b8601a", ""),
+    (ellipse(-8.8, -189.4, 1.5, 1.4), "f7d58a", ""),
+]  # fmt: skip
+
 HEADS = {
+    141: ZOBAL,
+    91: [*ROUBLARD, *eye("0b0906", lid="0b0906")],
     501: [
-        *KRISS_BEARD,*man("93713e", "6b4f29", "4a3419"), *eye("2a1026", lid="4a3419"), *KRISS_LOCK, *KRISS],
+        *man("93713e", "6b4f29", "4a3419"), *eye("2a1026", lid="4a3419"), *KRISS_LOCK, *KRISS],
     505: [*GOULTARD_BACK, *man("f5c678", "c08a43", "8d6433", ear=False), *eye("0b0807", lid="8d6433"), *GOULTARD],
     506: [*AMALIA_BACK, *AMALIA_FACE, *AMALIA, *flower(-7, -26)],
     509: [*RUEL_BACK, *man("f3aa63", "c37a3c", "8f5a2c"), *eye("a4583f", iris="c9281d", lid="8f5a2c"), *RUEL],

@@ -6,6 +6,7 @@ bandages, tails and wings are drawn or recoloured on those native shapes.
 """
 
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -13,7 +14,7 @@ from shapely.geometry import Polygon
 
 from . import rig
 from . import shapes as sw
-from .tint import SKIN
+from .tint import HAIR, SKIN
 from .trace import flatten
 
 SHAPES = json.loads(Path(__file__).with_name("native_shapes.json").read_text())
@@ -130,6 +131,7 @@ WORN = {
     516: (*SKINNED, "bassin", "chaussette"),
     101: ("main", "avantBras"),
     102: ("main", "avantBras"),
+    91: ("bras", "avantBras", "main"),
     81: SKINNED,
     82: SKINNED,
     121: ("avantBrasG_3", "brasG_3"),
@@ -154,7 +156,7 @@ def dressed(id, name, items):
     # Only the near arm shows the shadow of a sleeve.
     if id in (501, 505) and name.startswith("bras"):
         return len(greys(items, SKIN)) == 2
-    if id in (81, 82, 131, 132):
+    if id in (81, 82, 91, 131, 132):
         return bool(greys(items, SKIN))
     return True
 
@@ -176,6 +178,10 @@ def costume(id, name):
         return robe(name, items)
     if id in (81, 82):
         return part(items, cloth("413a1f", "2a2614"), tints=(SKIN,))
+    if id == 91:  # Sleeves of the same cloth as the hood, up to the fingers.
+        return part(
+            [{**i, "tint": HAIR if i["tint"] == SKIN else i["tint"]} for i in items]
+        )
     if id in (101, 102, 501) and name.startswith("avantBras"):
         return part(items, extra=flames(id, name, items))
     if id in (101, 102):
@@ -208,7 +214,7 @@ def costume(id, name):
             (skin[1],) * 2 if far else (skin[0],) * 2,
             hem=("363636" if far else "525252", 5),
         )
-    return bare(items, skin)
+    return bare(items, skin, heart(name) if id == 501 else ())
 
 
 def bare(items, skin, extra=(), **options):
@@ -258,6 +264,32 @@ def stitches(name, color):
             path = below(path, 10.7)
         out.append((path, color, "", 0))
     return out
+
+
+# Broken heart of Kriss, on the left of the chest: its place on each torso, its width
+# where the chest turns away, and its lean. A bolt of bare skin splits it from the top.
+HEARTS = {
+    "torse_f": (8.4, 5.0, 1.0, 10), "torse_2b": (7.3, 5.3, 1.0, 10), "torse_2": (5.7, 5.6, 0.95, 12),
+    "torse_3": (3.2, 5.6, 0.8, 14), "torse02_3": (3.2, 5.6, 0.8, 14),
+}  # fmt: skip
+HEART = (
+    "M-0.05 -1.0Q-0.5 -1.75 -1.15 -1.7Q-2.0 -1.6 -1.95 -0.5Q-1.8 0.75 0 2.1Q1.8 0.75 1.95 -0.5"
+    "Q2.0 -1.6 1.15 -1.7Q0.6 -1.75 0.3 -1.15L-0.1 -0.2L0.5 -0.1L-0.15 1.15L0.05 0.25L-0.55 0.15Z"
+)  # fmt: skip
+
+
+def heart(name):
+    """Tattoo on the chest, seen from the front only."""
+    if name not in HEARTS:
+        return []
+    x, y, wide, lean = HEARTS[name]
+    c, s = np.cos(np.radians(lean)), np.sin(np.radians(lean))
+
+    def put(m):
+        u, v = float(m[1]) * wide, float(m[2])
+        return f"{x + u * c - v * s:.2f} {y + u * s + v * c:.2f}"
+
+    return [(re.sub(r"(-?[\d.]+) (-?[\d.]+)", put, HEART), "1c211b", "", 0)]
 
 
 def flames(id, name, items):

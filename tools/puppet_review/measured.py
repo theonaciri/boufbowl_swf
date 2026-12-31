@@ -10,9 +10,9 @@ import numpy as np
 
 from . import anatomy, portraits
 from . import shapes as sw
-from .legends import HEADS
+from .legends import HEADS, topping
 from .native import grouped
-from .rig import LOOSE, fit, redraw
+from .rig import LOOSE, WIDTH, fit, redraw
 from .trace import Drawing, Piece, Z, curves, disc, flatten, hexa, lab, painted, rgb
 
 HERE = Path(__file__).parent
@@ -162,6 +162,8 @@ class Player:
 
 
 SKINS = {
+    91: "c99957",
+    141: "b7ab8d",
     92: "d4a77a",
     501: "93713e",
     505: "f5c678",
@@ -187,6 +189,23 @@ class Legend(Player):
 
     def skin(self):
         return SKINS[self.id]
+
+    def draw(self, name, cache, tint):
+        # Tracing would lose parts as thin as the goatee: they keep their exact outline.
+        flat = lambda x, y: (x * 20, y * 20)
+        top = topping(self.id, name)
+        top = grouped([(0, sw.shape(top, flat))]) if top else []
+        if self.id != 141:
+            return [*super().draw(name, cache, tint), *top]
+        # No eyelid moves on this mask: nothing needs to be traced.
+        if "head" not in cache:
+            place = lambda x, y: self.place(self.origin[0] + x, self.origin[1] + y)
+            entries = []
+            for d, fill, line, *_ in HEADS[self.id]:
+                channel, fill = tint(fill) if fill else (0, "")
+                entries.append((channel, sw.shape([(d, fill, line, WIDTH)], place)))
+            cache["head"] = grouped(entries)
+        return [*cache["head"], *top]
 
 
 def player(id, folder=CACHE):

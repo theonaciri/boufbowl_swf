@@ -15,7 +15,9 @@ from tools.puppet_review.movie import expected, font
 
 HERE = Path(__file__).resolve().parent
 FPS = 25
-SIZE = 1120, 880
+PLAYERS = 2 + len(json.loads((HERE / "../../resources/fan_puppets.json").read_text()))
+ROWS = -(-PLAYERS // 7)  # Seven players in a row.
+SIZE = 1120, (52 + ROWS * 207) // 2 * 2
 TINT = "#9ce5d2"
 WHITE = "#f7f9fa"
 DARK = "#142936"
@@ -64,20 +66,23 @@ def frame(path, base):
     pixels = zlib.decompress(path.read_bytes())
     # Check the native buffer before adding captions or encoding. The green
     # channel separates dark outlines from the cream background.
-    dark = np.frombuffer(pixels, "uint8").reshape(720, 1120, 4)[:, :, 2] < 194
+    dark = np.frombuffer(pixels, "uint8").reshape(ROWS * 180, 1120, 4)[:, :, 2] < 194
     if path.parent.name == "AnimStatiqueVide_3":
         if dark.any():
             raise ValueError(f"Unexpected drawing in {path}")
     else:
-        if dark.reshape(4, 180, 7, 160).sum((1, 3)).min() < 25:
+        cells = dark.reshape(ROWS, 180, 7, 160).sum((1, 3)).ravel()
+        if cells[:PLAYERS].min() < 25:
             raise ValueError(f"Empty cell in {path}")
         if any(
             edge.any()
             for edge in (dark[::180], dark[179::180], dark[:, ::160], dark[:, 159::160])
         ):
             raise ValueError(f"Check camera framing for {path}")
-    raw = Image.frombytes("RGBA", (1120, 720), pixels, "raw", "ARGB").convert("RGB")
-    for row in range(4):
+    raw = Image.frombytes("RGBA", (1120, ROWS * 180), pixels, "raw", "ARGB").convert(
+        "RGB"
+    )
+    for row in range(ROWS):
         base.paste(raw.crop((0, row * 180, 1120, (row + 1) * 180)), (0, 52 + row * 207))
     return base
 
@@ -119,7 +124,7 @@ def encode():
         "-pix_fmt",
         "rgb24",
         "-s",
-        "1120x880",
+        f"{SIZE[0]}x{SIZE[1]}",
         "-r",
         str(FPS),
         "-i",
@@ -158,7 +163,7 @@ def encode():
             g.text((98, 24), title(key), font=font(21, True), fill=WHITE, anchor="lm")
             g.text(
                 (1098, 24),
-                "3 originaux en vert     /     25 reconstitutions en blanc",
+                f"2 originaux en vert     /     {PLAYERS - 2} pantins générés en blanc",
                 font=font(15),
                 fill=WHITE,
                 anchor="rm",

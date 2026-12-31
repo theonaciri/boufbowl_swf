@@ -8,12 +8,13 @@ from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
-from shapely.geometry import Polygon, box
+from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
-from . import angles, look, originals, rig, wigs
+from . import angles, legends, look, originals, rig, wigs
 from .cast import ACTORS
 from .face_svg import path
+from .tint import SKIN
 
 OUTLINES = json.loads(Path(__file__).with_name("originals.json").read_text())
 SEEN = ("2", "2b", "f", "4", "4b", "d")
@@ -71,6 +72,39 @@ class RotatingHead(unittest.TestCase):
                     x, y = nose.body(view).centroid.coords[0]
                     self.assertTrue(far.bounds[2] - 0.6 < x < near.bounds[0] + 0.6, (x, far.bounds, near.bounds))  # fmt: skip
                     self.assertGreater(y, (far | near).centroid.y + 1.5)
+
+    def test_goatee_of_kriss_hangs_from_the_chin(self):
+        for view in SEEN:
+            with self.subTest(view=view):
+                head = angles.naked(501, view)[0]
+                (tube, tip, tuft), _ = legends.goatee(view)
+                self.assertLess(head.boundary.distance(Point(legends.CHIN[view][0])), 0.8)  # fmt: skip
+                self.assertTrue(Polygon(tuft[2]).intersects(head))
+                for part in (tube, tip):
+                    self.assertFalse(Polygon(part[2]).intersects(head))
+
+    def test_nose_of_the_zobal_stands_between_his_eyes(self):
+        for view in ("2", "2b", "f"):
+            with self.subTest(view=view):
+                nose = Polygon([q[:2] for q in legends.NOSE[view][0]])
+                far, near = (g.centroid.x for g in angles.eyeballs(angles.symbol(61, "tete_neutre_" + view), 0))  # fmt: skip
+                self.assertTrue(far - 0.5 < nose.centroid.x < near)
+                self.assertGreater((nose & angles.naked(141, view)[0]).area, 3)
+        for view in angles.BACK:
+            self.assertFalse(legends.nose_paths("tete_neutre_" + view))
+
+    def test_mask_of_the_zobal_leaves_his_chin(self):
+        for view in SEEN:
+            tints = [channel for channel, _ in angles.skin(141, view)]
+            self.assertEqual(tints, [0, SKIN, 0], view)
+
+    def test_closed_eyes_show_on_a_black_hood(self):
+        light = bytes.fromhex("f4f1ea")
+        for name, shut in (("neutre", False), ("expression05", False), ("expression04", True), ("expression06", True), ("expression07", True)):  # fmt: skip
+            for view in ("2", "2b", "f"):
+                with self.subTest(name=name, view=view):
+                    fills = [k.styles[2:5] for _, q in angles.eyes(91, f"tete_{name}_{view}", view) for k in q if k.fill]  # fmt: skip
+                    self.assertEqual(light in fills, shut)
 
     def test_bandages_meet_without_crossing(self):
         # As the panels of a volleyball: a band stops at the edge of the next one.

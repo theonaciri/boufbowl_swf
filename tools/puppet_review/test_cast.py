@@ -8,20 +8,24 @@ import zlib
 from pathlib import Path
 
 import numpy as np
-from shapely.geometry import Point, Polygon
+from shapely.geometry import MultiPoint, Point, Polygon
+from shapely.ops import unary_union
 
 from tools.puppet_review.look import bits, matrix
 from tools.puppet_review.native import (
+    HEARTS,
     SHAPES,
     TAILS,
     corner,
     costume,
+    heart,
     library,
     names,
     outline,
 )
 from tools.puppet_review.shapes import Layer
 from tools.puppet_review.swf import tags
+from tools.puppet_review.trace import flatten
 
 ROOT = Path(__file__).resolve().parents[2]
 SKINS = ROOT / "assets/sprites/skins"
@@ -199,6 +203,16 @@ class GeneratedPuppets(unittest.TestCase):
                     self.assertTrue(any(not isinstance(k, Layer) for k in layers))
                     self.assertIsInstance(layers[-1], Layer)
                     self.assertTrue(layers[-1].fill)
+
+    def test_broken_heart_stays_on_the_chest(self):
+        torsos = {n for n in names(501) if n.startswith("torse")}
+        self.assertEqual({n for n in torsos if heart(n)}, {"torse_f", "torse_2b", "torse_2", "torse_3", "torse02_3"})  # fmt: skip
+        for name in HEARTS:
+            with self.subTest(name=name):
+                fills = [MultiPoint(outline(i)).convex_hull for i in library(501)[name] if i["fill"]]  # fmt: skip
+                chest = unary_union(fills)
+                ink = Polygon(max(flatten(heart(name)[0][0]), key=len))
+                self.assertTrue(chest.contains(ink))
 
     def test_eyelids_stay_translucent(self):
         # An opaque eyelid shows two black holes when the player closes the eyes.

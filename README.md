@@ -81,7 +81,7 @@ extracted protocol contracts remain because their external source trees are
 absent from this checkout. Keep private keys, passwords, databases, and local
 captures outside Git.
 
-Twenty-six character bodies are [generated](tools/puppet_review/README.md), not original;
+Twenty-eight character bodies are [generated](tools/puppet_review/README.md), not original;
 the other missing ones use Crâ of the same gender; unavailable stadium models
 use Farmstead geometry. Character identities and class rules are retained.
 Exact historical server odds and class powers were not recovered; the replacement

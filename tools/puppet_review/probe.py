@@ -3,6 +3,7 @@ from pathlib import Path
 
 from tools.build_tools import ffdec_jar, java_binary
 from tools.game_config import load_config, startup_source
+from tools.puppet_review.grid_video import ROWS
 
 
 def main():
@@ -51,7 +52,7 @@ def main():
             )
         ]
         .replace("puppetPNG", "crewPixels")
-        .replace("420,480", "1120,720")
+        .replace("420,480", f"1120,{ROWS * 180}")
         .replace(
             "puppetDisplay,new flash.geom.Matrix(sz,0,0,sz,210-cx*sz,240-cy*sz)",
             "crewContainer,null",

@@ -15,6 +15,7 @@ from shapely.ops import unary_union
 
 from . import rig
 from . import shapes as sw
+from .legends import topping
 from .native import SHAPES, dim, grouped, placed
 from .portraits import BEARDS
 from .tint import EYES, HAIR, SKIN, TONES, Tint
@@ -49,6 +50,8 @@ FACES = {
     501: {"nape": True, "lib": 61, "ink": "2a1026"}, 505: {"nape": True, "lib": 61}, 506: {"lib": 12, "iris": "5e0607"},
     509: {"bald": True, "lib": 11, "iris": "c9281d", "ears": True}, 511: {"nape": True, "lib": 11, "iris": "cd3120", "ink": "101b22"},
     92: {"lib": 12, "round": True, "ink": "352e21", "hood": 19.6, "over": True},
+    91: {"lib": 61, "ink": "0b0906", "hood": 19.6, "over": True},
+    141: {"nape": True, "lib": 61, "base": ("ffffff", "c9c9c9"), "white": "030303", "ink": "7b1b21", "fixed": True, "over": True},
 }  # fmt: skip
 
 
@@ -101,6 +104,15 @@ def bare(view):
 JAW = [(20.6, 8.2), (18.8, 11.0), (17.3, 13.2, 1), (16.5, 16.5), (15.3, 20.0), (14.2, 22.0), (30, 24, 1), (30, 6, 1)]  # fmt: skip
 
 
+# Lower edge of the mask of the Zobal on each angle. His own chin shows below it.
+MASK = {
+    "f": [(1, 19.4), (5.2, 20.4), (8.2, 20.9), (11.15, 20.2), (14.1, 20.9), (17.1, 20.4), (21.3, 19.4)],
+    "2b": [(0, 20.0), (4.6, 21.4), (8.0, 21.0), (11.6, 22.0), (15.4, 20.6), (21, 17)],
+    "2": [(-2, 19.8), (1.6, 20.9), (4.2, 20.6), (7.2, 21.3), (10.8, 20.4), (14.6, 18), (21, 13)],
+    "4": [(-2, 19.0), (2.0, 20.4), (6, 20.6), (12, 19), (22, 16)], "4b": [(-2, 19.4), (3, 20.8), (7, 20.8), (12, 19.6), (22, 17)], "d": [(0, 18), (11, 19), (23, 18)],
+}  # fmt: skip
+
+
 def eased(head, reach=0.9):
     """Outline without the dents left where two shapes meet."""
     ring = np.array(head.exterior.segmentize(0.1).coords)[:-1]
@@ -141,12 +153,22 @@ def skin(id, view):
     light, shadow = face.get("base") or ("808080", "54514a")
     channel = 0 if face.get("base") else face.get("channel", SKIN)
     paths = [(rig.outline(head, FACE), light, "", 0)]
+    edge = (rig.stroke(head.boundary, FACE), "", rig.LINE, LINE)
+    put = lambda paths: sw.shape(paths, lambda x, y: grown(x, y, view))
     if dark.is_empty:
         paths = [(paths[0][0], light, rig.LINE, LINE)]
     else:
         paths.append((rig.outline(dark & head, FACE), shadow, "", 0))
-        paths.append((rig.stroke(head.boundary, FACE), "", rig.LINE, LINE))
-    return [(channel, sw.shape(paths, lambda x, y: grown(x, y, view)))]
+        if id != 141:
+            paths.append(edge)
+    if id != 141:
+        return [(channel, put(paths))]
+    chin = head & rig.solid(Polygon([*rig.spline(MASK[view]), (30, 40), (-9, 40)]))
+    line = chin.boundary & head.buffer(-0.1)
+    skin = [(rig.outline(chin, FACE), "808080", "", 0)]
+    if not (chin & dark).is_empty:
+        skin.append((rig.outline(chin & dark, FACE), "54514a", "", 0))
+    return [(channel, put(paths)), (SKIN, put(skin)), (0, put([edge, (rig.stroke(line, FACE), "", rig.LINE, LINE)]))]  # fmt: skip
 
 
 def eyeballs(items, aside):
@@ -205,6 +227,10 @@ def eyes(id, name, view):
         # A skull has teeth in place of the mouth.
         items = [i for i in items if i["fill"] or points(i)[:, 1].max() < 19]
     dark = [i for i in items if i["fill"] == "000000"]
+    # Tears are white too, but small.
+    shut = face.get("hood") and not any(
+        i["fill"] == "ffffff" and np.ptp(points(i)[:, 1]) > 3 for i in items
+    )
     if face.get("patch"):
         # Dark fur around the eyes. It keeps its shape when they close.
         fur = [
@@ -251,7 +277,8 @@ def eyes(id, name, view):
         elif fill == "ffffff":
             fill = face.get("white", "ffffff")
         elif fill == "000000":
-            fill = face.get("ink", "0b0706")
+            # Closed eyes would not show on a black hood.
+            fill = "f4f1ea" if shut else face.get("ink", "0b0706")
         entries.append(
             (
                 channel,
@@ -341,12 +368,14 @@ def draw(id, name, cache):
         return cache[key]
 
     behind, front = built(id, view)
+    top = grouped(pieces(id, view, topping(id, name)))
     base = once(("skull", view), lambda: [*pieces(id, view, behind), *skin(id, view)])
     if view in BACK:
-        return base
+        return [*top, *base]
     over = once(("hair", view), lambda: pieces(id, view, front))
     look = once(("eyes", view, same), lambda: eyes(id, name, view))
-    return [*base, *over, *look] if FACES[id].get("over") else [*base, *look, *over]
+    hair = [*over, *look] if FACES[id].get("over") else [*look, *over]
+    return [*base, *hair, *top]
 
 
 __all__ = ["FACES", "VIEWS", "dim", "draw"]

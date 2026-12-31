@@ -25,7 +25,7 @@ ACTORS = {
     22: "Ecaflip F", 21: "Ecaflip M", 122: "Sram F", 121: "Sram M", 52: "Féca F",
     51: "Féca M", 132: "Xélor F", 131: "Xélor M", 41: "Enutrof M", 501: "Kriss la Krass",
     505: "Goultard", 506: "Amalia", 509: "Ruel Stroud", 511: "Kabrok",
-    516: "Jack Chaferton", 92: "Roublarde",
+    516: "Jack Chaferton", 92: "Roublarde", 91: "Roublard M", 141: "Zobal M",
 }  # fmt: skip
 
 

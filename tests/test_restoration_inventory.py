@@ -12,11 +12,11 @@ class RestorationInventoryTests(unittest.TestCase):
         self.assertEqual(recovered,{'cra-1','cra-2','eniripsa-2','enutrof-2','iop-1'})
         # Generated bodies are playable, and never counted as recovered originals.
         generated={c['body_path'] for c in data['characters'] if c['body_generated']}
-        self.assertEqual(len(generated),26)
+        self.assertEqual(len(generated),28)
         self.assertFalse(any(c['body_generated'] and c['body_available'] for c in data['characters']))
         self.assertEqual({a['path'] for a in data['asset_status'] if a['status']=='generated'},generated)
         self.assertFalse(any(a['available'] for a in data['asset_status'] if a['status']=='generated'))
-        self.assertEqual(data['summary']['bodies_generated']+data['summary']['legends_generated'],26)
+        self.assertEqual(data['summary']['bodies_generated']+data['summary']['legends_generated'],28)
         self.assertEqual(data['summary']['geometry_found'],1)
         self.assertEqual(len(data['asset_status']),data['summary']['assets_expected'])
         self.assertEqual(sum(a['available'] for a in data['asset_status']),data['summary']['assets_found'])

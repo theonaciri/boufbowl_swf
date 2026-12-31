@@ -191,16 +191,16 @@ async function grid() {
     }
     if (+status !== n) throw Error(key + " " + status);
     for (let i = 1; i <= n; i++) {
-      const data = await p.evaluate(async (frame) => {
-        if (+call("crewFrame", frame) !== 28) throw Error("frame " + frame);
+      const data = await p.evaluate(async ([frame, players]) => {
+        if (+call("crewFrame", frame) !== players) throw Error("frame " + frame);
         await new Promise((r) =>
           requestAnimationFrame(() => requestAnimationFrame(r)),
         );
         return call("crewPixels", 0, 0, 1);
-      }, i);
+      }, [i, ids.length]);
       if (!data || data.startsWith("ERROR")) throw Error(String(data));
       const z = Buffer.from(data, "base64");
-      if (inflateSync(z).length !== 1120 * 720 * 4) throw Error("size");
+      if (inflateSync(z).length !== 1120 * Math.ceil(ids.length / 7) * 180 * 4) throw Error("size");
       writeFileSync(path + "/" + i + ".z", z);
     }
     writeFileSync(path + "/ok", String(n));
@@ -221,7 +221,7 @@ try {
         ...(process.env.POSES?.split(",") ?? []),
       ]) {
         const sheet =
-          key === "AnimStatiqueSansCercle_3" && id < 500 && id !== 92;
+          key === "AnimStatiqueSansCercle_3" && id < 500 && ![91, 92, 141].includes(id);
         if (
           existsSync(path + "/" + key + ".z") &&
           (!sheet || existsSync(path + "/sheet.z"))
