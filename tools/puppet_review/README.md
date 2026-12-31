@@ -33,6 +33,7 @@ propres à une classe sont redessinées. La tête est entièrement générée.
 | --- | --- |
 | `sources.py`, `anatomy.py`, `trace.py` | Détoure un personnage, isole sa tête et mesure ses aplats et ses traits, convertis en courbes |
 | `measured.py`, `portraits.py` | Profil (`tete_*_3`) et ses dix expressions |
+| `light.py` | Profil mesuré redessiné avec peu de courbes : aplats simples, encre en traits, œil en quelques formes |
 | `legends.py` | Profil dessiné des légendes et de la Roublarde, à partir du pantin de leur classe |
 | `rig.py` | Crâne tournant mesuré sur les têtes du jeu, et pièces vectorielles posées dessus |
 | `wigs.py` | Coiffures, coiffes, cornes et barbes des 26 personnages, relevées sur leur profil |
@@ -58,7 +59,8 @@ une seule fois :
   crâne cache ce qui passe derrière lui.
 
 Ombre des cheveux, oreilles et trait fin reprennent ceux des originaux. Chaque
-contour devient quelques courbes quadratiques, coins vifs conservés.
+contour devient quelques courbes quadratiques, coins vifs conservés. Quand le trait
+suit tout l’aplat, les mêmes courbes servent aux deux.
 
 `test_rig` refait les cinq originaux et compare leur silhouette à celle du jeu
 dans les six autres vues. Ce score ne juge ni les ombres ni les mèches : regarder

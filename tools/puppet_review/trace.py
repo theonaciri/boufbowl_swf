@@ -15,7 +15,8 @@ import potrace
 Z = 4  # Working enlargement, in samples per reference pixel.
 PAPER = 1000
 # Line weight and blur which reproduce the references most closely.
-Piece = namedtuple("Piece", "path color tint", defaults=(0,))
+# A piece with a width is a line, in twips.
+Piece = namedtuple("Piece", "path color tint width", defaults=(0, 0))
 
 
 def enlarge(a):
@@ -210,48 +211,6 @@ def split_lines(labels, c):
     return lines
 
 
-def ink(lines, fills, c, count=5, trim=0.34):
-    """Lines at their drawn weight.
-
-    Blur makes a line wide and pale. Trimming both sides while raising its
-    contrast by the same factor keeps the look at the size of the reference.
-    """
-    if not lines.any():
-        return
-    half = cv2.distanceTransform(lines.astype("uint8"), cv2.DIST_L2, 5)
-    top = cv2.dilate(half, disc(1.2 * Z))
-    cut = np.minimum(trim * Z, 0.4 * top)
-    thin = lines & (half > cut)
-    gain = np.clip(top / np.maximum(top - cut, 1), 1, 1.12)
-
-    def spread(values, where, sigma):
-        w = cv2.GaussianBlur(where.astype("float32"), (0, 0), sigma)[..., None]
-        v = cv2.GaussianBlur(np.float32(values * where[..., None]), (0, 0), sigma)
-        return v / np.maximum(w, 1e-5)
-
-    axis = lines & (half > 0.7 * top)
-    tone = spread(c, axis, 1.2 * Z)
-    ground = spread(fills, ~lines, 1.5 * Z)
-    tone = ground + (tone - ground) * gain[..., None]
-    tone[:, :, 0] = np.maximum(tone[:, :, 0], 2)
-    data = np.float32(tone[thin])
-    cv2.setRNGSeed(4)
-    k = min(count, len(data))
-    _, tag, centers = cv2.kmeans(data, k, None, (3, 30, 0.3), 3, cv2.KMEANS_PP_CENTERS)
-    ids = np.full(lines.shape, -1, "int32")
-    ids[thin] = tag[:, 0]
-    # Short runs of another tone would show as spots along a line.
-    for j in range(k):
-        for area, box, m in components(ids == j, 8):
-            if area < 3 * Z * Z:
-                ids[box][m] = -1
-    ids = nearest(ids, ids >= 0) if (ids >= 0).any() else np.where(thin, 0, -1)
-    for j in range(k):
-        m = thin & (cv2.dilate((ids == j).astype("uint8"), disc(1.5)) > 0)
-        if m.any():
-            yield Piece(curves(m, turd=4, smooth=0.6), hexa(rgb(centers[j : j + 1])[0]))
-
-
 class Drawing:
     """A measured reference: areas of one colour, and ink on top of them."""
 
@@ -270,66 +229,6 @@ class Drawing:
                 self.color.append(np.median(self.lab[box][m], axis=0))
         self.area = nearest(self.area, self.area >= 0)
         self.area[~self.inside] = -1
-
-    def pieces(self, visible=None, under=(), tint=None):
-        """Vector pieces for the visible samples of one part.
-
-        `under` continues the part where another one hides it, as pairs of a
-        mask and a colour. Its left and right borders receive an ink line.
-        """
-        visible = self.inside if visible is None else visible & self.inside
-        area = np.full(self.area.shape, -1, "int32")
-        lines = self.lines & visible
-        c = self.lab
-        color = list(self.color)
-        if under:
-            c = c.copy()
-            for m, tone in under:
-                area[m] = len(color)
-                color.append(np.float32(tone))
-            shape = area >= 0
-            edge = shape & ~(
-                cv2.erode((shape | visible).astype("uint8"), np.ones((1, 7), "uint8"))
-                > 0
-            )
-            edge &= ~(cv2.dilate(visible.astype("uint8"), disc(0.5 * Z)) > 0)
-            tones = np.float32(color)[area[edge]] * [0.52, 0.8, 0.8]
-            c[edge] = tones
-            lines |= edge
-        area[visible] = self.area[visible]
-        if under:
-            # Close the pinholes between the visible and the hidden part.
-            solid = (area >= 0).astype("uint8")
-            pin = cv2.morphologyEx(solid, cv2.MORPH_CLOSE, disc(1.2 * Z)) > solid
-            area = np.where(pin, nearest(area, area >= 0), area)
-        painted = np.zeros_like(c) + np.float32([100, 0, 0])
-        table = np.float32(color)
-        painted[area >= 0] = table[area[area >= 0]]
-        regions = []
-        for k in np.unique(area[area >= 0]):
-            for size, box, m in components(area == k, 4):
-                if size >= 0.5 * Z * Z:
-                    regions.append((size, box, m, table[k]))
-        # Areas of one colour channel stay together, to be tinted as a group.
-        tint = tint or (lambda color: (0, color))
-        regions = [(*r, tint(hexa(rgb(r[3][None])[0]))) for r in regions]
-        regions.sort(key=lambda r: (r[4][0], -r[0]))
-        later = np.zeros(area.shape, bool)
-        stack = []
-        for _, box, m, _tone, (channel, color) in reversed(regions):
-            wide = padded(box, 2 * Z, area.shape)
-            full = np.zeros(later[wide].shape, bool)
-            y, x = box[0].start - wide[0].start, box[1].start - wide[1].start
-            full[y : y + m.shape[0], x : x + m.shape[1]] = m
-            # Continue under the areas drawn afterwards, leaving no seam.
-            grown = full | (
-                (cv2.dilate(full.astype("uint8"), disc(1.2 * Z)) > 0) & later[wide]
-            )
-            path = curves(grown, at=(wide[1].start, wide[0].start))
-            stack.append(Piece(path, color, channel))
-            later[wide] |= full
-        out = [*reversed(stack), *ink(lines, painted, c)]
-        return [p for p in out if p.path]
 
 
 def painted(paths, size, origin, width=1.7):

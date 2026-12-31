@@ -12,7 +12,7 @@ from . import anatomy, portraits
 from . import shapes as sw
 from .legends import HEADS
 from .native import grouped
-from .rig import redraw
+from .rig import LOOSE, fit, redraw
 from .trace import Drawing, Piece, Z, curves, disc, flatten, hexa, lab, painted, rgb
 
 HERE = Path(__file__).parent
@@ -234,9 +234,14 @@ def encode(pieces, place, density=3.6):
     """Traced areas with few curves. `density` is in reference pixels per pixel."""
     out = []
     for p in pieces:
-        d = redraw([q / density for q in flatten(p.path)])
-        if d:
+        loops = [q / density for q in flatten(p.path)]
+        if p.width:
+            d = "".join(fit(q, False, LOOSE, calm=15, angle=60, reach=0.35, free=True) for q in loops)  # fmt: skip
+            paths = [(d, "", p.color, p.width)]
+        else:
+            d = redraw(loops, LOOSE)
             paths = [(d, p.color, "", 0)]
+        if d:
             out.append((p.tint, sw.shape(paths, lambda x, y: place(x * density, y * density))))  # fmt: skip
     return grouped(out)
 

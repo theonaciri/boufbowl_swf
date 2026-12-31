@@ -173,12 +173,31 @@ Regarder à la taille du match autant qu’en grand. Défauts déjà rencontrés
 | Petit trait isolé de dos | Limiter la `Line` aux vues avant avec `only` |
 | Frange identique des deux côtés | Lire l’autre côté sur les illustrations et le donner dans `far` |
 | Yeux dessinés deux fois | Des symboles d’origine empilent plusieurs images : voir `symbol` et `eyes` |
+| Dessin trop lourd | Voir « Garder un dessin léger » |
 | Trop de pointes, trop fines | Trois à six pointes larges suffisent, comme sur le Iop M |
 
 `test_rig` refait les cinq originaux à partir de leur profil et compare les
 silhouettes : 84 % de surface commune en moyenne, 75 % au moins. Il vérifie aussi
 le nombre de courbes. Il ne juge ni les ombres ni les mèches. **Après un
 changement de `rig.py`, regarder `look originals` et les 26 têtes.**
+
+## Garder un dessin léger
+
+Une tête du jeu compte une centaine de segments. Les nôtres en ont 100 à 400, yeux
+du jeu compris. Ce qui alourdit un tracé, par ordre d’importance :
+
+- **L’encre tracée comme une surface.** Un trait a alors deux bords et se coupe à
+  chaque nuance. `light.py` en garde la ligne du milieu, dessinée en trait noir
+  transparent comme dans le jeu.
+- **Les bords cachés.** Un aplat passe sous ceux qui le recouvrent : son bord
+  invisible prend le chemin le plus simple.
+- **Une précision inutile.** `rig.LOOSE` laisse une courbe s’écarter de 0,15 pixel,
+  la moitié du trait. Le visage nu garde `angles.FACE`, plus serré.
+- **Le même contour deux fois**, pour l’aplat puis pour le trait.
+
+Les yeux des vues calculées viennent du jeu et restent intacts. `test_rig` limite le
+nombre de courbes : si un personnage dépasse, chercher la pièce en trop avant de
+relever la limite.
 
 ## Livrer
 

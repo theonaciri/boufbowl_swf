@@ -239,7 +239,7 @@ def strands(g):
 # ---------------------------------------------------------------- few points
 
 
-def _run(p, tolerance, loop=False, calm=9):
+def _run(p, tolerance, loop=False, calm=9, free=False):
     """Quadratic curves with shared tangents along a smooth run of points."""
     s = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]
     n = max(3, int(np.ceil(s[-1] / 0.08)) + 1)
@@ -269,20 +269,34 @@ def _run(p, tolerance, loop=False, calm=9):
         if size < 0.6 * (u_step * (j - i)):
             return None
         line = np.abs((q[i : j + 1] - a) @ np.array([-chord[1], chord[0]])) / (size + 1e-9)  # fmt: skip
-        if line.max() < tolerance * 0.5:
+        flat = chord / size
+        if line.max() < tolerance * 0.5 and (
+            not free or min(u @ flat, v @ flat) > 0.985
+        ):
             return "L", None
-        cross = u[0] * v[1] - u[1] * v[0]
-        if abs(cross) < 1e-4:
-            return None
-        k = (chord[0] * v[1] - chord[1] * v[0]) / cross
-        m = (chord[0] * u[1] - chord[1] * u[0]) / cross
-        if k <= 0 or m >= 0 or k > 3 * size or -m > 3 * size:
-            return None
-        c = a + k * u
         t = np.linspace(0, 1, 22)[1:-1, None]
-        x = (1 - t) ** 2 * a + 2 * t * (1 - t) * c + t * t * b
-        e = np.hypot(*(x[:, None] - q[None, i : j + 1]).transpose(2, 0, 1)).min(1)
-        return ("Q", c) if e.max() < tolerance else None
+
+        def far(c):
+            x = (1 - t) ** 2 * a + 2 * t * (1 - t) * c + t * t * b
+            return np.hypot(*(x[:, None] - q[None, i : j + 1]).transpose(2, 0, 1)).min(1).max()  # fmt: skip
+
+        cross = u[0] * v[1] - u[1] * v[0]
+        if abs(cross) > 1e-4:
+            k = (chord[0] * v[1] - chord[1] * v[0]) / cross
+            m = (chord[0] * u[1] - chord[1] * u[0]) / cross
+            if 0 < k <= 3 * size and -3 * size <= m < 0:
+                c = a + k * u
+                if far(c) < tolerance:
+                    return "Q", c
+        if free:
+            # The closest curve, whose ends may turn a little from the line.
+            w = np.linspace(0, 1, j - i + 1)[:, None]
+            g = 2 * w * (1 - w)
+            c = (g * (q[i : j + 1] - (1 - w) ** 2 * a - w * w * b)).sum(0) / max((g * g).sum(), 1e-9)  # fmt: skip
+            bend = lambda p, d: p @ d / (np.hypot(*p) + 1e-9)
+            if bend(c - a, u) > 0.96 and bend(b - c, v) > 0.96 and far(c) < tolerance:
+                return "Q", c
+        return None
 
     i = 0
     end = len(q) - 1
@@ -339,7 +353,7 @@ def corners(p, closed, angle=32, reach=0.22):
     return sorted(found)
 
 
-def fit(points, closed=True, tolerance=0.055, calm=9, angle=32, reach=0.22):
+def fit(points, closed=True, tolerance=0.055, calm=9, angle=32, reach=0.22, free=False):  # fmt: skip
     """SVG path with as few curves as possible, sharp corners kept."""
     p = np.asarray(points, float)
     keep = np.r_[True, np.hypot(*np.diff(p, axis=0).T) > 1e-4]
@@ -355,7 +369,7 @@ def fit(points, closed=True, tolerance=0.055, calm=9, angle=32, reach=0.22):
     cuts = corners(p, False, angle, reach)
     marks = [0, *cuts, len(p) - 1]
     loop = closed and not cuts and not corners(p, True, angle, reach)
-    runs = [r for a, b in pairwise(marks) if b > a for r in _run(p[a : b + 1], tolerance, loop, calm)]  # fmt: skip
+    runs = [r for a, b in pairwise(marks) if b > a for r in _run(p[a : b + 1], tolerance, loop, calm, free)]  # fmt: skip
     d = f"M{p[0, 0]:.3f} {p[0, 1]:.3f}"
     for kind, c, e in runs:
         d += f"L{e[0]:.3f} {e[1]:.3f}" if kind == "L" else f"Q{c[0]:.3f} {c[1]:.3f} {e[0]:.3f} {e[1]:.3f}"  # fmt: skip
@@ -366,24 +380,35 @@ def redraw(loops, tolerance=0.075):
     """Traced outlines, in pixels of the head, with few curves and no wobble."""
     d = ""
     for q in loops:
-        if len(q) < 3 or abs(Polygon(q).area) < 0.02:
+        if len(q) < 3 or abs(Polygon(q).area) < 0.15:
             continue
-        d += fit(np.vstack([q, q[:1]]), True, tolerance, calm=15, angle=38, reach=0.3)
+        d += fit(
+            np.vstack([q, q[:1]]),
+            True,
+            tolerance,
+            calm=15,
+            angle=38,
+            reach=0.3,
+            free=True,
+        )
     return d
 
 
-def outline(g, tolerance=0.055):
+LOOSE = 0.15  # Pixels a curve may leave its border: less than the line which hides it.
+
+
+def outline(g, tolerance=LOOSE):
     """Path of an area, holes included."""
     d = ""
     for k in areas(g):
         for ring in (k.exterior, *k.interiors):
-            if abs(Polygon(ring).area) > 0.03:
-                d += fit(np.array(ring.coords), True, tolerance)
+            if abs(Polygon(ring).area) > 0.1:
+                d += fit(np.array(ring.coords), True, tolerance, angle=36, free=True)
     return d
 
 
-def stroke(lines, tolerance=0.055):
-    return "".join(fit(np.array(k.coords), False, tolerance) for k in strands(lines))
+def stroke(lines, tolerance=LOOSE):
+    return "".join(fit(np.array(k.coords), False, tolerance, angle=36, free=True) for k in strands(lines) if k.length > 0.4)  # fmt: skip
 
 
 # ------------------------------------------------------------------- pieces
@@ -996,6 +1021,7 @@ class Group:
         self.surface = bool(on)
         self.fills = []  # (tone, area), darker tones after.
         self.inks = []
+        self.lined = ""  # Ink of the border, when it goes with the area.
         if isinstance(self.first, Line):
             self.inks = [(self.first.ink, self.first.width, p.lines(view)) for p in pieces]  # fmt: skip
             return
@@ -1054,7 +1080,14 @@ class Group:
                 edge = edge.difference(head.boundary.difference(lying).buffer(0.14))
             if self.first.open is not None:
                 edge = edge.difference(head.buffer(-self.first.open))
-            self.inks.append((self.first.ink, WIDTH, edge))
+            if edge.length > 0.999 * whole.boundary.length:
+                # The same curves serve the area and its border. The shades stop
+                # below the line, which stays in sight.
+                inside = whole.buffer(-0.05)
+                self.fills[1:] = [(tone, solid(g & inside)) for tone, g in self.fills[1:]]  # fmt: skip
+                self.lined = self.first.ink
+            else:
+                self.inks.append((self.first.ink, WIDTH, edge))
         if joined:
             inner = whole.buffer(-0.12)
             lines = []
@@ -1129,7 +1162,8 @@ def render(pieces, view, head=None):
         for tone, area in g.fills:
             d = outline(area)
             if d:
-                paths.append((d, tone, "", 0))
+                line = g.lined if not paths else ""
+                paths.append((d, tone, line, WIDTH if line else 0))
         for ink, width, lines in g.inks:
             d = stroke(lines)
             if d:

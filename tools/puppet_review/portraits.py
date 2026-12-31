@@ -10,6 +10,7 @@ from copy import copy
 import cv2
 import numpy as np
 
+from .light import pieces, sight
 from .tint import code
 from .tint import rgb as tone
 from .trace import Piece, Z, curves, disc, hexa, rgb
@@ -170,10 +171,10 @@ class Face:
     def layers(self, name, tint):
         """Keys and pieces of one expression. The head itself is shared."""
         if self.id in MASKS or name not in SETS:
-            return [("head", lambda: self.d.pieces(self.head, tint=tint))]
+            return [("head", lambda: pieces(self.d, self.head, tint))]
         lifted = cv2.dilate(self.lifted.astype("uint8"), disc(1)) > 0
-        base = ("blank", lambda: self.blank.pieces(self.head, tint=tint))
-        eye = ("eye", lambda: self.d.pieces(lifted, tint=tint))
+        base = ("blank", lambda: pieces(self.blank, self.head, tint))
+        eye = ("eye", lambda: sight(self.d, lifted, self.skin, tint))
         if name in ("neutre", "expression01"):
             return [base, eye]
         channel, _ = tint(hexa(rgb(self.skin[None])[0]))

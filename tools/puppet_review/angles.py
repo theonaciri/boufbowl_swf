@@ -28,6 +28,7 @@ HAIR_AT = {"4": (-0.06, -0.16), "4b": (0.7, -0.04), "d": (0.16, -0.4)}
 # The class sheets draw the heads a little larger than the native ones.
 GROW = 1.07
 LINE = rig.WIDTH
+FACE = 0.07  # A bare chin shows the least angle.
 
 # Donor of the face, then what differs from a plain tinted skin.
 FACES = {
@@ -101,12 +102,14 @@ def skin(id, view):
     head, dark = bare(view)
     light, shadow = face.get("base") or ("808080", "54514a")
     channel = 0 if face.get("base") else face.get("channel", SKIN)
-    paths = [(rig.outline(head), light, "", 0)]
+    paths = [(rig.outline(head, FACE), light, "", 0)]
     if face.get("bald") and view in BACK:
         dark = rig.night(view, head, 4.0)
-    if not dark.is_empty:
-        paths.append((rig.outline(dark & head), shadow, "", 0))
-    paths.append((rig.stroke(head.boundary), "", rig.LINE, LINE))
+    if dark.is_empty:
+        paths = [(paths[0][0], light, rig.LINE, LINE)]
+    else:
+        paths.append((rig.outline(dark & head, FACE), shadow, "", 0))
+        paths.append((rig.stroke(head.boundary, FACE), "", rig.LINE, LINE))
     return [(channel, sw.shape(paths, lambda x, y: grown(x, y, view)))]
 
 
@@ -186,7 +189,14 @@ def eyes(id, name, view):
                 (
                     0,
                     sw.shape(
-                        [(i["d"], "000000", "000000", round(10 * face["ring"]))],
+                        [
+                            (
+                                i["d"],
+                                "000000",
+                                "000000",
+                                round(10 * face["ring"]),
+                            )
+                        ],
                         fitted(i, view, tall, aside),
                     ),
                 )
@@ -208,7 +218,8 @@ def eyes(id, name, view):
             (
                 channel,
                 sw.shape(
-                    [(i["d"], fill, i["line"], LINE)], fitted(i, view, tall, aside)
+                    [(i["d"], fill, i["line"], LINE)],
+                    fitted(i, view, tall, aside),
                 ),
             )
         )

@@ -1,6 +1,7 @@
 """The rotating head must give back the angles which the game has."""
 
 import json
+import re
 import unittest
 from itertools import product
 from multiprocessing import Pool
@@ -10,8 +11,9 @@ import numpy as np
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
-from . import angles, originals, rig, wigs
+from . import angles, look, originals, rig, wigs
 from .cast import ACTORS
+from .face_svg import path
 
 OUTLINES = json.loads(Path(__file__).with_name("originals.json").read_text())
 SEEN = ("2", "2b", "f", "4", "4b", "d")
@@ -74,10 +76,18 @@ class RotatingHead(unittest.TestCase):
                 with self.subTest(id=id, view=view):
                     self.assertTrue(paths)
                     self.assertNotIn("nan", "".join(paths))
-                    # A hand can edit it: the traced heads had thousands of curves.
+                    # A hand can edit it: a head of the game has about a hundred.
                     self.assertLess(
-                        sum(d.count("Q") + d.count("L") for d in paths), 420
+                        sum(d.count("Q") + d.count("L") for d in paths), 300
                     )
+
+    def test_profiles_stay_light(self):
+        # Ink traced as an area had two borders, and 900 curves on this head.
+        for id, most in ((51, 260), (505, 260)):
+            layers = [k for g in look.measured(id) for k in ([g] if hasattr(g, "edges") else g[2])]  # fmt: skip
+            curves = sum(len(re.findall("[LQ]", path(k.edges)[0])) for k in layers)
+            self.assertLess(curves, most, id)
+            self.assertTrue(any(k.line for k in layers))
 
 
 if __name__ == "__main__":
