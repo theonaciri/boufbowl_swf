@@ -808,7 +808,7 @@
       "source": "assets/site/restoration/zobal-wakfu-reference.png",
       "hair": [
         "e62539",
-        "a91842",
+        "94001c",
         "791c55",
         "a833ac",
         "ee35aa",
@@ -840,6 +840,7 @@
       ],
       "skin": [
         "b6ab8c",
+        "b69674",
         "f1cba4",
         "ffe3c2",
         "efc594",
@@ -851,9 +852,9 @@
       "reference_status": "supplied",
       "defaults": {
         "male": {
-          "hair": "e62539",
+          "hair": "94001c",
           "eyes": "ffffff",
-          "skin": "b6ab8c"
+          "skin": "b69674"
         },
         "female": {
           "hair": "e62539",

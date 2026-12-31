@@ -14,7 +14,6 @@ from shapely.ops import unary_union
 from . import angles, legends, look, originals, rig, wigs
 from .cast import ACTORS
 from .face_svg import path
-from .tint import SKIN
 
 OUTLINES = json.loads(Path(__file__).with_name("originals.json").read_text())
 SEEN = ("2", "2b", "f", "4", "4b", "d")
@@ -83,20 +82,22 @@ class RotatingHead(unittest.TestCase):
                 for part in (tube, tip):
                     self.assertFalse(Polygon(part[2]).intersects(head))
 
-    def test_nose_of_the_zobal_stands_between_his_eyes(self):
-        for view in ("2", "2b", "f"):
+    def test_eyes_of_the_zobal_stay_on_his_mask(self):
+        for view in wigs.SIGHT:
             with self.subTest(view=view):
-                nose = Polygon([q[:2] for q in legends.NOSE[view][0]])
-                far, near = (g.centroid.x for g in angles.eyeballs(angles.symbol(61, "tete_neutre_" + view), 0))  # fmt: skip
-                self.assertTrue(far - 0.5 < nose.centroid.x < near)
-                self.assertGreater((nose & angles.naked(141, view)[0]).area, 3)
-        for view in angles.BACK:
-            self.assertFalse(legends.nose_paths("tete_neutre_" + view))
+                mask = angles.naked(141, view)[0].buffer(0.3)
+                far, near = (Polygon(rig.spline(wigs.sight(wigs.SOCKET, view, eye), True)) for eye in (0, 1))  # fmt: skip
+                self.assertTrue(mask.contains(near))
+                self.assertGreater((mask & far).area, 0.97 * far.area)
+                self.assertFalse(far.intersects(near))
+                nose = next(p for p in wigs.zobal_m() if isinstance(p, rig.Lock)).body(view)  # fmt: skip
+                self.assertLess(nose.centroid.x, near.centroid.x)
+                self.assertFalse(nose.covers(near) or nose.covers(far))
 
-    def test_mask_of_the_zobal_leaves_his_chin(self):
+    def test_mask_of_the_zobal_covers_his_chin(self):
+        # Nothing of the head follows the colour of the skin but the eyelids.
         for view in SEEN:
-            tints = [channel for channel, _ in angles.skin(141, view)]
-            self.assertEqual(tints, [0, SKIN, 0], view)
+            self.assertEqual([channel for channel, _ in angles.skin(141, view)], [0], view)  # fmt: skip
 
     def test_closed_eyes_show_on_a_black_hood(self):
         light = bytes.fromhex("f4f1ea")

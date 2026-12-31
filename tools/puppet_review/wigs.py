@@ -9,6 +9,7 @@ not show it. The illustrations of the website give the far side of the fringes.
 
 import numpy as np
 
+from .legends import BEAD
 from .rig import (
     NAPE,
     VIEWS,
@@ -32,7 +33,9 @@ from .rig import (
 )
 
 SKIN, SHADOW = "s808080", "s54514a"
+EARED = "s746476"  # Ear of the Roublard, redder than his skin.
 BLACK = "0b0705"
+BONE = "e5e0d2"  # Mask of the Zobal.
 
 
 def mane(points, tones, thick=8.4, soft=6.5, **more):
@@ -900,13 +903,20 @@ def jack():
 
 
 def roublard():
-    cloth, bead = ("352e21", "231d12"), ("b3211d", "7a1210")
+    cloth = "352e21", "1e1810"
+    edge = [(0, 17.4), S(5, 19.8), S(9, 20.0), (100, 18.9), (140, 19.6), (180, 19.8)]
+    # The hood is plain but around the ears, which it leaves in sight.
+    hollow = [S(18.4, 10.8), S(16.3, 10.5), S(13.9, 12.2), S(12.4, 14.4), S(12.0, 18.7), S(14.0, 18.3), S(17.8, 16.4)]  # fmt: skip
+    other = [(-az, *rest) for az, *rest in hollow[::-1]]
+    front, back = ("3", "2", "2b", "f"), ("4", "4b", "d")
     return [
-        cap([(0, 17.4), S(5, 19.6), S(9, 20.3), (100, 18.6), (140, 18.8), (180, 19.0)], *cloth),
-        *ears(SKIN, over=True),
-        *twin(Ball(Q(13.6, 18.9, 7.6), 1.6, *bead, glint="e2584c", group="earring*")),
-        # The tail comes straight out of the hood.
-        Puff([(17.4, 1.2), (20.4, -2.2), (23.6, -3.7), (27.0, -1.8), (29.6, 1.2), (31.6, 4.0), (32.9, 6.6, 1), (29.6, 5.8), (25.6, 5.8, 1), (25.0, 8.4), (23.9, 10.4, 1), (22.2, 8.6), (19.6, 7.4)], *cloth, thick=2.8, soft=2.6, bulge=0.4, group="tail", dark_low=0.55, dark_in=[(19, 4.4), (25.6, 5.8), (33, 6.8, 1), (27, 12), (19, 10)]),
+        cap(edge, *cloth, dusk=None, shades=[hollow, other], only=front),
+        cap(edge, *cloth, out=0.4, only=back),
+        *ears(EARED, over=True),
+        *earrings(13.6, 18.9),
+        # The tail comes straight out of the hood: a blade over a hollow lobe.
+        Puff([(25.3, 1.2), (26.0, 4.1), (25.3, 7.1, 1), (22.6, 5.3), (18.9, 4.5), (17.2, 2.6)], "0b0906", None, thick=2.0, soft=1.8, bulge=0.3, group="tail", lift=-1.5),
+        Puff([(15.8, 2.2), (18.6, -2.2), (21.7, -6.0), (25.4, -4.9), (29.1, -2.4), (32.9, 1.2, 1), (28.8, 1.2), (25.3, 1.5), (21.5, 2.7), (18.2, 4.0)], *cloth, thick=3.0, soft=2.6, bulge=0.4, group="tail", crease=0.0, waist=[(-6, 0.75), (4, 1.0)], dark_low=0.6, dark_in=[(15.8, 2.0, 1), (19.4, 0.8), (23.2, -1.7, 1), (22.6, 0.7), (21.2, 2.7), (18.2, 4.4, 1)]),
     ]  # fmt: skip
 
 
@@ -921,45 +931,60 @@ def roublarde():
     ]  # fmt: skip
 
 
-def lobe(view, wide, high=2.15):
-    """Ear moulded in a mask: its outline starts behind and dies on the cheek."""
-    x, y, _ = project(P(94, 13.2), view)
+def earrings(x, y):
+    """Gold balls of the Roublard and of the Zobal, from their place on the profile."""
+    gold, dark, light = BEAD
+    return twin(Ball(Q(x, y, 7.6), 1.5, gold, dark, glint=light, group="earring*"))
+
+
+def lobe(view, wide, high=2.9):
+    """Ear moulded in a mask: only its back has an outline."""
+    x, y, _ = project(P(96, 13.3), view)
     turn = lambda *degrees: [(x + wide * np.cos(np.radians(a)), y + high * np.sin(np.radians(a))) for a in degrees]  # fmt: skip
-    line = [*turn(115, 70, 20, -30, -80, -130), (x - 0.98 * wide, y - 0.15 * high)]
-    return Drawn({view: turn(*range(0, 360, 45))}, "ffffff", line=False, seams={view: [line]}, level=9.0 if view[0] == "4" else 3.0, only=(view,))  # fmt: skip
+    back = turn(88, 60, 30, 0, -30, -60, -88)
+    return Drawn({view: turn(*range(0, 360, 45))}, BONE, line=False, seams={view: [back]}, level=9.0 if view[0] == "4" else 3.0, only=(view,))  # fmt: skip
+
+
+# Eye of the Zobal on his profile: the socket, what lies below its lid, the pupil. On
+# the other angles it takes the place of the eyes of the Iop M, given by its left, top,
+# width and height. A negative width is an eye seen from its other side.
+SOCKET = [(3.4, 9.1), (1.5, 10.6), (1.0, 13.0), (1.5, 16.0), (3.2, 18.9), (5.9, 20.5), (7.7, 19.0), (7.9, 16.2), (7.2, 13.2), (5.7, 10.6)]  # fmt: skip
+OPEN = [(9, 12.55, 1), (0, 16.4, 1), (0, 22, 1), (9, 22, 1)]
+PUPIL = [(6.6, 13.55, 1), (2.0, 15.55, 1), (3.0, 17.8), (4.6, 19.1), (6.2, 18.0), (6.7, 15.8)]  # fmt: skip
+SIGHT = {
+    "2": [(2.3, 11.9, -1.8, 7.9), (3.9, 15.3, 5.8, 5.9)],
+    "2b": [(7.1, 14.3, -4.1, 6.5), (9.2, 15.2, 6.0, 6.2)],
+    "f": [(10.0, 14.2, -5.4, 6.0), (12.3, 14.2, 5.4, 6.0)],
+}
+
+
+def sight(points, view, eye):
+    """Points of the eye on the profile, brought to one eye of another angle."""
+    left, top, wide, high = SIGHT[view][eye]
+    return [(left + (x - 1.5) / 6.2 * wide, top + (y - 12.4) / 7.8 * high, *c) for x, y, *c in points]  # fmt: skip
 
 
 def zobal_m():
-    red, bone, gold = ("e72739", "b71b2d"), ("ffffff", "c9c9c9"), ("e0a53a", "b8601a")
-    # On each angle: grey lids over the eyes, then the torn paint at their outer corner.
-    lids = {
-        "f": [(12.3, 16.8, 1), (12.4, 14.6), (13.8, 12.7), (16.0, 12.2), (17.4, 13.2), (17.7, 14.6, 1)],
-        "2b": [(8.6, 18.2, 1), (8.8, 15.6), (10.4, 13.8), (12.6, 13.4), (14.3, 14.4), (14.9, 16.0, 1)],
-        "2": [(4.1, 17.2, 1), (4.0, 15.0), (5.2, 13.2), (7.2, 12.8), (9.0, 13.8), (9.7, 15.9, 1)],
-    }  # fmt: skip
-    torn = {
-        "f": [(17.0, 15.0, 1), (18.2, 16.6, 1), (17.4, 17.2, 1), (17.9, 19.0, 1), (16.6, 18.8, 1), (16.4, 20.6, 1), (15.0, 20.0, 1)],
-        "2b": [(14.0, 16.6, 1), (15.9, 18.0, 1), (14.4, 18.8, 1), (14.9, 20.7, 1), (13.4, 20.4, 1), (12.6, 22.0, 1), (11.6, 21.0, 1)],
-        "2": [(9.0, 16.4, 1), (11.2, 17.7, 1), (9.6, 18.6, 1), (10.2, 20.5, 1), (8.6, 20.2, 1), (7.8, 21.6, 1), (6.6, 20.6, 1)],
-    }  # fmt: skip
-    far = {
-        "lid": {"f": flank(lids["f"], "f"), "2b": [(2.7, 14.6, 1), (3.0, 12.6), (4.6, 12.6), (6.4, 14.6), (7.1, 17.6, 1)], "2": [(0.2, 13.2, 1), (0.9, 11.6), (1.8, 13.0), (2.4, 17.0, 1)]},
-        "torn": {"f": flank(torn["f"], "f"), "2b": [(2.8, 15.4, 1), (2.7, 18.2, 1), (3.7, 18.0, 1), (4.0, 20.0, 1), (5.0, 19.6, 1)]},
-    }  # fmt: skip
+    red = "94061c", "4a030e"
+    shine = [(10.6, 1.7), (7.0, 2.3), (3.8, 4.6), (2.5, 7.4), (3.3, 8.3), (5.6, 8.0), (9.0, 6.2), (10.6, 3.6)]  # fmt: skip
+    # The light keeps its place on the screen, on the front of the mask.
+    lit = {v: [(a + (x - 0.15) / 20.7 * (b - a), y) for x, y in shine] for v, a, b in (("2", 0.2, 19.9), ("2b", 2.2, 20.4), ("f", 2.9, 19.6))}  # fmt: skip
     return [
-        skullcap([(8.6, 0.4), (11.4, 3.0), (13.2, 7), (13.7, 11), (13.3, 15), (12.6, 18.4)], red, ((112, 19.8), (150, 21.0), (180, 21.4)), group="hair", crease=None),
-        *(Line([(a - 13, 3.6), (a - 19, 6.4), (a - 20, 9.4)], "c9c9c9", out=0.02) for a in (0, 6)),
-        *(Drawn(k, "b1b1b1", line=False) for k in (far["lid"], lids)),
-        *(Drawn(k, "7b1b21", line=False) for k in (far["torn"], torn)),
-        *twin(
-            Ball(P(94, 13.2), (2.1, 2.1, 1.5), *bone, group="ear*", only=("f", "d")),
-            Ball(P(92, 17.0, 0.4), (1.1, 1.3, 1.0), *gold, glint="f7d58a", group="earring*"),
-        ),
-        *(lobe(view, *rest) for view, *rest in (("2", 1.9), ("2b", 1.5), ("4", 1.8), ("4b", 1.7))),
-        # Hair behind the mask, then its flames: the highest at the back, a lower one on each side.
-        mane([(9.5, 0.6), (12.4, -1.6), (17, -3.2), (22, -3.4), (24.6, 0.4), (25, 6), (24.4, 11), (22.6, 15.6), (20.5, 18.4), (13, 19)], red, 7.4, 7.0, waist=[(-4, 0.35), (0, 0.6), (5, 0.95), (9, 1.0)]),
-        mane([(11, 0), (13, -1.8), (16.9, -4.6, 1), (19, -3.2, 1), (22, -6), (26, -9.4, 1), (25.4, -4), (25.6, 1.0, 1), (29.0, 0, 1), (27.6, 5), (25.2, 8.6, 1), (28.2, 9.8, 1), (25, 14.6), (20.5, 18.4), (14, 14)], red, 5.0, 3.4, bulge=0.0),
-        *twin(mane([(13, 1), (16.4, -1.6), (21.6, -5.4, 1), (22.4, 0), (23.6, 6), (20, 13), (14, 12)], red, 3.8, 2.8, bulge=0.0, aside=4.0)),
+        skullcap([(11.7, 0.8), (13.5, 2.8), (14.8, 6.2), (15.5, 10.6), (15.4, 14.0), (14.6, 17.0)], red, ((112, 19.8), (150, 21.0), (180, 21.4)), group="hair", crease=None),
+        Drawn(lit, "ffffff", line=False),
+        *(k for eye in (0, 1) for k in (
+            Drawn({v: sight(SOCKET, v, eye) for v in SIGHT}, "b69674", "800c14", darks={v: [sight(OPEN, v, eye)] for v in SIGHT}, line=False, level=1.0),
+            Drawn({v: sight(PUPIL, v, eye) for v in SIGHT}, "070209", line=False, level=1.0),
+        )),
+        Lock([P(0, 18.9, -0.4), Q(-2.2, 21.4)], [1.35, 0], "7c0a1a", None, flat=0.8, level={"2": 2, "2b": 2, "f": 2}, only=("3", "2", "2b", "f")),
+        *twin(Ball(P(95, 13.3), (2.9, 2.9, 1.7), BONE, "a4977c", group="ear*", only=("f", "d"))),
+        *(lobe(view, wide) for view, wide in (("2", 2.6), ("2b", 2.0), ("4", 2.6), ("4b", 2.3))),
+        *earrings(15.7, 17.9),
+        # Hair behind the mask, then a crest in one plane: a low spike, the highest at the
+        # back, the points of the nape. A shorter spike stands on each side of it.
+        mane([(11.0, 0.4), (13.4, -1.4), (18, -1.6), (22.0, 0.8), (23.4, 6), (22.6, 12), (19.8, 16), (16.4, 18.2), (13.5, 14)], red, 7.6, 7.0, waist=[(-2, 0.7), (1, 0.85), (5, 1.0), (9, 1.0)]),
+        mane([(11.7, 0.8), (14.6, -2.3), (18.1, -3.7, 1), (17.2, -1.8), (16.4, -0.1, 1), (21.5, -2.2), (26.6, -4.2, 1), (26.5, 0), (25.6, 4.2), (23.9, 8.3, 1), (26.8, 8.7, 1), (24.1, 13), (19.8, 16.2, 1), (21.7, 16.6, 1), (17.2, 18.4), (14, 14)], red, 4.2, 3.2, bulge=0.0),
+        *twin(mane([(14, 2), (18, -0.6), (23.4, -2.6, 1), (23.2, 2), (22, 7), (18, 12), (14, 10)], red, 3.0, 2.6, bulge=0.0, aside=4.2, only=("f", "4b", "d"))),
     ]  # fmt: skip
 
 

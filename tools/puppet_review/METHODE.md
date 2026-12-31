@@ -141,20 +141,24 @@ long d’un axe, et `CHIN` donne le menton et la pointe de chaque vue. Le profil
 en tracé exact, car la vectorisation effacerait des pièces aussi fines. Elle descend
 avec le menton quand la bouche s’ouvre (`expression09`).
 
-### Masque du Zobal
+### Roublard et Zobal
 
-Un masque blanc devant une crinière rouge, d’après cinq petites captures de match (deux
-diagonales de face, deux de dos, un profil) et les illustrations. `angles.MASK` donne le
-bord bas du masque : le menton garde dessous la couleur de peau du joueur. `legends.NOSE`
-place le nez, un cône devant les yeux, comme la barbichette de Kriss. Aucune paupière ne
-bouge : le profil est encodé en tracé exact, sans vectorisation.
+Leur profil est calqué sur un extrait de la planche des classes, fourni par le responsable
+du projet : 0,8466 pixel par pixel des autres planches, même corps et même pose. Les
+bottes et le maillot donnent l’échelle et l’ancre. Leur crâne est celui du jeu, plus bas
+que celui de `man()`, qui a l’épaisseur d’une coiffe.
 
-### Capuche noire des Roublards
-
-Leur paupière prend la teinte de la capuche. Un œil fermé est dessiné en clair, sinon il
-disparaît sur le noir (`shut` dans `angles.eyes`). Le Roublard porte la même capuche que
-la Roublarde : seuls la queue, les yeux, le bijou et les manches changent. La boufballe
-de la capture n’appartient pas au pantin.
+- **Masque du Zobal.** Ivoire, il couvre tout le menton : `angles.MASK` arrondit le bas du
+  visage. L’œil est dessiné une fois, sur le profil (`wigs.SOCKET`, `OPEN`, `PUPIL`), puis
+  ramené dans la place des yeux du jeu (`SIGHT`). La paupière garde la couleur de peau du
+  joueur. Rien ne bouge : le profil est encodé en tracé exact, sans vectorisation. Le
+  reflet du front reste du même côté de l’écran sous tous les angles.
+- **Capuche des Roublards.** Leur paupière prend la teinte de la capuche. Un œil fermé est
+  dessiné en clair, sinon il disparaît sur le noir (`shut` dans `angles.eyes`). Le menton
+  du Roublard reste dans l’ombre (`chin` dans `angles.FACES`).
+- **Gants du Roublard.** Bras nu, revers brun sous le coude (`native.CUFF`), puis tissu de
+  la capuche. Les bandes blanches du poignet viennent du corps commun du match : la
+  planche n’en montre sur aucune classe.
 
 ## Corriger un personnage
 

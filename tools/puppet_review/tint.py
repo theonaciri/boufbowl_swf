@@ -39,8 +39,8 @@ TONES = {
     511: {HAIR: "fff9e3 dcd2b4", SKIN: "60859b 46687c"},
     516: {HAIR: "f7f8fd cfd2dc f3f3f0 a9a89d"},
     92: {HAIR: "352e21 231d12 2f291d 1c170e", SKIN: "d4a77a"},
-    91: {HAIR: "352e21 231d12 2f291d 1c170e", SKIN: "c99957"},
-    141: {HAIR: "e72739 b71b2d", SKIN: "b7ab8d 93876f"},
+    91: {HAIR: "352e21 1e1810 0b0906", SKIN: "c99957 926639 b67850"},
+    141: {HAIR: "94061c 4a030e", SKIN: "b69674"},
 }  # fmt: skip
 
 

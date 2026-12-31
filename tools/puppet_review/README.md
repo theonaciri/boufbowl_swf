@@ -18,9 +18,9 @@ Ils gardent le Crâ de leur sexe.
 
 Les trois planches `assets/site/restoration/field-classes-{1,2,3}.webp` montrent
 les classes de profil. Les captures `field-references/` montrent les légendes et
-la Roublarde en match. Pour le Roublard et le Zobal, le dessin part de captures du
-propriétaire du projet, et des illustrations. Seul le Zobal est vu sous un autre angle
-que le profil : pour les autres, les vues de face et de dos sont une interprétation.
+la Roublarde en match. Le Roublard et le Zobal viennent d’un extrait de ces planches, fourni
+par le propriétaire du projet. Seul le Zobal est vu sous un autre angle que le profil, sur
+des captures : pour les autres, les vues de face et de dos sont une interprétation.
 Elles partent du profil, et les illustrations du site (`<classe>-default.webp`,
 `-winner.webp`, `-draw.webp`) tranchent ce qu’il cache, comme l’autre côté d’une frange.
 

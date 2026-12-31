@@ -26,6 +26,7 @@ ORIGIN = {
     "brasG_3": (0.35, -42.25),
     "avantBrasG_3": (1.25, -34.75),
 }
+CUFF = 5.4  # Height of the cuff of the Roublard, below his elbow.
 GOLD = {"cccccc": "e0a40c", "ece0c8": "ffd21c"}
 
 
@@ -131,7 +132,7 @@ WORN = {
     516: (*SKINNED, "bassin", "chaussette"),
     101: ("main", "avantBras"),
     102: ("main", "avantBras"),
-    91: ("bras", "avantBras", "main"),
+    91: ("avantBras", "main"),
     81: SKINNED,
     82: SKINNED,
     121: ("avantBrasG_3", "brasG_3"),
@@ -178,10 +179,8 @@ def costume(id, name):
         return robe(name, items)
     if id in (81, 82):
         return part(items, cloth("413a1f", "2a2614"), tints=(SKIN,))
-    if id == 91:  # Sleeves of the same cloth as the hood, up to the fingers.
-        return part(
-            [{**i, "tint": HAIR if i["tint"] == SKIN else i["tint"]} for i in items]
-        )
+    if id == 91:
+        return gauntlet(name, items)
     if id in (101, 102, 501) and name.startswith("avantBras"):
         return part(items, extra=flames(id, name, items))
     if id in (101, 102):
@@ -215,6 +214,23 @@ def costume(id, name):
             hem=("363636" if far else "525252", 5),
         )
     return bare(items, skin, heart(name) if id == 501 else ())
+
+
+def gauntlet(name, items):
+    """Glove of the Roublard, from the elbow: the cloth of his hood, then a cuff."""
+    cloth_, cuff = [{**i, "tint": HAIR if i["tint"] == SKIN else i["tint"]} for i in items], []  # fmt: skip
+    if not name.startswith("avantBras"):
+        return part(cloth_)
+    for k, i in enumerate(items):
+        if i["tint"] == SKIN and i["fill"]:
+            # His own skin through a thin cloth, over the top of the forearm.
+            tone = "40444a" if i["fill"] == "808080" else "2a2d31"
+            top = min(y for loop in flatten(i["d"]) for _, y in loop)
+            limit = top + CUFF / abs(i["m"][3])
+            cuff.append((k, {**i, "d": below(i["d"], limit), "fill": tone, "line": ""}))
+    for k, i in reversed(cuff):
+        cloth_.insert(k + 1, i)
+    return part(cloth_)
 
 
 def bare(items, skin, extra=(), **options):

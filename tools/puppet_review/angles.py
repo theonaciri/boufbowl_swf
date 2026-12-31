@@ -50,8 +50,8 @@ FACES = {
     501: {"nape": True, "lib": 61, "ink": "2a1026"}, 505: {"nape": True, "lib": 61}, 506: {"lib": 12, "iris": "5e0607"},
     509: {"bald": True, "lib": 11, "iris": "c9281d", "ears": True}, 511: {"nape": True, "lib": 11, "iris": "cd3120", "ink": "101b22"},
     92: {"lib": 12, "round": True, "ink": "352e21", "hood": 19.6, "over": True},
-    91: {"lib": 61, "ink": "0b0906", "hood": 19.6, "over": True},
-    141: {"nape": True, "lib": 61, "base": ("ffffff", "c9c9c9"), "white": "030303", "ink": "7b1b21", "fixed": True, "over": True},
+    91: {"lib": 61, "ink": "0b0906", "hood": 19.6, "over": True, "chin": ("5d5554", "4a4443")},
+    141: {"nape": True, "base": ("e5e0d2", "a4977c"), "fixed": True, "over": True},  # Eyes in `wigs.py`.
 }  # fmt: skip
 
 
@@ -99,18 +99,13 @@ def bare(view):
     return rig.solid(head.buffer(0.3).buffer(-0.3)), dark
 
 
+# Lower half of the mask of the Zobal, rounder than a face: middle, then half sizes.
+MASK = {"2b": (10.8, 15.0, 8.6, 8.6), "f": (11.15, 14.6, 8.5, 8.3)}
+
+
 # Edge of the shade behind the jaw, where the originals draw nothing: their hair
 # hides the back of the skull from this angle.
 JAW = [(20.6, 8.2), (18.8, 11.0), (17.3, 13.2, 1), (16.5, 16.5), (15.3, 20.0), (14.2, 22.0), (30, 24, 1), (30, 6, 1)]  # fmt: skip
-
-
-# Lower edge of the mask of the Zobal on each angle. His own chin shows below it.
-MASK = {
-    "f": [(1, 19.4), (5.2, 20.4), (8.2, 20.9), (11.15, 20.2), (14.1, 20.9), (17.1, 20.4), (21.3, 19.4)],
-    "2b": [(0, 20.0), (4.6, 21.4), (8.0, 21.0), (11.6, 22.0), (15.4, 20.6), (21, 17)],
-    "2": [(-2, 19.8), (1.6, 20.9), (4.2, 20.6), (7.2, 21.3), (10.8, 20.4), (14.6, 18), (21, 13)],
-    "4": [(-2, 19.0), (2.0, 20.4), (6, 20.6), (12, 19), (22, 16)], "4b": [(-2, 19.4), (3, 20.8), (7, 20.8), (12, 19.6), (22, 17)], "d": [(0, 18), (11, 19), (23, 18)],
-}  # fmt: skip
 
 
 def eased(head, reach=0.9):
@@ -139,6 +134,11 @@ def naked(id, view):
         face_side = box(-9, 12 if view in ("2", "2b") else 40, middle - 1, 40)
         dark = dark | full - head.buffer(0.2) if view == "2" else dark
         head = full - face_side | head & face_side
+    if id == 141 and view in MASK:
+        x, y, wide, high = MASK[view]
+        a = np.linspace(0, np.pi, 40)
+        low = Polygon(np.c_[x + wide * np.cos(a), y + high * np.sin(a)])
+        head = eased(head | low)
     if view == "2b":
         dark = rig.solid(rig.spline(JAW, True))
     if face.get("bald") and view in BACK:
@@ -150,7 +150,8 @@ def skin(id, view):
     """Bare head: skin and its shade."""
     face = FACES[id]
     head, dark = naked(id, view)
-    light, shadow = face.get("base") or ("808080", "54514a")
+    # `chin` gives the tones of a face in the shade of its hood.
+    light, shadow = face.get("base") or face.get("chin") or ("808080", "54514a")
     channel = 0 if face.get("base") else face.get("channel", SKIN)
     paths = [(rig.outline(head, FACE), light, "", 0)]
     edge = (rig.stroke(head.boundary, FACE), "", rig.LINE, LINE)
@@ -159,16 +160,8 @@ def skin(id, view):
         paths = [(paths[0][0], light, rig.LINE, LINE)]
     else:
         paths.append((rig.outline(dark & head, FACE), shadow, "", 0))
-        if id != 141:
-            paths.append(edge)
-    if id != 141:
-        return [(channel, put(paths))]
-    chin = head & rig.solid(Polygon([*rig.spline(MASK[view]), (30, 40), (-9, 40)]))
-    line = chin.boundary & head.buffer(-0.1)
-    skin = [(rig.outline(chin, FACE), "808080", "", 0)]
-    if not (chin & dark).is_empty:
-        skin.append((rig.outline(chin & dark, FACE), "54514a", "", 0))
-    return [(channel, put(paths)), (SKIN, put(skin)), (0, put([edge, (rig.stroke(line, FACE), "", rig.LINE, LINE)]))]  # fmt: skip
+        paths.append(edge)
+    return [(channel, put(paths))]
 
 
 def eyeballs(items, aside):
@@ -185,6 +178,8 @@ def eyeballs(items, aside):
 
 def eyes(id, name, view):
     face = FACES[id]
+    if "lib" not in face:
+        return []
     lib = face["lib"]
     if face.get("fixed") or face.get("round"):
         name = "tete_neutre_" + view
