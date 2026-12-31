@@ -239,8 +239,8 @@ du jeu compris. Ce qui alourdit un tracé, par ordre d’importance :
 - **Ce qui ne se voit jamais.** `rig.uncover` retire les aplats et les traits
   entièrement cachés par ce qui les recouvre.
 
-Une tête générée affiche 30 à 80 segments, contre environ 300 pour une tête d’origine.
-Le corps commun en compte 600, déjà au plus juste. Passer `LOOSE` à 0,22 n’enlève que
+À l’écran, une tête générée affiche 70 segments en moyenne (32 à 123), contre 280 pour
+une tête d’origine. Le corps commun en compte 600, déjà au plus juste. Passer `LOOSE` à 0,22 n’enlève que
 4 % et amollit les traits : pour gagner de la vitesse, voir plutôt
 [PERFORMANCE.md](../../docs/PERFORMANCE.md#objects-visited-by-ruffle).
 
