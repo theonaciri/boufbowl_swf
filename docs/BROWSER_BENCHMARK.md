@@ -47,10 +47,13 @@ in Ruffle 2026-12-29: rejected. Try again after a Ruffle update.
 Generated puppets store each stack of colours as one shape. With one shape per
 colour, the 3D scene took about 1,350 draw calls per frame instead of 680.
 
-Two probe callbacks help to find such costs: `benchmarkInspect(threshold)` lists
-blend modes, filters, caches and heavy subtrees; `benchmarkTune(class, action)`
-hides, caches or clicks every object of a class. Caches and entry animations change
-the cost of the menu over time: compare the same moment of two separate runs.
+Three probe callbacks help to find such costs: `benchmarkInspect(threshold)` lists
+blend modes, filters, caches and heavy subtrees; `benchmarkTree(threshold)` counts the
+objects of each subtree, hidden ones included, since Ruffle
+[visits them all](PERFORMANCE.md#objects-visited-by-ruffle) at every frame;
+`benchmarkTune(class, action)` hides, caches, removes or clicks every object of a
+class. Caches and entry animations change the cost of the menu over time: compare the
+same moment of two separate runs.
 
 ## Workload and interpretation
 

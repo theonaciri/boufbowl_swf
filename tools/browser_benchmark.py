@@ -74,6 +74,7 @@ def build(cast='iop'):
          flash.external.ExternalInterface.addCallback("benchmarkSample",benchmarkSample);
          flash.external.ExternalInterface.addCallback("benchmarkInspect",benchmarkInspect);
          flash.external.ExternalInterface.addCallback("benchmarkTune",benchmarkTune);
+         flash.external.ExternalInterface.addCallback("benchmarkTree",benchmarkTree);
          flash.external.ExternalInterface.addCallback("benchmarkPositions",benchmarkPositions);
          flash.external.ExternalInterface.addCallback("benchmarkState",benchmarkState);
          flash.external.ExternalInterface.addCallback("benchmarkStart",StartUpApplicationCommand.benchmarkStart);

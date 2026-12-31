@@ -2,14 +2,11 @@ package com.ankamagames.boufbowl.client.match.strategic.view.field
 {
    import flash.system.Capabilities;
    import as3.collections.IMap;
-   import as3.collections.LinkedMap;
    import as3.collections.iterators.IIterator;
    import as3.collections.iterators.IMapIterator;
-   import com.adobe.errors.IllegalStateError;
    import com.ankamagames.boufbowl.client.application.dragndrop.DragNDropperView;
    import com.ankamagames.boufbowl.client.application.sound.event.InterfaceSoundEvent;
    import com.ankamagames.boufbowl.client.application.sound.event.InterfaceSoundEvents;
-   import com.ankamagames.boufbowl.client.i18n.LangConstants;
    import com.ankamagames.boufbowl.client.match.IMatchColorScheme;
    import com.ankamagames.boufbowl.client.match.strategic.model.grid.CellModel;
    import com.ankamagames.boufbowl.client.match.strategic.model.grid.GridModel;
@@ -26,7 +23,10 @@ package com.ankamagames.boufbowl.client.match.strategic.view.field
    import com.ankamagames.xgaming.utils.math.geom.HexPoint;
    import com.ankamagames.xgaming.utils.math.geom.Point2;
    import flash.display.DisplayObjectContainer;
+   import flash.display.Graphics;
+   import flash.display.Shape;
    import flash.display.Sprite;
+   import flash.filters.GlowFilter;
 
    public class FieldView extends FieldSprite
    {
@@ -43,9 +43,24 @@ package com.ankamagames.boufbowl.client.match.strategic.view.field
 
       private var _colorScheme:IMatchColorScheme;
 
-      private var _cellsMap:IMap;
-
+      // The grid is drawn as five shapes, not as 745 sprites of ten objects: Ruffle visits
+      // every object at each frame, hidden or detached ones too. See docs/PERFORMANCE.md.
       private var _cellsLayer:Sprite;
+
+      // Below the outlines, and apart: Ruffle does not refresh a cached layer when the
+      // graphics of a child change.
+      private var _zonesLayer:Sprite;
+
+      private var _zonesShape:Shape;
+
+      private var _highlight:Shape;
+
+      private var _blink:Shape;
+
+      // Colour and opacity of the coloured cells, by position.
+      private var _zones:Object = {};
+
+      private var _grid:GridModel;
 
       private var _passRangeLayer:Sprite;
 
@@ -64,10 +79,6 @@ package com.ankamagames.boufbowl.client.match.strategic.view.field
       private var _opponentArrowsLayer:OpponentArrowsLayer;
 
       private var _opponentClassOrderIndicatorLayer:Sprite;
-
-      private var _highlightedCell:CellSpriteView;
-
-      private var _blinkingCell:CellSpriteView;
 
       public function FieldView(param1:GridModel, param2:OrderPanelView, param3:DragNDropperView, param4:TargetSelectorSpriteView, param5:GridViewCoordConverter, param6:ITranslator, param7:IMatchColorScheme)
       {
@@ -88,46 +99,17 @@ package com.ankamagames.boufbowl.client.match.strategic.view.field
 
       public function set highlightedCell(param1:HexPoint) : void
       {
-         if(this._highlightedCell != null)
-         {
-            this._highlightedCell.highlighted = false;
-            this._highlightedCell = null;
-         }
-         if(param1 == null || !this.hasCell(param1))
-         {
-            return;
-         }
-         this._highlightedCell = this.getCell(param1);
-         this._highlightedCell.highlighted = true;
+         this.light(this._highlight,param1);
       }
 
       public function set blinkingCell(param1:HexPoint) : void
       {
-         if(this._blinkingCell != null)
-         {
-            this._blinkingCell.blinking = false;
-            this._blinkingCell = null;
-         }
-         if(param1 == null || !this.hasCell(param1))
-         {
-            return;
-         }
-         this._blinkingCell = this.getCell(param1);
-         this._blinkingCell.blinking = true;
+         this.light(this._blink,param1);
       }
 
       public function hasCell(param1:HexPoint) : Boolean
       {
-         return this._cellsMap.hasKey(param1.toInt());
-      }
-
-      public function getCell(param1:HexPoint) : CellSpriteView
-      {
-         if(!this.hasCell(param1))
-         {
-            throw new IllegalStateError("La case (" + param1.toString() + ") n\'existe pas !");
-         }
-         return this._cellsMap.getItem(param1.toInt());
+         return this._grid.hasCell(param1);
       }
 
       public function addBoufball(param1:BoufballFieldRepresentationView) : void
@@ -188,7 +170,6 @@ package com.ankamagames.boufbowl.client.match.strategic.view.field
          var _loc5_:uint = 0;
          var _loc6_:Number = NaN;
          var _loc7_:HexPoint = null;
-         var _loc8_:CellSpriteView = null;
          var _loc2_:IMapIterator = param1.getMapIterator();
          while(_loc2_.hasNext())
          {
@@ -198,73 +179,59 @@ package com.ankamagames.boufbowl.client.match.strategic.view.field
             _loc6_ = this._colorScheme.getPlacementZoneAlpha(_loc4_);
             for each(_loc7_ in _loc3_)
             {
-               _loc8_ = this.getCell(_loc7_);
-               _loc8_.cellShape.color = _loc5_;
-               _loc8_.cellShape.alpha = _loc6_;
+               this.setZone(_loc7_,_loc5_,_loc6_);
             }
          }
+         this.drawZones();
       }
 
       public function clearPlacementZones(param1:IMap) : void
       {
          var _loc3_:Array = null;
          var _loc4_:HexPoint = null;
-         var _loc5_:CellSpriteView = null;
          var _loc2_:IMapIterator = param1.getMapIterator();
          while(_loc2_.hasNext())
          {
             _loc3_ = _loc2_.getNext();
             for each(_loc4_ in _loc3_)
             {
-               _loc5_ = this.getCell(_loc4_);
-               _loc5_.cellShape.alpha = 0;
+               delete this._zones[_loc4_.toInt()];
             }
          }
+         this.drawZones();
       }
 
       public function setGridReferenceDistancesColors(param1:GridModel, param2:HexPoint, param3:Number, param4:Number) : void
       {
          var _loc6_:CellModel = null;
-         var _loc7_:CellSpriteView = null;
          var _loc8_:Number = NaN;
          var _loc9_:Number = NaN;
          var _loc5_:IIterator = param1.getCellsIterator();
          while(_loc5_.hasNext())
          {
             _loc6_ = _loc5_.getNext();
-            _loc7_ = this.getCell(_loc6_.position);
             _loc8_ = param2.getDistance(_loc6_.position);
             if(_loc8_ <= param3)
             {
-               _loc7_.cellShape.color = this._colorScheme.safeZoneCellColor;
-               _loc7_.cellShape.alpha = this._colorScheme.safeZoneCellAlpha;
-               _loc7_.setTooltip(null);
+               this.setZone(_loc6_.position,this._colorScheme.safeZoneCellColor,this._colorScheme.safeZoneCellAlpha);
             }
             else if(_loc8_ <= param4)
             {
                _loc9_ = (_loc8_ - param3) / (param4 - param3);
-               _loc7_.cellShape.color = this._colorScheme.getRiskyZoneCellColor(_loc9_);
-               _loc7_.cellShape.alpha = this._colorScheme.getRiskyZoneCellAlpha(_loc9_);
-               _loc7_.setTooltip(this._translator.getText(LangConstants.FIELD_MOVEMENT_DANGER_TOOLTIP));
+               this.setZone(_loc6_.position,this._colorScheme.getRiskyZoneCellColor(_loc9_),this._colorScheme.getRiskyZoneCellAlpha(_loc9_));
             }
             else
             {
-               _loc7_.cellShape.color = this._colorScheme.forbiddenZoneCellColor;
-               _loc7_.cellShape.alpha = this._colorScheme.forbiddenZoneCellAlpha;
-               _loc7_.setTooltip(null);
+               this.setZone(_loc6_.position,this._colorScheme.forbiddenZoneCellColor,this._colorScheme.forbiddenZoneCellAlpha);
             }
          }
+         this.drawZones();
       }
 
       public function clearGridReferenceDistancesColors(param1:GridModel) : void
       {
-         var _loc3_:CellModel = null;
-         var _loc2_:IIterator = param1.getCellsIterator();
-         while(_loc2_.hasNext())
-         {
-            _loc3_ = _loc2_.getNext();
-            this.getCell(_loc3_.position).cellShape.alpha = 0;
-         }
+         this._zones = {};
+         this.drawZones();
       }
 
       public function clearPassRangeOutline() : void
@@ -301,8 +268,9 @@ package com.ankamagames.boufbowl.client.match.strategic.view.field
 
       private function init(param1:GridModel) : void
       {
+         this._grid = param1;
          this.initLayers();
-         this.initCells(param1);
+         this.initCells();
          this._orderPanel.visible = false;
          this._orderPanelLayer.addChild(this._orderPanel);
          this._targetSelector.visible = false;
@@ -314,7 +282,7 @@ package com.ankamagames.boufbowl.client.match.strategic.view.field
       {
          this._cellsLayer = new Sprite();
          this._cellsLayer.mouseChildren = false;
-         // Cache the complete grid in browser runtimes; child changes invalidate it.
+         // Cache the complete grid in browser runtimes: it never changes.
          this._cellsLayer.cacheAsBitmap = Capabilities.playerType == "PlugIn";
          this._passRangeLayer = new Sprite();
          this._passRangeLayer.mouseEnabled = false;
@@ -341,6 +309,10 @@ package com.ankamagames.boufbowl.client.match.strategic.view.field
          this._opponentClassOrderIndicatorLayer = new Sprite();
          this._opponentClassOrderIndicatorLayer.visible = false;
          this._opponentClassOrderIndicatorLayer.mouseEnabled = false;
+         this._zonesLayer = new Sprite();
+         this._zonesLayer.mouseEnabled = false;
+         this._zonesLayer.mouseChildren = false;
+         addChild(this._zonesLayer);
          addChild(this._cellsLayer);
          addChild(this._passRangeLayer);
          addChild(this._boufbowlersLayer);
@@ -353,24 +325,99 @@ package com.ankamagames.boufbowl.client.match.strategic.view.field
          addChild(this._opponentClassOrderIndicatorLayer);
       }
 
-      private function initCells(param1:GridModel) : void
+      private function initCells() : void
       {
-         var _loc3_:CellModel = null;
-         var _loc4_:CellSpriteView = null;
-         var _loc5_:Point2 = null;
-         this._cellsMap = new LinkedMap();
-         var _loc2_:IIterator = param1.getCellsIterator();
-         while(_loc2_.hasNext())
+         var ground:Shape = new Shape();
+         var outlines:Shape = new Shape();
+         this._zonesShape = new Shape();
+         this._highlight = newLight(0xffffff);
+         this._blink = newLight(0xff0000);
+         this._cellsLayer.addChild(ground);
+         this._zonesLayer.addChild(this._zonesShape);
+         this._zonesLayer.addChild(this._highlight);
+         this._zonesLayer.addChild(this._blink);
+         this._cellsLayer.addChild(outlines);
+         var cells:IIterator = this._grid.getCellsIterator();
+         while(cells.hasNext())
          {
-            _loc3_ = _loc2_.getNext();
-            _loc4_ = new CellSpriteView(_loc3_,this._colorScheme);
-            _loc4_.cacheAsBitmap = true;
-            _loc5_ = this._gridViewCoordConverter.viewPointFromGridPoint(_loc3_.position);
-            _loc4_.x = _loc5_.x;
-            _loc4_.y = _loc5_.y;
-            this._cellsMap.addItem(_loc4_.model.position.toInt(),_loc4_);
-            this._cellsLayer.addChild(_loc4_);
+            var center:Point2 = this._gridViewCoordConverter.viewPointFromGridPoint(CellModel(cells.getNext()).position);
+            // Invisible, but it receives the clicks.
+            ground.graphics.beginFill(0,0);
+            drawCell(ground.graphics,center);
+            ground.graphics.endFill();
+            // One style for each cell: where two outlines touch, their opacities add up.
+            var left:Number = center.x - 15;
+            var top:Number = center.y - 17.3;
+            outlines.graphics.lineStyle(1,this._colorScheme.cellStrokeColor,tinted(this._colorScheme.cellStrokeAlpha,248));
+            outlines.graphics.moveTo(left,top + 26);
+            outlines.graphics.lineTo(left,top + 8.65);
+            outlines.graphics.lineTo(left + 15.05,top);
+            outlines.graphics.lineTo(left + 30,top + 8.65);
+            outlines.graphics.lineTo(left + 30,top + 26);
+            outlines.graphics.lineTo(left + 15.05,top + 34.65);
+            outlines.graphics.lineTo(left,top + 26);
          }
+         outlines.cacheAsBitmap = !this._cellsLayer.cacheAsBitmap;
+      }
+
+      // Opacity of a shape which a ColorableZone tints: it adds 255 to the one of the
+      // shape, before the sprite applies its own.
+      private static function tinted(alpha:Number, shape:int) : Number
+      {
+         return Math.min(1,alpha * (shape + 255) / 255);
+      }
+
+      private static function drawCell(graphics:Graphics, center:Point2) : void
+      {
+         graphics.moveTo(center.x + 15,center.y - 8.6);
+         graphics.lineTo(center.x + 15,center.y + 8.6);
+         graphics.lineTo(center.x,center.y + 17.25);
+         graphics.lineTo(center.x - 15,center.y + 8.6);
+         graphics.lineTo(center.x - 15,center.y - 8.6);
+         graphics.lineTo(center.x,center.y - 17.25);
+         graphics.lineTo(center.x + 15,center.y - 8.6);
+      }
+
+      private function setZone(position:HexPoint, color:uint, opacity:Number) : void
+      {
+         if(opacity > 0) this._zones[position.toInt()] = [color,opacity];
+         else delete this._zones[position.toInt()];
+      }
+
+      private function drawZones() : void
+      {
+         this._zonesShape.graphics.clear();
+         var cells:IIterator = this._grid.getCellsIterator();
+         while(cells.hasNext())
+         {
+            var position:HexPoint = CellModel(cells.getNext()).position;
+            var zone:Array = this._zones[position.toInt()];
+            if(zone == null) continue;
+            this._zonesShape.graphics.beginFill(zone[0],tinted(zone[1],255));
+            drawCell(this._zonesShape.graphics,this._gridViewCoordConverter.viewPointFromGridPoint(position));
+            this._zonesShape.graphics.endFill();
+         }
+      }
+
+      // Cell of which only a glow shows, inside its border.
+      private static function newLight(color:uint) : Shape
+      {
+         var shape:Shape = new Shape();
+         shape.graphics.beginFill(0xffff00,1);
+         drawCell(shape.graphics,new Point2(0,0));
+         shape.graphics.endFill();
+         shape.filters = [new GlowFilter(color,1,5,5,10,1,true,true)];
+         shape.visible = false;
+         return shape;
+      }
+
+      private function light(shape:Shape, position:HexPoint) : void
+      {
+         shape.visible = position != null && this.hasCell(position);
+         if(!shape.visible) return;
+         var center:Point2 = this._gridViewCoordConverter.viewPointFromGridPoint(position);
+         shape.x = center.x;
+         shape.y = center.y;
       }
    }
 }

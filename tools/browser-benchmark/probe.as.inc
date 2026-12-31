@@ -128,8 +128,32 @@
          return leaves;
       }
 
+      // Ruffle visits every object several times per frame, hidden ones included.
+      private function benchmarkTree(threshold:int = 200) : Array
+      {
+         var rows:Array = [];
+         benchmarkCount(stage,"",true,threshold,rows);
+         return rows;
+      }
+
+      private function benchmarkCount(object:DisplayObject, path:String, shown:Boolean, threshold:int, rows:Array) : int
+      {
+         if(object == null) return 0;
+         path += "/" + getQualifiedClassName(object).split("::").pop();
+         shown = shown && object.visible && object.alpha > 0;
+         var index:int = rows.length;
+         rows.push(null);
+         var count:int = 1;
+         var container:DisplayObjectContainer = object as DisplayObjectContainer;
+         if(container != null)
+            for(var i:int = 0; i < container.numChildren; i++) count += benchmarkCount(container.getChildAt(i),path,shown,threshold,rows);
+         if(count >= threshold) rows[index] = {path:path,objects:count,shown:shown};
+         else rows.length = index;
+         return count;
+      }
+
       // Try a change on every object of one class: hide, show, cache, uncache,
-      // or send it a mouse event such as "click".
+      // remove, or send it a mouse event such as "click".
       private function benchmarkTune(name:String, action:String) : int
       {
          return benchmarkEach(stage,name,action);
@@ -144,6 +168,7 @@
             count++;
             if(action == "hide" || action == "show") object.visible = action == "show";
             else if(action == "cache" || action == "uncache") object.cacheAsBitmap = action == "cache";
+            else if(action == "remove") { if(object.parent != null) object.parent.removeChild(object); return count; }
             else object.dispatchEvent(new MouseEvent(action,true));
          }
          var container:DisplayObjectContainer = object as DisplayObjectContainer;

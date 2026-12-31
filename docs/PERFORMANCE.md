@@ -1,9 +1,47 @@
 # Client performance
 
 Latest browser-runtime review: [December 20 nightly audit](RUFFLE_RENDERING.md).
-Latest browser gain: [canvas copies](BROWSER_BENCHMARK.md#canvas-copies--december-2026),
-17 → 2 per frame in 3D. The game page also preloads Ruffle's WebAssembly.
+Latest browser gain: [objects visited by Ruffle](#objects-visited-by-ruffle), after
+[canvas copies](BROWSER_BENCHMARK.md#canvas-copies--december-2026), 17 → 2 per frame in 3D. The game page also preloads Ruffle's WebAssembly.
 Chat layout and scale9 artwork defects still reproduce without our workarounds.
+
+## Objects visited by Ruffle
+
+Ruffle visits every display object several times per frame: enter frame, constructors,
+frame scripts, then the mouse. Hidden objects count. So does an object without parent
+(an "orphan") until its memory is swept, which takes tens of seconds in a calm scene, and
+`System.gc()` does nothing there. **Removing an object is not enough: do not create it.**
+Drawing was not the limit: the orders screen held 25,553 objects, 15,400 of them hidden
+arrows and 7,450 for the cells.
+
+| Path | Change / invariant |
+| --- | --- |
+| `FieldView` | The grid is five shapes, not 745 `CellSprite` of ten objects. Same outlines, zone colours and glow; `tinted` gives the opacity which a `ColorableZone` would show. Zones stay out of the cached layer: Ruffle does not refresh a `cacheAsBitmap` parent when `graphics` change |
+| `ColorableArrow` | Draws its pills as one shape, only up to its length. Its symbol held 94 pills of four objects, whatever the size, twice for each of the twenty players of both teams |
+| `MatchView.park` | Browser only: a view which leaves the screen goes into the state of a `SimpleButton` without parent. Ruffle does not run what it holds |
+| `TiphonFpsManager.addOldScriptedAnimation` | Browser only: the same for the animation which a player drops when it turns, about 110 objects |
+
+A symbol with many children costs all of them at once: draw what is simple with
+`Graphics`, and keep symbols for real artwork.
+
+Same scene and libraries, SwiftShader, 638×373, ten different players, runs of 0.12.2
+and 0.12.3 in turn on an idle server. Time is the CPU time of `Player::tick` per frame,
+from a sampling profile of the page:
+
+| Scene | CPU time per frame | Draw calls | Software frame rate |
+| --- | ---: | ---: | ---: |
+| Orders | 65 → 4.4 ms | 964 → 221 | 5.5 → 25 |
+| 3D | 46.5 → 26 ms | same | 15.6 → 16.6 |
+
+The orders screen went from 25,553 to 3,069 objects.
+
+A match against the CPU on an isolated backend covered placement zones, drags, the grey
+part of an arrow beyond its reach, opponent arrows, the 3D scene and the return to the
+next turns. Real graphics hardware and native players were not measured.
+
+What remains in 3D: about 17 ms of AS3 on this server, for the movement of the players
+and for Away3D, and 4 ms for the mouse. Software rendering hides part of the gain, since
+the emulated graphics card then sets the pace.
 
 ## Web chat layout
 
