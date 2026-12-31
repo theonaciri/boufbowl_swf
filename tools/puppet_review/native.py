@@ -9,7 +9,9 @@ import json
 from pathlib import Path
 
 import numpy as np
+from shapely.geometry import Polygon
 
+from . import rig
 from . import shapes as sw
 from .tint import SKIN
 from .trace import flatten
@@ -77,10 +79,11 @@ def grouped(entries):
     return layers
 
 
-def part(items, colors=None, extra=(), hem=None, seams=True, tints=None):
+def part(items, colors=None, extra=(), hem=None, seams=True, tints=None, under=()):
     """Encode one symbol. Recoloured fills are fixed, the others stay tinted.
 
-    `tints` limits the new colours to some channels of the original.
+    `tints` limits the new colours to some channels of the original. `extra` is
+    drawn over the limb, `under` below it.
     """
     entries = []
     for item in items:
@@ -101,8 +104,11 @@ def part(items, colors=None, extra=(), hem=None, seams=True, tints=None):
             paths = [(below(item["d"], limit), hem[0], "", 0)]
             channel = hem[1]
         entries.append((channel, sw.shape(paths, lambda x, y, i=item: scaled(i, x, y))))
+    flat = lambda x, y: (x * 20, y * 20)
     if extra:
-        entries.append((0, sw.shape(list(extra), lambda x, y: (x * 20, y * 20))))
+        entries.append((0, sw.shape(list(extra), flat)))
+    if under:
+        entries.insert(0, (0, sw.shape(list(under), flat)))
     return grouped(entries)
 
 
@@ -118,7 +124,7 @@ def greys(items, tint):
 # Limbs of each costume, in every angle of the body.
 SKINNED = ("torse", "ventre", "epaule", "bras", "avantBras", "main", "cou_", "jambe")
 WORN = {
-    501: ("torse", "ventre", "epaule", "bras", "main", "jambe"),
+    501: ("torse", "ventre", "epaule", "bras", "avantBras", "main", "jambe"),
     505: ("torse", "ventre", "epaule", "bras"),
     509: ("boucleCeinture",),
     516: (*SKINNED, "bassin", "chaussette"),
@@ -129,10 +135,10 @@ WORN = {
     121: ("avantBrasG_3", "brasG_3"),
     131: ("bras", "avantBras"),
     132: ("bras", "avantBras"),
-    21: ("ceinture_",),
-    22: ("ceinture_",),
-    71: ("ceinture_",),
-    72: ("ceinture_",),
+    21: ("bassin_",),
+    22: ("bassin_",),
+    71: ("bassin_",),
+    72: ("bassin_",),
     31: ("aile_",),
 }  # fmt: skip
 
@@ -170,14 +176,18 @@ def costume(id, name):
         return robe(name, items)
     if id in (81, 82):
         return part(items, cloth("413a1f", "2a2614"), tints=(SKIN,))
+    if id in (101, 102, 501) and name.startswith("avantBras"):
+        return part(items, extra=flames(id, name, items))
     if id in (101, 102):
         return part(items, cloth("3c3122", "2a2217"), tints=(SKIN,))
     if id == 121:
         return part(items, extra=stitches(name, "f5edbd"))
     if id in (131, 132):
         return part(items, extra=wraps(items))
-    if name.startswith("ceinture_"):
-        return part(items, extra=tail(id, name.split("_")[1]))
+    if name.startswith("bassin_"):
+        view = name.split("_")[1]
+        where = "extra" if view in ("4", "d") else "under"
+        return part(items, **{where: tail(id, view, corner(items))})
     skin = {501: ("808080", "54514a"), 505: ("808080", "54514a")}[id]
     if name.startswith("epaule"):
         # Bare skin has no sleeve. Only the line of the back remains.
@@ -250,6 +260,33 @@ def stitches(name, color):
     return out
 
 
+def flames(id, name, items):
+    """Tattoo of a forearm: it burns from the wrist towards the elbow.
+
+    On the Sacrieurs, it takes the whole forearm but a cut on the outer side. On
+    Kriss, only the flames reach above the wrist.
+    """
+    skin = next(i for i in items if i["tint"] == SKIN and i["fill"])
+    arm = rig.solid(Polygon(outline(skin)))
+    near = arm.bounds[3] < 9  # The bands of the near glove hide its wrist.
+    kriss = id == 501
+    tone = "3a2b1f" if kriss else "3c3122"
+    if skin["fill"] == "54514a":
+        tone = dim(tone, 0.66)
+    foot = {(True, True): 5.0, (True, False): 7.6, (False, True): 2.8, (False, False): 3.4}[kriss, near]  # fmt: skip
+    # Three tips, given across the arm, then from the foot of the flames.
+    edge = [(0, 0.2), (0.22, -2.0), (0.4, 0.5), (0.62, -1.4), (0.76, 0.6), (1, -1.6)]
+    left, _, right, low = arm.bounds
+    across = lambda q: [(left + u * (right - left), foot + v) for u, v in q]
+    ink = arm & Polygon([*across(edge), (right + 1, low + 1), (left - 1, low + 1)])
+    if not kriss:
+        cut = [(1.1, 2.2), (0.5, 3.0 if near else 3.6), (1.1, 3.8 if near else 5.4)]
+        if name[-1] in "4d":
+            cut = [(1 - u, v) for u, v in cut]
+        ink -= Polygon(across(cut))
+    return [(rig.outline(ink, 0.08), tone, "", 0)]
+
+
 def wraps(items):
     """Edges of the bandages, across the limb."""
     skin = [i for i in items if i["tint"] == SKIN and i["fill"]]
@@ -283,49 +320,46 @@ def wraps(items):
     return out
 
 
-CAT = [
-    (-8, -101),
-    (-16, -97),
-    (-27, -85),
-    (-36, -80),
-    (-43, -80),
-    (-45, -75),
-    (-40, -71),
-    (-32, -73),
-    (-24, -76),
-    (-18, -82),
-    (-8, -91),
-]
-SPEAR = [
-    (-8, -102),
-    (-24, -93.5),
-    (-31, -90),
-    (-35, -93.5),
-    (-47, -86),
-    (-29, -81.5),
-    (-32, -86),
-    (-22, -89),
-    (-8, -97),
-]
-# Side of the belt where the tail starts, and how much of it shows.
+# Middle line of a tail, from the corner of the hips to its tip. The
+# game draws them below the near thigh, and the belt over the legs: the tail
+# grows from below the hips from the front, and lies on them from behind. A few
+# poses draw both legs below the hips: seen from the front, the tail rises.
 TAILS = {
-    "3": (8.2, 1.0),
-    "2": (8.2, 0.85),
-    "2b": (8.0, 0.5),
-    "4": (6.4, 1.0),
-    "d": (4.6, 0.35),
+    "3": [(6.6, 4.4), (9.6, 9.6), (14.0, 14.4), (18.6, 12.4)],
+    "2": [(7.2, 4.0), (10.2, 9.2), (14.0, 13.8), (17.6, 11.0)],
+    "2b": [(7.0, 3.0), (12.0, 4.4), (16.4, 3.2), (16.2, -2.4)],
+    "f": [(7.0, 2.8), (12.0, 4.2), (15.8, 3.0), (15.2, -2.4)],
+    "4": [(7.6, 2.4), (10.6, 8.2), (14.4, 13.2), (18.4, 10.4)],
+    "d": [(5.4, 2.0), (6.6, 9.0), (10.2, 13.4), (13.6, 9.4)],
 }
 
 
-def tail(id, angle):
-    if angle not in TAILS:
-        return []
-    root, seen = TAILS[angle]
-    points = CAT if id in (21, 22) else SPEAR
-    fill, line = ("4f3221", "23150c") if id in (21, 22) else ("2b4552", "14242c")
-    xy = [(root - (x + 8) / 3.6 * seen, y / 3.6 + 35.05) for x, y in points]
-    path = "M" + "L".join(f"{x:.2f} {y:.2f}" for x, y in xy) + "Z"
-    return [(path, fill, line, 5)]
+def corner(items):
+    """Upper left corner of a symbol: the drawings of the game do not start at 0."""
+    return np.min([outline(i).min(0) for i in items if i["fill"]], axis=0)
+
+
+def tail(id, view, at=(0, 0)):
+    """Rounded tail of an Ecaflip, or tail of an Osamodas with its arrow."""
+    cat = id in (21, 22)
+    fill, line = ("4f3221", "23150c") if cat else ("2b4552", "14242c")
+    a, b, c, d = np.array(TAILS[view], float) + at
+    t = np.linspace(0, 1, 13)[:, None]
+    middle = (1 - t) ** 3 * a + 3 * t * (1 - t) ** 2 * b + 3 * t * t * (1 - t) * c + t**3 * d  # fmt: skip
+    way = np.gradient(middle, axis=0)
+    way /= np.hypot(*way.T)[:, None]
+    side = np.stack([-way[:, 1], way[:, 0]], 1)
+    half = np.interp(t[:, 0], [0, 0.6, 1], [1.35, 1.15, 0.95] if cat else [1.0, 0.7, 0.55])  # fmt: skip
+    left, right = middle + side * half[:, None], middle - side * half[:, None]
+    end, ahead, out = middle[-1], way[-1], side[-1]
+    if cat:
+        tip = [end + 0.8 * half[-1] * out + 0.7 * ahead, end + 1.1 * ahead, end - 0.8 * half[-1] * out + 0.7 * ahead]  # fmt: skip
+    else:
+        tip = [end + 2.1 * out - 0.9 * ahead, end + 3.8 * ahead, end - 2.1 * out - 0.9 * ahead]  # fmt: skip
+    ends = [*left[::3], *tip, *right[::-3]]
+    sharp = lambda k: not cat and 4 < k < 4 + len(tip) + 2
+    q = rig.spline([(*p, sharp(k)) for k, p in enumerate(ends)], True)
+    return [(rig.fit(q, True, 0.05), fill, line, 5)]
 
 
 def wing(name):

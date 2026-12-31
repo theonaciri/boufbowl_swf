@@ -40,14 +40,14 @@ FACES = {
     81: {"bald": True, "lib": 11, "iris": "040302", "base": ("fefefe", "faebc9"), "patch": "584e29"},
     31: {"lib": 11, "iris": "030102", "ears": True}, 22: {"lib": 12, "iris": "d48a56"},
     21: {"bald": True, "lib": 11, "iris": "d88649"}, 122: {"lib": 12, "iris": "6497a3", "ears": True},
-    121: {"lib": 61, "base": ("f0e2af", "cdbd86"), "white": "020101", "ink": "897a49", "fixed": True, "over": True},
-    516: {"lib": 61, "base": ("d9d8d0", "a9a89d"), "white": "060505", "ink": "6f6d63", "fixed": True, "over": True},
+    121: {"nape": True, "lib": 61, "base": ("f0e2af", "cdbd86"), "white": "020101", "ink": "897a49", "fixed": True, "over": True},
+    516: {"nape": True, "lib": 61, "base": ("d9d8d0", "a9a89d"), "white": "060505", "ink": "6f6d63", "fixed": True, "over": True},
     52: {"lib": 12, "iris": "5cc9b4"}, 51: {"lib": 11, "iris": "5edcc9", "ink": "8a7a66", "ears": True},
     132: {"lib": 11, "base": ("e0e2d9", "a9a99d"), "round": True, "ink": "3d3d3c", "over": True, "fixed": True},
     131: {"lib": 11, "base": ("e0e2d9", "a9a99d"), "round": True, "ink": "3d3d3c", "over": True, "fixed": True},
     41: {"bald": True, "lib": 11, "iris": "112829", "ears": True, "ink": "7a4a30"},
-    501: {"lib": 61, "ink": "2a1026"}, 505: {"lib": 61}, 506: {"lib": 12, "iris": "5e0607"},
-    509: {"bald": True, "lib": 11, "iris": "c9281d", "ears": True}, 511: {"lib": 11, "iris": "cd3120", "ink": "101b22"},
+    501: {"nape": True, "lib": 61, "ink": "2a1026"}, 505: {"nape": True, "lib": 61}, 506: {"lib": 12, "iris": "5e0607"},
+    509: {"bald": True, "lib": 11, "iris": "c9281d", "ears": True}, 511: {"nape": True, "lib": 11, "iris": "cd3120", "ink": "101b22"},
     92: {"lib": 12, "round": True, "ink": "352e21", "hood": 19.6, "over": True},
 }  # fmt: skip
 
@@ -96,15 +96,51 @@ def bare(view):
     return rig.solid(head.buffer(0.3).buffer(-0.3)), dark
 
 
+# Edge of the shade behind the jaw, where the originals draw nothing: their hair
+# hides the back of the skull from this angle.
+JAW = [(20.6, 8.2), (18.8, 11.0), (17.3, 13.2, 1), (16.5, 16.5), (15.3, 20.0), (14.2, 22.0), (30, 24, 1), (30, 6, 1)]  # fmt: skip
+
+
+def eased(head, reach=0.9):
+    """Outline without the dents left where two shapes meet."""
+    ring = np.array(head.exterior.segmentize(0.1).coords)[:-1]
+    n = len(ring)
+    away = np.minimum(np.arange(n), n - np.arange(n)) * head.length / n
+    w = np.exp(-0.5 * (away / reach) ** 2)
+    soft = np.fft.ifft(np.fft.fft(ring, axis=0) * np.fft.fft(w / w.sum())[:, None], axis=0)  # fmt: skip
+    return Polygon(soft.real).buffer(0.06)
+
+
+@lru_cache(None)
+def naked(id, view):
+    """Outline and shade of a head, with its whole skull when no hair covers it."""
+    head, dark = bare(view)
+    face = FACES[id]
+    if not (face.get("bald") or face.get("nape")):
+        return head, dark
+    if view in ("2", "2b", "4", "4b"):
+        middle = rig.VIEWS[view][1] + (1.5 if view == "2b" else 0)
+        part = box(middle, -9, 40, 40) | box(-9, 18 if view == "4b" else 40, 40, 41)
+        full = head | rig.skull(view, 0.05) & part
+        full = eased(full)
+        # The face keeps the outline of the originals.
+        face_side = box(-9, 12 if view in ("2", "2b") else 40, middle - 1, 40)
+        dark = dark | full - head.buffer(0.2) if view == "2" else dark
+        head = full - face_side | head & face_side
+    if view == "2b":
+        dark = rig.solid(rig.spline(JAW, True))
+    if face.get("bald") and view in BACK:
+        dark = rig.night(view, head, 4.0)
+    return rig.solid(head), rig.solid(dark.buffer(0.15).buffer(-0.15) & head)
+
+
 def skin(id, view):
     """Bare head: skin and its shade."""
     face = FACES[id]
-    head, dark = bare(view)
+    head, dark = naked(id, view)
     light, shadow = face.get("base") or ("808080", "54514a")
     channel = 0 if face.get("base") else face.get("channel", SKIN)
     paths = [(rig.outline(head, FACE), light, "", 0)]
-    if face.get("bald") and view in BACK:
-        dark = rig.night(view, head, 4.0)
     if dark.is_empty:
         paths = [(paths[0][0], light, rig.LINE, LINE)]
     else:
@@ -161,11 +197,13 @@ def eyes(id, name, view):
             for i in items
             if i["fill"] in ("ffffff", "000000") or points(i)[:, 1].min() > limit
         ]
-    if id in BEARDS:
-        # The moustache hides the mouth, as in the profile.
+    if id in BEARDS and id != 505:
+        # The moustache hides the mouth, as in the profile. The beard of Goultard
+        # hangs below it on the illustrations.
         items = [i for i in items if points(i)[:, 1].min() < 20.4]
     if face.get("fixed") and not face.get("round"):
-        items = [i for i in items if i["fill"] or points(i)[:, 1].max() < 20.6]
+        # A skull has teeth in place of the mouth.
+        items = [i for i in items if i["fill"] or points(i)[:, 1].max() < 19]
     dark = [i for i in items if i["fill"] == "000000"]
     if face.get("patch"):
         # Dark fur around the eyes. It keeps its shape when they close.
@@ -283,7 +321,7 @@ def pieces(id, view, paths, at=(0, 0)):
 
 @lru_cache(None)
 def built(id, view):
-    return rig.render(BUILT[id](), view, bare(view)[0])
+    return rig.render(BUILT[id](), view, *naked(id, view))
 
 
 def draw(id, name, cache):

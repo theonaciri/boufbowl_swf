@@ -94,15 +94,44 @@ Dans une liste de points, une troisième valeur à `1` marque un coin vif.
 | `Puff` | Masse au contour lu sur le profil, gonflée des deux côtés | `thick` : demi-épaisseur, `soft` : arrondi, `bulge` : 1 rond, 0 lame |
 | `Ball` | Chignon, perle, pompon | `glint` |
 | `Plate` | Dessin plat tenu dans l’espace : pétale, os, ruban | origine et deux directions |
-| `Curtain` | Barbe ou voile autour de la mâchoire | `fall` |
-| `Drawn` | Dessin fait à la main vue par vue, en dernier recours | `level` |
+| `Veil` | Surface tendue entre deux bords autour de la tête : col, barbe, cheveux de nuque | bords en `around(azimut, y, rayon, coin)` ou `near(azimut, y, out)` ; `folds` : plis ; `lit` : part claire de l’intérieur ; `behind` : cachée par la tête |
+| `Drawn` | Dessin fait à la main vue par vue, en dernier recours | `level`, `darks` : ombres, `seams` : plis |
 
 - `twin(...)` copie une pièce de l’autre côté. `ears(...)` pose les oreilles du jeu.
 - Un même `group` réunit des pièces sous un seul contour, avec des plis à
   l’intérieur. Une `*` finale donne un groupe par côté.
 - `dusk` décale l’ombre commune des cheveux, `behind` place une masse derrière
   le visage, `under` sous les cheveux et `only` limite les vues.
+- `core` donne le dedans d’une oreille : il suit son contour et reste centré.
+- `level={vue: profondeur}` fixe l’ordre d’une `Lock` : devant l’oreille, sous un
+  ruban, ou derrière le visage avec une valeur négative.
+- `night=True` fait partir une mèche de l’ombre du crâne, sans trait entre les deux.
 - `NAPE` est le bas des cheveux derrière la tête, commun aux originaux.
+
+### Têtes sans cheveux
+
+Dans `angles.FACES`, `bald` signale un crâne nu et `nape` une nuque visible sous un
+bandeau, un col ou une crinière. Leur tête garde alors tout le crâne. Les originaux
+ne le dessinent pas en `2b`, car leurs cheveux le cachent : sans ce réglage, la joue
+paraît creusée.
+
+### Queues
+
+Le jeu affiche la ceinture par-dessus les jambes et le bassin sous la cuisse proche.
+Une queue se dessine donc dans `bassin_*` (`native.TAILS`) : sous les hanches vues de
+face, par-dessus vues de dos. Son premier point reste dans le bassin.
+
+### Bandages
+
+`wraps` pose sur le crâne les panneaux d’un ballon de volley : un cube, trois bandes
+par face, perpendiculaires à celles de la face voisine. Les bandes ont une seule
+largeur et s’arrêtent au bord de la suivante, sans jamais se croiser. Un coin du cube
+tombe sur le raccord visible au profil du Xélor M.
+
+### Tatouages
+
+`native.flames` dessine l’encre des Sacrieurs et de Kriss sur chaque `avantBras_*`,
+au-dessus de la peau du jeu : celle-ci garde la couleur du joueur.
 
 ## Corriger un personnage
 
@@ -172,6 +201,19 @@ Regarder à la taille du match autant qu’en grand. Défauts déjà rencontrés
 | Chapeau ou casque qui flotte | `out` trop grand. Le trait doit toucher le crâne en `2b` |
 | Petit trait isolé de dos | Limiter la `Line` aux vues avant avec `only` |
 | Frange identique des deux côtés | Lire l’autre côté sur les illustrations et le donner dans `far` |
+| Joue creusée en `2b` | Crâne nu sans `bald` ni `nape` dans `angles.FACES` |
+| Barbe en forme de bol ou de col | Un `Puff` ne pend pas. Prendre un `Veil` : bord haut sous la mâchoire, bord bas en mèches droites |
+| Barbe trop haute | Elle couvre la bouche. Partir sous le menton avec `behind`, la bouche reste visible |
+| Nez dans un œil en `2b` | Les originaux tournent peu le visage à cet angle : placer le nez entre leurs yeux (`snout`), pas sur l’azimut 0 |
+| Grandes pointes brouillonnes (Kriss) | Trop de `Lock` empilées. Dessiner la masse en `Drawn`, avec les pointes placées par `project` d’un angle au suivant |
+| Trait au milieu d’un ruban | Deux pièces dans deux groupes. Leur donner le même `group` et `crease=None` : l’ombre continue et le trait disparaît |
+| Mèche qui mord sur le visage | Celle du côté éloigné passe derrière : `level` négatif en `2b` et `2` |
+| Masque plat vu de face | Le relief doit casser la silhouette : voir `brows`, une marche côté nez puis une arcade |
+| Rayure pliée au sommet du crâne | Points trop espacés près de l’azimut 90. Les rapprocher : l’azimut y change vite |
+| Queue posée sur la cuisse | Elle est dans la ceinture : voir « Queues » |
+| Oreille de chat fine et pointue | Une `Lock` donne une épine. `cat_ears` : base large, bords bombés, pointe arrondie, dedans centré |
+| Dents d’un crâne cachées par le menton | Les dessiner vue par vue (`teeth`), pendues sous la mâchoire |
+| Bras ou main loin du corps dans une pose | Le dessin du jeu ne commence pas en 0 : garder l’origine de chaque symbole dans `native_shapes.json`. `test_cast` compare la place de chaque membre avec les bibliothèques du jeu |
 | Yeux dessinés deux fois | Des symboles d’origine empilent plusieurs images : voir `symbol` et `eyes` |
 | Dessin trop lourd | Voir « Garder un dessin léger » |
 | Trop de pointes, trop fines | Trois à six pointes larges suffisent, comme sur le Iop M |
@@ -194,6 +236,13 @@ du jeu compris. Ce qui alourdit un tracé, par ordre d’importance :
 - **Une précision inutile.** `rig.LOOSE` laisse une courbe s’écarter de 0,15 pixel,
   la moitié du trait. Le visage nu garde `angles.FACE`, plus serré.
 - **Le même contour deux fois**, pour l’aplat puis pour le trait.
+- **Ce qui ne se voit jamais.** `rig.uncover` retire les aplats et les traits
+  entièrement cachés par ce qui les recouvre.
+
+Une tête générée affiche 30 à 80 segments, contre environ 300 pour une tête d’origine.
+Le corps commun en compte 600, déjà au plus juste. Passer `LOOSE` à 0,22 n’enlève que
+4 % et amollit les traits : pour gagner de la vitesse, voir plutôt
+[PERFORMANCE.md](../../docs/PERFORMANCE.md#objects-visited-by-ruffle).
 
 Les yeux des vues calculées viennent du jeu et restent intacts. `test_rig` limite le
 nombre de courbes : si un personnage dépasse, chercher la pièce en trop avant de

@@ -3,12 +3,12 @@
 import json
 import re
 import unittest
-from itertools import product
+from itertools import combinations, product
 from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
-from shapely.geometry import Polygon
+from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 
 from . import angles, look, originals, rig, wigs
@@ -50,6 +50,38 @@ class RotatingHead(unittest.TestCase):
     def test_skull_follows_the_native_heads(self):
         for view in ("2", "2b", "f"):
             self.assertGreater(shared(rig.skull(view), angles.bare(view)[0]), 0.9, view)
+
+    def test_bare_heads_keep_the_back_of_their_skull(self):
+        # The hair of the originals hides it at 2b, where they draw nothing.
+        full = rig.skull("2b") & box(12.5, 0, 40, 21)
+        for id, face in angles.FACES.items():
+            if face.get("bald") or face.get("nape"):
+                with self.subTest(id=id):
+                    head, shade = angles.naked(id, "2b")
+                    self.assertLess((full - head).area, 0.5)
+                    self.assertGreater(shade.area, 8)
+
+    def test_noses_stand_between_the_eyes_and_the_mouth(self):
+        for id in (21, 22, 81, 82):
+            nose = next(p for p in wigs.BUILT[id]() if isinstance(p, rig.Drawn) and not p.line and not p.seams)  # fmt: skip
+            for view in ("2", "2b", "f"):
+                with self.subTest(id=id, view=view):
+                    items = angles.symbol(angles.FACES[id]["lib"], "tete_neutre_" + view)  # fmt: skip
+                    far, near = angles.eyeballs(items, 0)[:2]
+                    x, y = nose.body(view).centroid.coords[0]
+                    self.assertTrue(far.bounds[2] - 0.6 < x < near.bounds[0] + 0.6, (x, far.bounds, near.bounds))  # fmt: skip
+                    self.assertGreater(y, (far | near).centroid.y + 1.5)
+
+    def test_bandages_meet_without_crossing(self):
+        # As the panels of a volleyball: a band stops at the edge of the next one.
+        for view in SEEN:
+            edges = [g for p in wigs.wraps() for g in p.lines(view).geoms]
+            self.assertGreater(len(edges), 3)
+            for a, b in combinations(edges, 2):
+                for spot in rig.shapes(a & b):
+                    with self.subTest(view=view):
+                        ends = [q.boundary.distance(spot) for q in (a, b)]
+                        self.assertLess(min(ends), 0.4)
 
     def test_places_of_the_profile_come_back(self):
         for x, y in ((2, 9), (8, 12), (14, 16), (18, 6)):

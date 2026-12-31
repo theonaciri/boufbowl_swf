@@ -429,6 +429,7 @@ class Piece:
     behind = False  # Always hidden by the face, always over the back.
     under = False  # Below what lies on the skull, as an ear below the hair.
     crease = 0.35  # Part of a lock without a line inside its group.
+    night = False  # Grows from the shade of the head: nothing of it lies elsewhere.
 
     def __init_subclass__(cls):
         # The outline of a piece serves its shade, its line and its neighbours.
@@ -641,7 +642,8 @@ class Lock(Piece):
     side = (-0.55, 1.0, 0.0)  # Where its shade falls.
     cut = 0.15  # Middle of the shade: 0 on the spine, 1 on the edge.
     blunt = False
-    notch = 0.0
+    core = None  # Tone of the inside of an ear, and its distance from the edge.
+    level = None  # Depth which sorts it, for some views: {view: depth}.
 
     def __init__(self, spine, widths, tone, shade=None, **more):
         super().__init__(tone, shade, **more)
@@ -715,6 +717,8 @@ class Lock(Piece):
         return solid(Polygon(np.vstack([inner, outer[::-1]]))).intersection(self.body(view))  # fmt: skip
 
     def depth(self, view):
+        if self.level and view in self.level:
+            return self.level[view]
         return float(self.sections(view)[1][:, 2].mean())
 
 
@@ -917,52 +921,146 @@ class Plate(Piece):
         return float(project(self.origin + q[0] * self.u + q[1] * self.v, view)[2])
 
 
-class Curtain(Piece):
-    """Hanging band around the jaw: beards, veils. Points are azimuth and height."""
+class Veil(Piece):
+    """Cloth or hair held between two edges around the head: collar, nape, beard.
 
-    at = 19.4  # Section of the skull which it follows.
-    out = 0.5
-    fall = 0.25
+    An edge is a list of (azimuth, point in space, corner), from one side to the
+    other. The surface is seen from outside, in its own tone, or from inside, in
+    its shade. The skull hides what stands behind it.
+    """
 
-    def __init__(self, points, tone, shade=None, **more):
+    level = 0.6  # Its depth: over the skull, since the hidden part is cut out.
+    bow = 0.0  # Swell between the edges.
+    lit = None  # Share from the second edge which is light inside as well.
+    low = None  # Share from the first edge where the shade of the outside starts.
+    folds = ()  # (azimuth, start, end): lines from one edge to the other.
+    rim = True  # Line between the outside and the inside.
+    head = None  # Outline of the bare head, given when it is drawn.
+
+    def __init__(self, first, second, tone, shade=None, **more):
         super().__init__(tone, shade, **more)
-        self.points = list(points)
+        self.edges = first, second
 
     def flip(self):
-        self.points = [(-a, *r) for a, *r in self.points][::-1]
+        turn = lambda e: [(-az, np.array(q) * [1, 1, -1], c) for az, q, c in e][::-1]
+        self.edges = tuple(turn(e) for e in self.edges)
+
+    def _edge(self, k, az):
+        """Points of an edge at some azimuths, straight between two corners."""
+        e = self.edges[k]
+        a = np.array([q[0] for q in e], float)
+        p = np.array([q[1] for q in e], float)
+        sharp = [i in (0, len(e) - 1) or bool(q[2]) for i, q in enumerate(e)]
+        slope = np.gradient(p, a, axis=0)
+        i = np.clip(np.searchsorted(a, az, "right") - 1, 0, len(a) - 2)
+        h = (a[i + 1] - a[i])[:, None]
+        t = np.clip((az - a[i])[:, None] / h, 0, 1)
+        chord = (p[i + 1] - p[i]) / h
+        ends = []
+        for j in (i, i + 1):
+            ends.append(np.where(np.array(sharp)[j][:, None], chord, slope[j]))
+        b = 2 * t**3 - 3 * t**2 + 1, t**3 - 2 * t**2 + t, -2 * t**3 + 3 * t**2, t**3 - t**2  # fmt: skip
+        return b[0] * p[i] + b[1] * h * ends[0] + b[2] * p[i + 1] + b[3] * h * ends[1]
+
+    def _grid(self, az, share):
+        """Points of the surface, one row for each share of the way."""
+        a, b = self._edge(0, az), self._edge(1, az)
+        s = np.asarray(share, float)[:, None, None]
+        out = np.stack([np.cos(np.radians(az)), 0 * az, np.sin(np.radians(az))], 1)
+        return a * (1 - s) + b * s + np.sin(np.pi * s) * self.bow * out
+
+    def _faces(self, view):
+        """Visible quads: outline, share, true from outside, true behind."""
+        marks = {q[0] for e in self.edges for q in e}
+        low, high = min(marks), max(marks)
+        az = np.array(sorted(marks | set(np.arange(low, high, 3.0))))
+        cuts = {k for k in (self.lit, self.low) if k is not None}
+        share = np.array(sorted({*np.linspace(0, 1, 7), *cuts}))
+        g = self._grid(az, share)
+        p = project(g, view)
+        turn = np.radians(VIEWS[view][0])
+        eye = np.array([np.cos(turn) * np.cos(PITCH), -np.sin(PITCH), np.sin(turn) * np.cos(PITCH)])  # fmt: skip
+        for i in range(len(share) - 1):
+            for j in range(len(az) - 1):
+                q = g[[i, i, i + 1, i + 1], [j, j + 1, j + 1, j]]
+                normal = np.cross(q[2] - q[0], q[1] - q[3])
+                way = np.radians((az[j] + az[j + 1]) / 2)
+                out = normal @ [np.cos(way), -0.2, np.sin(way)]
+                flat = p[[i, i, i + 1, i + 1], [j, j + 1, j + 1, j]]
+                x, y, near = flat.mean(0)
+                deep = 1.5
+                if 0 < y < CHIN:
+                    a, h = from_canvas(x, y, view)
+                    if on_canvas(a, h, view)[2] > 0.05:
+                        deep = project(P(a, h), view)[2] - 0.45
+                outside = (normal @ eye) * out > 0
+                # From behind, all that turns its back to the head is over it.
+                back = near < deep if turn < np.pi / 2 else not outside
+                yield Polygon(flat[:, :2]).buffer(0.02), (share[i] + share[i + 1]) / 2, outside, back  # fmt: skip
+
+    def _seen(self, view):
+        """Outside and inside in sight, then the light part of the inside."""
+        head = self.head if self.head is not None else skull(view)
+        # Same margin as the hair which rises from behind the skull.
+        head = head.buffer(-0.12)
+        parts = {k: [] for k in ("out", "dark", "in", "lit")}
+        for q, share, outside, back in self._faces(view):
+            if q.area < 1e-4:
+                continue
+            q = q.difference(head) if back or self.behind else q
+            if q.is_empty:
+                continue
+            parts["out" if outside else "in"].append(q)
+            if outside and self.low is not None and share > self.low:
+                parts["dark"].append(q)
+            if not outside and self.lit is not None and share > self.lit:
+                parts["lit"].append(q)
+        close = lambda k: unary_union(parts[k]).buffer(0.12).buffer(-0.12) if parts[k] else Polygon()  # fmt: skip
+        out = close("out")
+        return out, close("dark") & out, close("in") - out, close("lit") - out
+
+    def _parts(self, view):
+        if ("seen", view) not in self.known:
+            self.known["seen", view] = self._seen(view)
+        return self.known["seen", view]
 
     def body(self, view):
-        b, a, m = section(self.at)
-        flat = solid(Polygon(spline(self.points, True)))
-        x0, y0, x1, y1 = flat.bounds
-        parts = []
-        cuts = np.linspace(x0, x1, 40)
-        for u, v in pairwise(cuts):
-            strip = flat.intersection(Polygon([(u, y0 - 1), (v, y0 - 1), (v, y1 + 1), (u, y1 + 1)]))  # fmt: skip
-            for k in areas(strip.buffer(0.02)):
-                q = np.array(k.exterior.coords)
-                t = np.radians(q[:, 0])
-                p = np.stack([m + (a + self.out) * np.cos(t), q[:, 1], (b + self.out) * np.sin(t)], 1)  # fmt: skip
-                parts.append(
-                    MultiPoint(project(p, view)[:, :2]).convex_hull.buffer(0.02)
-                )
-        return solid(unary_union([k for k in parts if k.geom_type == "Polygon"]))
+        out, _dark, inside, _lit = self._parts(view)
+        whole = (out | inside).buffer(0.1).buffer(-0.1)
+        # The skull does not show through a pinhole.
+        return solid(unary_union([Polygon(k.exterior, [h for h in k.interiors if Polygon(h).area > 2]) for k in areas(whole)]))  # fmt: skip
 
     def shadow(self, view):
         if not self.dark:
             return Polygon()
-        body = self.body(view)
-        size = body.bounds[3] - body.bounds[1]
-        return body.difference(translate(body, 0, -self.fall * size).buffer(0.1))
+        out, dark, inside, lit = self._parts(view)
+        shade = night(view, out, self.dusk) if self.dusk is not None else dark
+        return shade | (inside - lit)
+
+    def marks(self, view):
+        """Rim between the outside and the inside, then the folds in sight."""
+        out, _dark, inside, _lit = self._parts(view)
+        lines = []
+        if self.rim and not out.is_empty and not inside.is_empty:
+            lines.append(out.boundary & inside.buffer(0.15) & self.body(view).buffer(-0.15))  # fmt: skip
+        for az, start, end in self.folds:
+            q = self._grid(np.array([az, az + 0.5]), np.linspace(start, end, 12))
+            p = project(q[:, 0], view)
+            line = LineString(p[:, :2])
+            turn = np.radians(az - VIEWS[view][0])
+            lines.append(line & (out if np.cos(turn) > 0 else inside))
+        return unary_union(lines) if lines else GeometryCollection()
 
     def depth(self, view):
-        return float(project(P(0, self.at), view)[2]) * 0.5
+        return self.level
 
 
 class Drawn(Piece):
     """Shape drawn by hand for each view, for what no solid can follow."""
 
     level = 0.5  # Its depth, or one for each view.
+    darks = {}  # Darker areas of each view.  # noqa: RUF012
+    seams = {}  # Inner lines of each view.  # noqa: RUF012
 
     def __init__(self, views, tone, shade=None, **more):
         super().__init__(tone, shade, **more)
@@ -971,12 +1069,16 @@ class Drawn(Piece):
     def flip(self):
         raise TypeError("Drawn pieces have no twin")
 
+    def marks(self, view):
+        return unary_union([LineString(spline(q)) for q in self.seams.get(view, ())])
+
     def body(self, view):
         q = self.views.get(view)
         return solid(Polygon(spline(q, True))) if q else Polygon()
 
     def shadow(self, view):
-        return Polygon()
+        parts = [solid(Polygon(spline(q, True))) for q in self.darks.get(view, ())]
+        return unary_union(parts) & self.body(view) if parts else Polygon()
 
     def depth(self, view):
         return self.level.get(view, 0.5) if isinstance(self.level, dict) else self.level
@@ -1014,7 +1116,7 @@ def skull(view, out=0.0):
 class Group:
     """Pieces of one matter, joined in one outline with inner creases."""
 
-    def __init__(self, pieces, view, head):
+    def __init__(self, pieces, view, head, shade):
         self.first = pieces[0]
         self.z = float(np.mean([p.depth(view) + p.lift for p in pieces]))
         on = [p for p in pieces if isinstance(p, Patch)]
@@ -1031,15 +1133,21 @@ class Group:
         joined = len(pieces) > 1
         items = []
         for p in ranked:
+            if isinstance(p, Veil):
+                p.head = head
             body = p.body(view)
             if body.is_empty:
                 continue
-            dark = p.shadow(view)
+            shaded = p.shadow(view)
+            if p.night:
+                body = solid(body - (head.buffer(-0.25) - shade.buffer(0.06)))
+                if body.is_empty:
+                    continue
             if on and not isinstance(p, Patch) and rank[id(p)] < 0:
                 # Rises from behind: the skull hides its root.
                 body = body.difference(head.buffer(-0.12))
-                dark = dark.intersection(body)
-            items.append((p, body, dark))
+                shaded = shaded.intersection(body)
+            items.append((p, body, shaded))
         if not items:
             return
         self.z = LEVEL + self.first.lift if on else self.z
@@ -1047,8 +1155,9 @@ class Group:
             self.z = LEVEL / 2
         whole = unary_union([b for _, b, _ in items])
         if joined:
-            # No pinhole between two locks.
-            whole = whole.buffer(0.22).buffer(-0.22)
+            # No pinhole between two locks, nor between them and the head.
+            gap = 0.6 if self.first.night else 0.22
+            whole = whole.buffer(gap).buffer(-gap)
             whole = unary_union([Polygon(k.exterior, [h for h in k.interiors if Polygon(h).area > 1.5]) for k in areas(whole)])  # fmt: skip
         whole = solid(whole)
         tones = {}
@@ -1078,6 +1187,9 @@ class Group:
                 # The skull already has a line where it hides the hair.
                 lying = unary_union([b for p, b, _ in items if isinstance(p, Patch)]).buffer(0.25)  # fmt: skip
                 edge = edge.difference(head.boundary.difference(lying).buffer(0.14))
+            if isinstance(self.first, Veil):
+                # The head has its own line, where it hides the surface.
+                edge = edge.difference(head.boundary.buffer(0.2))
             if self.first.open is not None:
                 edge = edge.difference(head.buffer(-self.first.open))
             if edge.length > 0.999 * whole.boundary.length:
@@ -1124,9 +1236,17 @@ class Group:
                     self.inks.append((p.ink, WIDTH, area.boundary.intersection(whole.buffer(-0.1))))  # fmt: skip
             if isinstance(p, Ball) and p.glint:
                 self.fills.append((p.glint, p.light(view)))
-            if isinstance(p, Puff) and p.seams:
+            if isinstance(p, Lock) and p.core:
+                tone, inset = p.core
+                # The skull hides the root of an ear which stands behind it.
+                hidden = head.buffer(-0.1) if self.z < 0 else Polygon()
+                area = solid(p.body(view).buffer(-inset, join_style="mitre") - hidden)
+                self.fills.append((tone, area))
+            if isinstance(p, Veil | Drawn) or isinstance(p, Puff) and p.seams:
                 over = [b for _, b, _ in items[k + 1 :]]
-                marks = p.marks(view).intersection(whole)
+                # A line drawn by hand may follow the border itself.
+                room = whole.buffer(0.3) if isinstance(p, Drawn) else whole
+                marks = p.marks(view).intersection(room)
                 self.inks.append((p.ink, WIDTH, marks.difference(unary_union(over)) if over else marks))  # fmt: skip
 
 
@@ -1143,13 +1263,36 @@ def _away(edge, c, t, start):
     return unary_union(parts) if parts else GeometryCollection()
 
 
-def render(pieces, view, head=None):
+def uncover(groups, head):
+    """Forget what never shows: areas and lines wholly below the next pieces.
+
+    `groups` go from back to front, and the skull comes where the depth is zero.
+    """
+    over = Polygon()
+    for g in reversed(groups):
+        if g.z < 0:
+            over = over | head
+        # A line still shows half its width beyond the border which covers it.
+        roof = over.buffer(-WIDTH / 40)
+        shown = lambda k, roof=roof: (k - roof).length > 0.3
+        g.inks = [(ink, width, unary_union([k for k in strands(lines) if shown(k)])) for ink, width, lines in g.inks]  # fmt: skip
+        fills = []
+        for n, (tone, area) in reversed(list(enumerate(g.fills))):
+            # The first area carries the outline: its own shades do not hide it.
+            if (area - (over if n else roof)).area > 0.05:
+                fills.append((tone, area))
+            if len(tone) == 6:
+                over = over | area
+        g.fills = fills[::-1]
+
+
+def render(pieces, view, head=None, shade=None):
     """Paths of a head, sorted from back to front.
 
     Returns the paths behind the skull, then those in front of it. A path is
     (d, fill, line, width).
     """
-    head = head or skull(view)
+    head, shade = head or skull(view), shade or Polygon()
     groups = {}
     for n, p in enumerate(pieces):
         if p.only and view not in p.only:
@@ -1157,7 +1300,9 @@ def render(pieces, view, head=None):
         group = p.rear if p.rear and VIEWS[view][0] > 90 else p.group
         groups.setdefault(group or n, []).append(p)
     back, front = [], []
-    for g in (Group(ps, view, head) for ps in groups.values()):
+    drawn = sorted((Group(ps, view, head, shade) for ps in groups.values()), key=lambda g: g.z)  # fmt: skip
+    uncover(drawn, head)
+    for g in drawn:
         paths = []
         for tone, area in g.fills:
             d = outline(area)
@@ -1176,4 +1321,4 @@ def render(pieces, view, head=None):
     return order(back), order(front)
 
 
-__all__ = ["NAPE", "VIEWS", "Ball", "Curtain", "Drawn", "F", "Line", "Lock", "P", "Patch", "Plate", "Puff", "Q", "S", "cap", "ears", "fit", "night", "redraw", "render", "skull", "spline", "spot", "twin"]  # fmt: skip
+__all__ = ["NAPE", "VIEWS", "Ball", "Drawn", "F", "Line", "Lock", "P", "Patch", "Plate", "Puff", "Q", "S", "Veil", "cap", "ears", "fit", "night", "redraw", "render", "skull", "spline", "spot", "twin"]  # fmt: skip

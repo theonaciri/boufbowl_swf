@@ -7,7 +7,20 @@ import unittest
 import zlib
 from pathlib import Path
 
-from tools.puppet_review.native import SHAPES, names
+import numpy as np
+from shapely.geometry import Point, Polygon
+
+from tools.puppet_review.look import bits, matrix
+from tools.puppet_review.native import (
+    SHAPES,
+    TAILS,
+    corner,
+    costume,
+    library,
+    names,
+    outline,
+)
+from tools.puppet_review.shapes import Layer
 from tools.puppet_review.swf import tags
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -56,6 +69,33 @@ def contents(raw):
                 )
                 i = end + 1
     return mapping, sprites, shapes
+
+
+def middles(id):
+    """Middle of what each symbol of a library draws, in pixels."""
+    mapping, sprites, _ = contents(unpack(SKINS / f"{id}.swl")[1])
+    boxes = {}
+    for _, kind, data in tags(unpack(SKINS / f"{id}.swl")[1]):
+        if kind in (2, 22, 32, 83):  # DefineShape, with its bounds
+            take, _ = bits(data[2:22])
+            n = take(5)
+            x0, x1, y0, y1 = (take(n, True) / 20 for _ in range(4))
+            boxes[int.from_bytes(data[:2], "little")] = np.array([(x0, y0), (x1, y0), (x0, y1), (x1, y1)])  # fmt: skip
+
+    def corners(symbol):
+        if symbol in boxes:
+            return boxes[symbol]
+        out = []
+        for _, kind, data in tags(sprites.get(symbol, b""), sprite=True):
+            if kind == 26 and data[0] & 2:
+                q = corners(int.from_bytes(data[3:5], "little"))
+                a, b, c, d, x, y = matrix(data[5:])[0] if data[0] & 4 else (1, 0, 0, 1, 0, 0)  # fmt: skip
+                if len(q):
+                    out.append(q @ [[a, b], [c, d]] + (x, y))
+        return np.vstack(out) if out else np.zeros((0, 2))
+
+    found = {name: corners(symbol) for name, symbol in mapping.items()}
+    return {n: (q.min(0) + q.max(0)) / 2 for n, q in found.items() if len(q)}
 
 
 class GeneratedPuppets(unittest.TestCase):
@@ -114,6 +154,51 @@ class GeneratedPuppets(unittest.TestCase):
                     )
                 portraits.add(raw)
         self.assertEqual(len(portraits), len(self.actors))
+
+    def test_limbs_stand_where_the_game_draws_them(self):
+        # The upper arm of a run once floated 33 pixels away from the shoulder.
+        wings = {n: q for n, q in middles(32).items() if n.startswith("aile")}
+        common = middles(0) | wings
+        game = {1: common | middles(1), 2: common | middles(2)}
+        # What a costume adds moves the middle of its limb.
+        added = {"torse_3", "aile_3"}
+        for id, info in self.actors.items():
+            own = middles(id)
+            for name in set(names(id)) - added:
+                if name.startswith("bassin") and id in (21, 22, 71, 72):
+                    continue  # Its tail.
+                with self.subTest(id=id, name=name):
+                    self.assertLess(np.hypot(*(own[name] - game[info["gender"]][name])), 1)  # fmt: skip
+
+    def test_tails_grow_from_the_hips(self):
+        # The belt is over the legs: a tail drawn there crosses the near thigh.
+        for id in (21, 22, 71, 72):
+            self.assertFalse([n for n in names(id) if n.startswith("ceinture")])
+            for view in TAILS:
+                with self.subTest(id=id, view=view):
+                    name = "bassin_" + view
+                    hips = Polygon(max((outline(i) for i in library(id)[name] if i["fill"]), key=len)).buffer(0)  # fmt: skip
+                    hips = hips.union(Polygon(outline(max(library(id)[name], key=lambda i: np.ptp(outline(i)))))).buffer(0)  # fmt: skip
+                    self.assertTrue(
+                        hips.buffer(0.5).contains(
+                            Point(TAILS[view][0] + corner(library(id)[name]))
+                        )
+                    )
+                    # Below the hips from the front, over them from behind.
+                    fixed = [isinstance(k, Layer) for k in costume(id, name)]
+                    self.assertTrue(fixed[-1 if view in ("4", "d") else 0])
+
+    def test_forearms_keep_their_tattoos(self):
+        # Flames of a fixed ink, over a skin which follows the player.
+        for id in (101, 102, 501):
+            arms = [n for n in names(id) if n.startswith("avantBras")]
+            self.assertGreater(len(arms), 10)
+            for name in arms:
+                with self.subTest(id=id, name=name):
+                    layers = costume(id, name)
+                    self.assertTrue(any(not isinstance(k, Layer) for k in layers))
+                    self.assertIsInstance(layers[-1], Layer)
+                    self.assertTrue(layers[-1].fill)
 
     def test_eyelids_stay_translucent(self):
         # An opaque eyelid shows two black holes when the player closes the eyes.
