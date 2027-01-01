@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#f4f0e5" />
   <meta name="description"
-    content="Un projet de fans bénévole et non commercial pour préserver et restaurer le Boufbowl original, sans affiliation à Ankama. Desktop, Android et Web expérimental." />
+    content="Le Boufbowl original à nouveau jouable, avec ses 46 personnages tous modélisés. Un projet de fans bénévole et non commercial, sans affiliation à Ankama. Windows, Linux, Android et navigateur." />
   <link rel="canonical" href="https://boufbowl-fan.fr/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Boufbowl" />
@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://boufbowl-fan.fr/" />
   <meta property="og:title" content="Boufbowl Fan — Préserver et rejouer au Boufbowl" />
   <meta property="og:description"
-    content="Préserver et restaurer le Boufbowl original : un projet de fans non commercial et non affilié à Ankama, sur Desktop, Android et Web expérimental." />
+    content="Le Boufbowl original à nouveau jouable, avec ses 46 personnages tous modélisés. Un projet de fans non commercial et non affilié à Ankama." />
   <meta property="og:image" content="https://boufbowl-fan.fr/assets/site/logo.avif" />
   <meta property="og:image:width" content="630" />
   <meta property="og:image:height" content="232" />
@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Boufbowl Fan — Préserver et rejouer au Boufbowl" />
   <meta name="twitter:description"
-    content="Préserver et restaurer le Boufbowl original : un projet de fans non commercial et non affilié à Ankama, sur Desktop, Android et Web expérimental." />
+    content="Le Boufbowl original à nouveau jouable, avec ses 46 personnages tous modélisés. Un projet de fans non commercial et non affilié à Ankama." />
   <meta name="twitter:image" content="https://boufbowl-fan.fr/assets/site/logo.avif" />
   <title>Boufbowl Fan — Préserver et rejouer au Boufbowl</title>
   <script type="application/ld+json">
@@ -94,7 +94,7 @@
       ☰
     </button>
     <nav id="main-nav" aria-label="Navigation principale">
-      <a href="#le-jeu">Le jeu</a><a href="regles.html">Les règles</a><a href="#tournois">Tournois</a><a
+      <a href="#le-jeu">Le jeu</a><a href="#personnages">Personnages</a><a href="#stades">Stades</a><a href="regles.html">Les règles</a><a href="#tournois">Tournois</a><a
         href="ladder.html">Classement</a><a href="#telecharger">Télécharger</a><a href="#benevoles">Rejoindre l’équipe <span class="nav-dot"></span></a>
     </nav>
     <a class="button button-small header-play" href="#telecharger">JOUER <span>↓</span></a>
@@ -107,8 +107,8 @@
         </h1>
         <p>
           Inaccessible depuis douze ans, le Boufbowl original retrouve un terrain
-          de jeu grâce à ce projet de restauration et de préservation mené
-          bénévolement par des fans, sans but commercial.
+          de jeu et tous ses joueurs : les 14 classes et les 18 légendes sont
+          modélisées et jouables, grâce au travail bénévole de fans.
         </p>
         <p class="hero-context">Un projet bénévole et non commercial, indépendant d’Ankama.
           <a href="#interest-title">Pourquoi restaurer ce jeu ?</a></p>
@@ -386,6 +386,406 @@ bun run build:players --platform android</code></pre>
         </div>
       </div>
     </section>
+    <section id="personnages" class="section cast-section" aria-labelledby="cast-title">
+      <div class="section-heading reveal">
+        <div>
+          <h2 id="cast-title">
+            Tous les personnages<br /><em>sont jouables.</em>
+          </h2>
+        </div>
+        <p>
+          Les 14 classes, hommes et femmes, et les 18 légendes ont maintenant
+          leur propre modèle animé sur le terrain.
+        </p>
+      </div>
+      <div class="cast-story reveal">
+        <p>
+          Quand nous avons rouvert le jeu, seuls cinq personnages avaient encore
+          leur modèle d’origine. Tous les autres entraient sur le terrain avec le
+          corps d’un Crâ. Nous avons modélisé les 41 manquants d’après les
+          illustrations et les images d’époque.
+        </p>
+        <p>
+          Ces 41 modèles sont générés pour le projet : ce ne sont pas ceux
+          d’Ankama. Ils utilisent le squelette et les animations d’origine et
+          suivent les couleurs de votre équipe. Le Zobal change aussi de tête
+          quand il met un masque.
+        </p>
+      </div>
+      <dl class="cast-figures reveal">
+        <div><dt>personnages jouables</dt><dd>46</dd></div>
+        <div><dt>modélisés par le projet</dt><dd>41</dd></div>
+        <div><dt>modèles d’origine retrouvés</dt><dd>5</dd></div>
+      </dl>
+      <div class="puppet-gallery" id="pantins-fonctionnels">
+        <div class="puppet-toolbar">
+          <div class="puppet-filter" id="puppet-filter" role="group" aria-label="Personnages à afficher" hidden>
+            <button type="button" data-puppet-filter="all" aria-pressed="true">Tous <span>46</span></button><button
+              type="button" data-puppet-filter="classes" aria-pressed="false">Classes <span>28</span></button><button
+              type="button" data-puppet-filter="legends" aria-pressed="false">Légendes <span>18</span></button><button
+              type="button" data-puppet-filter="original" aria-pressed="false">Originaux <span>5</span></button>
+          </div>
+          <button class="game-bevel puppet-motion-toggle" id="puppet-motion-toggle" type="button"
+            aria-pressed="false">Mettre les animations en pause</button>
+        </div>
+        <div class="puppet-roster" id="puppet-roster" role="group" aria-label="Les personnages, animés comme dans le jeu">
+          <figure class="puppet-card" data-puppet-group="classes" data-puppet-original>
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/cra-1-animcoursenormale.mp4"
+              aria-label="Crâ homme : course, pantin d’origine, animation en boucle"></video>
+            <figcaption><strong>Crâ</strong><span>Homme</span><span>Course</span><small>Original</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes" data-puppet-original>
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/cra-2-animstatiqueair.mp4"
+              aria-label="Crâ femme : préparation · air, pantin d’origine, animation en boucle"></video>
+            <figcaption><strong>Crâ</strong><span>Femme</span><span>Préparation · Air</span><small>Original</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/ecaflip-1-animcoursenormale.mp4"
+              aria-label="Ecaflip homme : course, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Ecaflip</strong><span>Homme</span><span>Course</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/ecaflip-2-animstatiquefeuv2.mp4"
+              aria-label="Ecaflip femme : préparation · feu, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Ecaflip</strong><span>Femme</span><span>Préparation · Feu</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/eniripsa-1-animesquive.mp4"
+              aria-label="Eniripsa homme : esquive, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Eniripsa</strong><span>Homme</span><span>Esquive</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes" data-puppet-original>
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/eniripsa-2-animesquive.mp4"
+              aria-label="Eniripsa femme : esquive, pantin d’origine, animation en boucle"></video>
+            <figcaption><strong>Eniripsa</strong><span>Femme</span><span>Esquive</span><small>Original</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/enutrof-1-animlancer.mp4"
+              aria-label="Enutrof homme : lancer, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Enutrof</strong><span>Homme</span><span>Lancer</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes" data-puppet-original>
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/enutrof-2-animstatiqueterre.mp4"
+              aria-label="Enutrof femme : préparation · terre, pantin d’origine, animation en boucle"></video>
+            <figcaption><strong>Enutrof</strong><span>Femme</span><span>Préparation · Terre</span><small>Original</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/feca-1-animstatiqueeau.mp4"
+              aria-label="Féca homme : préparation · eau, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Féca</strong><span>Homme</span><span>Préparation · Eau</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/feca-2-animreception.mp4"
+              aria-label="Féca femme : réception, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Féca</strong><span>Femme</span><span>Réception</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes" data-puppet-original>
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/iop-1-animlancer.mp4"
+              aria-label="Iop homme : lancer, pantin d’origine, animation en boucle"></video>
+            <figcaption><strong>Iop</strong><span>Homme</span><span>Lancer</span><small>Original</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/iop-2-animstatiqueair.mp4"
+              aria-label="Iop femme : préparation · air, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Iop</strong><span>Femme</span><span>Préparation · Air</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/osamodas-1-animtacleok.mp4"
+              aria-label="Osamodas homme : tacle, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Osamodas</strong><span>Homme</span><span>Tacle</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/osamodas-2-animstatiqueterre.mp4"
+              aria-label="Osamodas femme : préparation · terre, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Osamodas</strong><span>Femme</span><span>Préparation · Terre</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/pandawa-1-animramassagecoursed.mp4"
+              aria-label="Pandawa homme : ramassage, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Pandawa</strong><span>Homme</span><span>Ramassage</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/pandawa-2-animcoursenormale.mp4"
+              aria-label="Pandawa femme : course, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Pandawa</strong><span>Femme</span><span>Course</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/roublard-1-animesquive.mp4"
+              aria-label="Roublard homme : esquive, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Roublard</strong><span>Homme</span><span>Esquive</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/roublard-2-animstatiquefeuv2.mp4"
+              aria-label="Roublard femme : préparation · feu, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Roublard</strong><span>Femme</span><span>Préparation · Feu</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/sacrieur-1-animesquive.mp4"
+              aria-label="Sacrieur homme : esquive, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Sacrieur</strong><span>Homme</span><span>Esquive</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/sacrieur-2-animlancer.mp4"
+              aria-label="Sacrieur femme : lancer, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Sacrieur</strong><span>Femme</span><span>Lancer</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/sadida-1-animstatiqueeau.mp4"
+              aria-label="Sadida homme : préparation · eau, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Sadida</strong><span>Homme</span><span>Préparation · Eau</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/sadida-2-animreception.mp4"
+              aria-label="Sadida femme : réception, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Sadida</strong><span>Femme</span><span>Réception</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/sram-1-animstatiqueair.mp4"
+              aria-label="Sram homme : préparation · air, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Sram</strong><span>Homme</span><span>Préparation · Air</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/sram-2-animtacleok.mp4"
+              aria-label="Sram femme : tacle, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Sram</strong><span>Femme</span><span>Tacle</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/xelor-1-animstatiqueterre.mp4"
+              aria-label="Xélor homme : préparation · terre, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Xélor</strong><span>Homme</span><span>Préparation · Terre</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/xelor-2-animramassagecoursed.mp4"
+              aria-label="Xélor femme : ramassage, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Xélor</strong><span>Femme</span><span>Ramassage</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/zobal-1-animcoursenormale.mp4"
+              aria-label="Zobal homme : course, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Zobal</strong><span>Homme</span><span>Course</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="classes">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/zobal-2-animstatiqueair.mp4"
+              aria-label="Zobal femme : préparation · air, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Zobal</strong><span>Femme</span><span>Préparation · Air</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="legends">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/hero-501-animcoursenormale.mp4"
+              aria-label="Kriss la Krass : course, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Kriss la Krass</strong><span>Course</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="legends">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/hero-502-animstatiqueterre.mp4"
+              aria-label="Pita Smisse : préparation · terre, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Pita Smisse</strong><span>Préparation · Terre</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="legends">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/hero-503-animlancer.mp4"
+              aria-label="Maude : lancer, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Maude</strong><span>Lancer</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="legends">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/hero-504-animesquive.mp4"
+              aria-label="Le Boufbowler Masqué : esquive, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Le Boufbowler Masqué</strong><span>Esquive</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="legends">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/hero-505-animstatiquefeuv2.mp4"
+              aria-label="Goultard le Barbare : préparation · feu, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Goultard le Barbare</strong><span>Préparation · Feu</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="legends">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/hero-506-animesquive.mp4"
+              aria-label="Amalia Sheran Sharm : esquive, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Amalia Sheran Sharm</strong><span>Esquive</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="legends">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/hero-507-animreception.mp4"
+              aria-label="Miranda : réception, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Miranda</strong><span>Réception</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="legends">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/hero-508-animcoursenormale.mp4"
+              aria-label="Evangelyne : course, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Evangelyne</strong><span>Course</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="legends">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/hero-509-animlancer.mp4"
+              aria-label="Ruel Stroud : lancer, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Ruel Stroud</strong><span>Lancer</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="legends">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/hero-510-animstatiqueair.mp4"
+              aria-label="Chauchane : préparation · air, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Chauchane</strong><span>Préparation · Air</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="legends">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/hero-511-animstatiqueeau.mp4"
+              aria-label="Kabrok : préparation · eau, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Kabrok</strong><span>Préparation · Eau</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="legends">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/hero-512-animstatiquefeuv2.mp4"
+              aria-label="Brumen Tinctorias : préparation · feu, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Brumen Tinctorias</strong><span>Préparation · Feu</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="legends">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/hero-513-animstatiqueeau.mp4"
+              aria-label="Comte Harebourg : préparation · eau, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Comte Harebourg</strong><span>Préparation · Eau</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="legends">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/hero-514-animramassagecoursed.mp4"
+              aria-label="Pan Diego : ramassage, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Pan Diego</strong><span>Ramassage</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="legends">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/hero-515-animtacleok.mp4"
+              aria-label="Ironman : tacle, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Ironman</strong><span>Tacle</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="legends">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/hero-516-animreception.mp4"
+              aria-label="Jack Chaferton : réception, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Jack Chaferton</strong><span>Réception</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="legends">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/hero-517-animlancer.mp4"
+              aria-label="Armand : lancer, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Armand</strong><span>Lancer</span><small>Généré</small></figcaption>
+          </figure>
+          <figure class="puppet-card" data-puppet-group="legends">
+            <video width="454" height="530" muted loop playsinline preload="none"
+              data-puppet-src="assets/site/restoration/puppets/hero-518-animcoursenormale.mp4"
+              aria-label="Skunk : course, pantin généré, animation en boucle"></video>
+            <figcaption><strong>Skunk</strong><span>Course</span><small>Généré</small></figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="cast-more">
+        <a class="text-button" href="#atelier-personnages">VOIR LEURS ILLUSTRATIONS ET TOUTES LEURS POSES ↓</a>
+        <a class="text-button" href="https://github.com/theonaciri/boufbowl_swf/blob/main/tools/puppet_review/METHODE.md">COMMENT NOUS LES AVONS MODÉLISÉS ↗</a>
+      </p>
+    </section>
+    <section id="stades" class="section stadiums-section" aria-labelledby="stadiums-title">
+      <div class="section-heading reveal">
+        <div>
+          <h2 id="stadiums-title">
+            Tous les stades<br /><em>retrouvent leur décor.</em>
+          </h2>
+        </div>
+        <p>
+          Seul celui de Cania avait survécu. Les huit autres ont maintenant
+          leur propre décor 3D, ouverture comprise.
+        </p>
+      </div>
+      <p class="stadiums-story reveal">
+        Leurs modèles étaient perdus. Nous les avons reconstruits d’après des
+        matchs filmés, les fonds tactiques et neuf petites images de stades
+        restées dans le client. Le dessin du terrain nous a donné la position de
+        la caméra, et donc celle de chaque élément du décor. Ce sont des
+        reconstructions du projet, pas les modèles d’Ankama.
+      </p>
+      <div class="stadium-gallery">
+        <figure class="stadium-card">
+          <img src="assets/site/restoration/stadiums/bonta-960.avif"
+            srcset="assets/site/restoration/stadiums/bonta-640.avif 640w, assets/site/restoration/stadiums/bonta-960.avif 960w"
+            sizes="(max-width: 780px) 88vw, 42vw" width="960" height="562" loading="lazy" alt="Bonta : le stade en 3D dans le jeu" />
+          <figcaption><strong>Bonta</strong><span>D’après la bande-annonce et l’image du client</span></figcaption>
+        </figure>
+        <figure class="stadium-card">
+          <img src="assets/site/restoration/stadiums/kara-960.avif"
+            srcset="assets/site/restoration/stadiums/kara-640.avif 640w, assets/site/restoration/stadiums/kara-960.avif 960w"
+            sizes="(max-width: 780px) 88vw, 42vw" width="960" height="562" loading="lazy" alt="Kara : le stade en 3D dans le jeu" />
+          <figcaption><strong>Kara</strong><span>D’après l’ouverture filmée d’une finale de tournoi</span></figcaption>
+        </figure>
+        <figure class="stadium-card">
+          <img src="assets/site/restoration/stadiums/ballotin-960.avif"
+            srcset="assets/site/restoration/stadiums/ballotin-640.avif 640w, assets/site/restoration/stadiums/ballotin-960.avif 960w"
+            sizes="(max-width: 780px) 88vw, 42vw" width="960" height="562" loading="lazy" alt="Saint-Ballotin : le stade en 3D dans le jeu" />
+          <figcaption><strong>Saint-Ballotin</strong><span>D’après l’image du client, seule vue connue</span></figcaption>
+        </figure>
+        <figure class="stadium-card">
+          <img src="assets/site/restoration/stadiums/plage-960.avif"
+            srcset="assets/site/restoration/stadiums/plage-640.avif 640w, assets/site/restoration/stadiums/plage-960.avif 960w"
+            sizes="(max-width: 780px) 88vw, 42vw" width="960" height="562" loading="lazy" alt="La Plage : le stade en 3D dans le jeu" />
+          <figcaption><strong>La Plage</strong><span>D’après trois vues officielles et cinq captures</span></figcaption>
+        </figure>
+        <figure class="stadium-card">
+          <img src="assets/site/restoration/stadiums/frigost-960.avif"
+            srcset="assets/site/restoration/stadiums/frigost-640.avif 640w, assets/site/restoration/stadiums/frigost-960.avif 960w"
+            sizes="(max-width: 780px) 88vw, 42vw" width="960" height="562" loading="lazy" alt="Frigost : le stade en 3D dans le jeu" />
+          <figcaption><strong>Frigost</strong><span>D’après une vignette de match et l’image du client</span></figcaption>
+        </figure>
+        <figure class="stadium-card">
+          <img src="assets/site/restoration/stadiums/brakmar-960.avif"
+            srcset="assets/site/restoration/stadiums/brakmar-640.avif 640w, assets/site/restoration/stadiums/brakmar-960.avif 960w"
+            sizes="(max-width: 780px) 88vw, 42vw" width="960" height="562" loading="lazy" alt="Brâkmar : le stade en 3D dans le jeu" />
+          <figcaption><strong>Brâkmar</strong><span>D’après deux captures et un match filmé</span></figcaption>
+        </figure>
+        <figure class="stadium-card">
+          <img src="assets/site/restoration/stadiums/foret-960.avif"
+            srcset="assets/site/restoration/stadiums/foret-640.avif 640w, assets/site/restoration/stadiums/foret-960.avif 960w"
+            sizes="(max-width: 780px) 88vw, 42vw" width="960" height="562" loading="lazy" alt="La Forêt : le stade en 3D dans le jeu" />
+          <figcaption><strong>La Forêt</strong><span>D’après le fond tactique et une vignette de match</span></figcaption>
+        </figure>
+        <figure class="stadium-card">
+          <img src="assets/site/restoration/stadiums/wabbit-960.avif"
+            srcset="assets/site/restoration/stadiums/wabbit-640.avif 640w, assets/site/restoration/stadiums/wabbit-960.avif 960w"
+            sizes="(max-width: 780px) 88vw, 42vw" width="960" height="562" loading="lazy" alt="Wabbit 8 bits : le stade en 3D dans le jeu" />
+          <figcaption><strong>Wabbit 8 bits</strong><span>D’après deux angles d’un match filmé</span></figcaption>
+        </figure>
+      </div>
+      <p class="cast-more">
+        <a class="text-button" href="https://github.com/theonaciri/boufbowl_swf/blob/main/tools/stadium_review/README.md">COMMENT NOUS LES AVONS RECONSTRUITS ↗</a>
+        <button class="text-button" type="button" data-volunteer="Restauration des stades et des musiques">J’AI UNE VIDÉO DE SAINT-BALLOTIN, DE FRIGOST OU DE LA FORÊT</button>
+      </p>
+    </section>
     <section class="orbis-banner orbis-stars" aria-labelledby="orbis-banner-title">
       <div>
         <h2 id="orbis-banner-title">Les tours simultanés vous plaisent ? Découvrez Orbis.</h2>
@@ -405,57 +805,66 @@ bun run build:players --platform android</code></pre>
       <div class="restoration-intro reveal">
         <p>
           Le client Flash d’origine a été conservé, mais une partie des
-          ressources manque. Nous remettons en état le serveur et le rendu,
-          retrouvons les archives et documentons les différences avec le jeu
-          d’époque.
+          ressources avait disparu. Nous avons remis en état le serveur et le
+          rendu, puis modélisé tous les personnages qui manquaient.
         </p>
         <p>
-          La restauration est jouable et continue d’évoluer sur Desktop,
-          Android et Web. Des éléments restent incomplets ; vos tests et vos
-          archives aident à les identifier et à les restaurer.
+          Le jeu tourne sur Windows, Linux, Android et dans le navigateur. Il
+          reste surtout des sons et des règles à
+          retrouver ; vos tests et vos archives y aident.
         </p>
       </div>
       <div class="status-grid">
+        <article class="status-card done-card reveal">
+          <div class="status-label green">Terminé</div>
+          <h3>Tous les personnages</h3>
+          <p>
+            Les 46 personnages ont un modèle animé et se jouent en match :
+            cinq d’origine, 41 modélisés par le projet. Leurs illustrations
+            plein écran sont retrouvées dans toutes leurs poses.
+          </p>
+          <p>
+            Les 41 modèles originaux restent recherchés. Si vous les avez dans
+            vos archives, ils remplaceront les nôtres.
+          </p>
+          <span class="card-foot"><a href="#personnages">VOIR LES 46 PERSONNAGES ↑</a></span>
+        </article>
         <article class="status-card reveal">
           <div class="status-label green">Disponible</div>
-          <h3>Les fonctionnalités disponibles</h3>
+          <h3>Les matchs et la vie du club</h3>
           <ul>
             <li>Création et personnalisation des personnages</li>
-            <li>Classements et ladder</li>
+            <li>Matchs, classements et ladder</li>
             <li>Tournois ponctuels et récurrents</li>
             <li>Canaux de discussion</li>
-            <li>Clients Web, Android et Desktop Flash</li>
+            <li>Clients Windows, Linux, Android et Web</li>
           </ul>
-          <span class="card-foot">UNE BASE JOUABLE, ENCORE EN RESTAURATION.</span>
+          <span class="card-foot"><a href="#telecharger">CHOISIR UNE VERSION ↑</a></span>
         </article>
         <article class="status-card orange-card reveal">
-          <div class="status-label">Ressources manquantes</div>
-          <h3>Les personnages à compléter</h3>
+          <div class="status-label">À compléter</div>
+          <h3>Les stades et les sons</h3>
           <p>
-            Cinq personnages ont retrouvé leur pantin d’origine : Crâ homme et
-            femme, Enutrof femme, Eniripsa femme et Iop homme. Vingt-huit autres
-            ont un pantin généré pour le projet, jouable en match.
+            Les neuf stades ont leur décor 3D : celui de Cania est d’origine, les
+            huit autres sont reconstruits. Saint-Ballotin, Frigost et la Forêt
+            s’appuient sur très peu d’images et restent à préciser.
           </p>
           <p>
-            Tous ont retrouvé leurs illustrations plein écran dans toutes
-            leurs poses. Il reste à retrouver leurs pièces de corps
-            originales en .swf (têtes, torses, bras, jambes, accessoires),
-            utilisées par les pantins animés sur le terrain, ainsi que leurs
-            couleurs et textures.
+            Il manque surtout des musiques, des ambiances et des bruitages.
           </p>
-          <span class="card-foot">VOS ARCHIVES ET VOS COMPÉTENCES PEUVENT AIDER.</span>
+          <span class="card-foot">VIDÉOS, CAPTURES ET SONS D’ÉPOQUE BIENVENUS.</span>
         </article>
         <article class="status-card reveal">
           <div class="status-label orange">À vérifier</div>
-          <h3>Les règles et animations à vérifier</h3>
+          <h3>Les règles et les sensations</h3>
           <p>
-            Les pouvoirs, les probabilités de lancer, de réception et de chute
-            doivent retrouver leurs sensations d’antan.
+            Les pouvoirs et les probabilités de lancer, de réception et de chute
+            sont jouables, mais leurs valeurs d’époque n’ont pas toutes été
+            retrouvées.
           </p>
           <p>
-            Les vidéos d’époque et les archives servent de références.
-            Vos souvenirs et vos tests aident à les compléter, en distinguant
-            les faits documentés des points encore incertains.
+            Les vidéos et les archives servent de références. Vos souvenirs et
+            vos tests aident à les compléter.
           </p>
           <span class="card-foot">TESTEURS ET ARCHIVISTES : VOS RETOURS SONT BIENVENUS.</span>
         </article>
@@ -477,8 +886,8 @@ bun run build:players --platform android</code></pre>
           <h2>Explorer les archives du jeu</h2>
         </div>
         <p>
-          Explorez les vrais dessins, terrains et sons du jeu.<br />Et tout ce
-          qu’il reste à leur rendre.
+          Les vrais dessins, terrains et sons du jeu, et ce qu’il reste à
+          retrouver.
         </p>
       </div>
       <div id="restauration" class="restoration-explorer">
@@ -489,7 +898,7 @@ bun run build:players --platform android</code></pre>
             les remplacements et les éléments encore manquants.
           </p>
           <nav aria-label="Ateliers de restauration">
-            <a href="#pantins-fonctionnels">Les pantins</a><a href="#atelier-personnages">Personnages</a><a
+            <a href="#atelier-personnages">Illustrations des personnages</a><a
               href="#atelier-stades">Stades & musiques</a><a href="#atelier-sons">Effets sonores</a>
           </nav>
         </div>
@@ -498,234 +907,6 @@ bun run build:players --platform android</code></pre>
         </p>
         <div class="restoration-overview" id="restoration-overview" aria-label="Avancement par famille de ressources">
         </div>
-        <section class="puppet-gallery" id="pantins-fonctionnels" aria-labelledby="puppet-gallery-title">
-          <div class="puppet-gallery-heading">
-            <h3 id="puppet-gallery-title">Cinq personnages d’origine.</h3>
-            <p>
-              Crâ homme et femme, Enutrof femme, Eniripsa femme et Iop homme :
-              les cinq personnages dont le pantin original a été retrouvé.
-              Leurs animations sont montrées telles qu’elles sont rendues dans
-              le jeu et l’aperçu d’équipe.
-              Les motifs de bras proposés dans les options sont des créations
-              de fans, désactivées par défaut. Ces ajouts vectoriels ne proviennent
-              pas du jeu d’origine et ne comptent pas parmi les pantins retrouvés.
-            </p>
-            <button class="game-bevel puppet-motion-toggle" id="puppet-motion-toggle" type="button"
-              aria-pressed="false">Mettre les animations en pause</button>
-          </div>
-          <div class="puppet-roster" aria-label="Cinq personnages et cinq animations du jeu">
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/cra-1-animcoursenormale.mp4"
-                aria-label="Crâ homme : course, animation du jeu en boucle"></video>
-              <figcaption><strong>Crâ</strong><span>Homme · Course</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/cra-2-animstatiqueair.mp4"
-                aria-label="Crâ femme : préparation · air, animation du jeu en boucle"></video>
-              <figcaption><strong>Crâ</strong><span>Femme · Préparation · Air</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/enutrof-2-animstatiqueterre.mp4"
-                aria-label="Enutrof femme : préparation Terre, animation du jeu en boucle"></video>
-              <figcaption><strong>Enutrof</strong><span>Femme · Préparation · Terre</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/eniripsa-2-animesquive.mp4"
-                aria-label="Eniripsa femme : esquive, animation du jeu en boucle"></video>
-              <figcaption><strong>Eniripsa</strong><span>Femme · Esquive</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/iop-1-animlancer.mp4"
-                aria-label="Iop homme : lancer, animation du jeu en boucle"></video>
-              <figcaption><strong>Iop</strong><span>Homme · Lancer</span></figcaption>
-            </figure>
-          </div>
-          <div class="puppet-gallery-heading generated">
-            <h3 id="puppet-generated-title">Vingt-huit personnages générés.</h3>
-            <p>
-              Ces pantins ont été générés pour le projet, à partir des images du
-              jeu : ce ne sont pas les originaux. Ils reprennent le squelette et
-              les animations d’origine, suivent les couleurs de votre équipe et
-              sont jouables en match. La Zobal femme et douze légendes utilisent
-              encore les modèles Crâ.
-            </p>
-          </div>
-          <div class="puppet-roster generated" aria-labelledby="puppet-generated-title" role="group">
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/ecaflip-1-animcoursenormale.mp4"
-                aria-label="Ecaflip homme : course, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Ecaflip</strong><span>Homme · Course</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/ecaflip-2-animstatiquefeuv2.mp4"
-                aria-label="Ecaflip femme : préparation · feu, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Ecaflip</strong><span>Femme · Préparation · Feu</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/eniripsa-1-animesquive.mp4"
-                aria-label="Eniripsa homme : esquive, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Eniripsa</strong><span>Homme · Esquive</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/enutrof-1-animlancer.mp4"
-                aria-label="Enutrof homme : lancer, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Enutrof</strong><span>Homme · Lancer</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/feca-1-animstatiqueeau.mp4"
-                aria-label="Féca homme : préparation · eau, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Féca</strong><span>Homme · Préparation · Eau</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/feca-2-animreception.mp4"
-                aria-label="Féca femme : réception, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Féca</strong><span>Femme · Réception</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/iop-2-animstatiqueair.mp4"
-                aria-label="Iop femme : préparation · air, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Iop</strong><span>Femme · Préparation · Air</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/osamodas-1-animtacleok.mp4"
-                aria-label="Osamodas homme : tacle, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Osamodas</strong><span>Homme · Tacle</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/osamodas-2-animstatiqueterre.mp4"
-                aria-label="Osamodas femme : préparation · terre, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Osamodas</strong><span>Femme · Préparation · Terre</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/pandawa-1-animramassagecoursed.mp4"
-                aria-label="Pandawa homme : ramassage, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Pandawa</strong><span>Homme · Ramassage</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/pandawa-2-animcoursenormale.mp4"
-                aria-label="Pandawa femme : course, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Pandawa</strong><span>Femme · Course</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/roublard-1-animesquive.mp4"
-                aria-label="Roublard homme : esquive, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Roublard</strong><span>Homme · Esquive</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/roublard-2-animstatiquefeuv2.mp4"
-                aria-label="Roublard femme : préparation · feu, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Roublard</strong><span>Femme · Préparation · Feu</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/sacrieur-1-animesquive.mp4"
-                aria-label="Sacrieur homme : esquive, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Sacrieur</strong><span>Homme · Esquive</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/sacrieur-2-animlancer.mp4"
-                aria-label="Sacrieur femme : lancer, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Sacrieur</strong><span>Femme · Lancer</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/sadida-1-animstatiqueeau.mp4"
-                aria-label="Sadida homme : préparation · eau, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Sadida</strong><span>Homme · Préparation · Eau</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/sadida-2-animreception.mp4"
-                aria-label="Sadida femme : réception, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Sadida</strong><span>Femme · Réception</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/sram-1-animstatiqueair.mp4"
-                aria-label="Sram homme : préparation · air, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Sram</strong><span>Homme · Préparation · Air</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/sram-2-animtacleok.mp4"
-                aria-label="Sram femme : tacle, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Sram</strong><span>Femme · Tacle</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/xelor-1-animstatiqueterre.mp4"
-                aria-label="Xélor homme : préparation · terre, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Xélor</strong><span>Homme · Préparation · Terre</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/xelor-2-animramassagecoursed.mp4"
-                aria-label="Xélor femme : ramassage, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Xélor</strong><span>Femme · Ramassage</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/zobal-1-animcoursenormale.mp4"
-                aria-label="Zobal homme : course, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Zobal</strong><span>Homme · Course</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/hero-501-animcoursenormale.mp4"
-                aria-label="Kriss la Krass : course, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Kriss la Krass</strong><span>Légende · Course</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/hero-505-animstatiquefeuv2.mp4"
-                aria-label="Goultard le Barbare : préparation · feu, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Goultard le Barbare</strong><span>Légende · Préparation · Feu</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/hero-506-animesquive.mp4"
-                aria-label="Amalia Sheran Sharm : esquive, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Amalia Sheran Sharm</strong><span>Légende · Esquive</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/hero-509-animlancer.mp4"
-                aria-label="Ruel Stroud : lancer, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Ruel Stroud</strong><span>Légende · Lancer</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/hero-511-animstatiqueeau.mp4"
-                aria-label="Kabrok : préparation · eau, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Kabrok</strong><span>Légende · Préparation · Eau</span></figcaption>
-            </figure>
-            <figure class="puppet-card">
-              <video width="454" height="530" muted loop playsinline preload="none"
-                data-puppet-src="assets/site/restoration/puppets/hero-516-animreception.mp4"
-                aria-label="Jack Chaferton : réception, pantin généré, animation en boucle"></video>
-              <figcaption><strong>Jack Chaferton</strong><span>Légende · Réception</span></figcaption>
-            </figure>
-          </div>
-        </section>
         <section class="game-workshop" id="atelier-personnages" aria-labelledby="character-workshop-title">
           <header class="game-workshop-header">
             <div>
@@ -757,9 +938,9 @@ bun run build:players --platform android</code></pre>
                 ↶ ANNULER LES CHOIX
               </button>
               <p>
-                À retrouver : les pièces originales du corps en .swf qui composent les
-                personnages sur le terrain — tête, bras, torse, jambes et
-                accessoires. Elles sont assemblées en pantins animés dans le jeu.
+                Tous les personnages ont un corps animé en match. Cinq sont
+                d’origine ; les autres ont été modélisés pour le projet, en
+                attendant de retrouver les pièces .swf originales.
               </p>
               <button class="game-bevel" id="character-shuffle" aria-label="Découvrir un personnage au hasard">
                 ↻
@@ -780,12 +961,12 @@ bun run build:players --platform android</code></pre>
                     aria-pressed="false">Femme</button>
                 </div>
                 <label class="picker-filter"><input id="character-found-only" type="checkbox" /> Corps
-                  jouables seulement</label>
+                  d’origine seulement</label>
                 <p id="character-picker-count" class="workshop-small"></p>
                 <div class="roster-strip" id="restoration-roster" aria-label="Quelques Boufbowlers à explorer"></div>
                 <div class="character-small-counts">
-                  <span><strong id="character-bodies-men">12 / 14</strong>corps
-                    hommes jouables</span><span><strong id="character-bodies-women">13 / 14</strong>corps
+                  <span><strong id="character-bodies-men">14 / 14</strong>corps
+                    hommes jouables</span><span><strong id="character-bodies-women">14 / 14</strong>corps
                     femmes jouables</span>
                 </div>
               </aside>
@@ -809,9 +990,7 @@ bun run build:players --platform android</code></pre>
                 <div class="inspector-columns">
                   <div class="body-preview">
                     <span class="workshop-label">SUR LE TERRAIN · PIÈCES DU CORPS .SWF</span>
-                    <p class="workshop-small">Le chantier : retrouver les pièces vectorielles d’origine
-                      du personnage jouable. Les références ci-dessous montrent
-                      son apparence en match ; les grandes illustrations sont déjà disponibles.</p>
+                    <p class="workshop-small">Le personnage en match, sur une image d’époque.</p>
                     <div class="body-preview-stage">
                       <div id="character-field-reference" class="field-reference" hidden>
                         <img id="character-field-image" alt="" />
@@ -971,8 +1150,8 @@ bun run build:players --platform android</code></pre>
         <noscript>
           <p>
             Activez JavaScript pour explorer les ressources. Le client
-            conserve les illustrations ; cinq des 28 corps animés classiques
-            sont retrouvés.
+            conserve les illustrations ; les 46 personnages ont un corps animé,
+            dont cinq d’origine.
           </p>
           <img src="assets/site/restoration/editor-reference.webp" alt="Interface originale de gestion des Boufbowlers"
             width="1280" height="756" />

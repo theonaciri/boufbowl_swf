@@ -132,6 +132,9 @@ def prepare_stadiums(root):
     for stadium,theme in manifest['stadiums'].items():
         if theme=='original':
             paths[stadium]='006_prairies/model.dae';continue
+        # Scenery rebuilt for this project from period footage; see tools/stadium_review.
+        if stadium in manifest.get('generated_models',{}):
+            paths[stadium]=manifest['generated_models'][stadium];continue
         art=manifest['textures'][theme]
         texture=root/art['path']
         data=texture.read_bytes()

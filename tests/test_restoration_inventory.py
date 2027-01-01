@@ -14,10 +14,14 @@ class RestorationInventoryTests(unittest.TestCase):
         generated={c['body_path'] for c in data['characters'] if c['body_generated']}
         self.assertEqual(len(generated),41)
         self.assertFalse(any(c['body_generated'] and c['body_available'] for c in data['characters']))
-        self.assertEqual({a['path'] for a in data['asset_status'] if a['status']=='generated'},generated)
+        rebuilt={s['model_path'] for s in data['stadiums'] if s['geometry_generated']}
+        self.assertEqual({s['id'] for s in data['stadiums'] if s['geometry_generated']},{'BEACH','PIXEL','KARA','BRAKMAR','BONTA','FRIGOST','FOREST','BALLOTIN'})
+        self.assertFalse(any(s['geometry_generated'] and s['original_geometry_available'] for s in data['stadiums']))
+        self.assertEqual({a['path'] for a in data['asset_status'] if a['status']=='generated'},generated|rebuilt)
         self.assertFalse(any(a['available'] for a in data['asset_status'] if a['status']=='generated'))
         self.assertEqual(data['summary']['bodies_generated']+data['summary']['legends_generated'],41)
         self.assertEqual(data['summary']['geometry_found'],1)
+        self.assertEqual(data['summary']['geometry_generated'],8)
         self.assertEqual(len(data['asset_status']),data['summary']['assets_expected'])
         self.assertEqual(sum(a['available'] for a in data['asset_status']),data['summary']['assets_found'])
         self.assertEqual(data['summary']['assets_missing'],data['summary']['assets_expected']-data['summary']['assets_found'])

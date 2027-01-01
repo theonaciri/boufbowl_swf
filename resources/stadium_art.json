@@ -121,6 +121,16 @@
     "BALLOTIN": "clouds",
     "PIXEL": "wabbits"
   },
+  "generated_models": {
+    "BEACH": "fan_plage/model.dae",
+    "PIXEL": "fan_wabbit/model.dae",
+    "KARA": "fan_kara/model.dae",
+    "BRAKMAR": "fan_brakmar/model.dae",
+    "BONTA": "fan_bonta/model.dae",
+    "FRIGOST": "fan_frigost/model.dae",
+    "FOREST": "fan_foret/model.dae",
+    "BALLOTIN": "fan_ballotin/model.dae"
+  },
   "frame_sources": {
     "FARMSTEAD": 1632,
     "BRAKMAR": 1634,

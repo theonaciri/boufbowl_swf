@@ -154,6 +154,30 @@ class VisualAssetTests(unittest.TestCase):
                 self.assertTrue(all(0<=v<=1 for v in coordinates))
         self.assertEqual(len(distinct),9)
 
+    def test_rebuilt_stadiums_follow_what_the_engine_can_draw(self):
+        art=json.loads((ROOT/'resources/stadium_art.json').read_text())
+        config=json.loads((ROOT/'resources/stadiums.json').read_text())['stadiums']
+        layers={'node-environment','node-terrain','node-ground','node-furniture','node-scenery'}
+        for stadium,model in art['generated_models'].items():
+            self.assertEqual(config[stadium]['path'],model)
+            path=ROOT/'assets/models/stadiums'/model
+            document=ET.parse(path)
+            roots=[n.get('id') for n in document.find('.//c:visual_scene',NS).findall('c:node',NS)]
+            self.assertLessEqual(set(roots),layers)
+            used={image.find('c:init_from',NS).text.split('/')[-1] for image in document.findall('.//c:library_images/c:image',NS)}
+            self.assertEqual(used,{p.name for p in (path.parent/'images').iterdir()})
+            self.assertLess(sum(p.stat().st_size for p in (path.parent/'images').iterdir()),1_600_000)
+            geometries=document.findall('.//c:geometry',NS)
+            self.assertLessEqual(len(geometries),84)
+            for geometry in geometries:
+                uv=list(map(float,geometry.findall('.//c:float_array',NS)[1].text.split()))
+                u,v=uv[::2],uv[1::2]
+                corners=[int(i) for i in geometry.find('.//c:p',NS).text.split()[1::2]]
+                for a,b,c in zip(*[iter(corners)]*3):
+                    # A triangle whose picture has no area is skipped by the browser client.
+                    area=(u[b]-u[a])*(v[c]-v[a])-(u[c]-u[a])*(v[b]-v[a])
+                    self.assertGreater(abs(area),1e-9,(stadium,geometry.get('id')))
+
     def test_stadium_surface_sources_match_the_original_frame_inventory(self):
         manifest=json.loads((ROOT/'resources/stadium_art.json').read_text())
         for stadium,bitmap in manifest['frame_sources'].items():

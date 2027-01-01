@@ -85,6 +85,7 @@ def audit(root=ROOT):
         stadiums.append({'id':key,'name':STADIUM_NAMES[key],'image':texture.get('web_path',texture.get('path')),
             'surface_available':bool(texture.get('path') and exists(texture['path'])),
             'original_geometry_available':key=='FARMSTEAD' and exists(art['template']),
+            'geometry_generated':key in art.get('generated_models',{}) and exists('assets/models/stadiums/'+cfg['path']),
             'model_path':'assets/models/stadiums/'+cfg['path'],'tracks':tracks})
     fx=[a for a in audio_files if a['category']!='music']
     asset_status = []
@@ -99,8 +100,10 @@ def audit(root=ROOT):
         record(c['body_path'], 'bodies', c['body_available'], 'generated' if c['body_generated'] else None)
     for stadium in stadiums:
         record(stadium['image'], 'surfaces', stadium['surface_available'])
+        # A rebuilt scenery is playable, but the original is still wanted.
         record(stadium['model_path'], 'geometry', stadium['original_geometry_available'],
-               'found' if stadium['original_geometry_available'] else 'substitute' if exists(art['template']) else 'missing')
+               'found' if stadium['original_geometry_available'] else 'generated' if stadium['geometry_generated']
+               else 'substitute' if exists(art['template']) else 'missing')
     for sound in audio_files:
         record(sound['path'], 'audio', sound['available'],
                'restored_low_quality' if sound['restored_low_quality'] else None)
@@ -109,7 +112,8 @@ def audit(root=ROOT):
         {'label':'Corps animés, légendes comprises', 'found':sum(c['body_available'] for c in characters), 'expected':len(characters),
          'generated':sum(c['body_generated'] for c in characters)},
         {'label':'Fonds tactiques', 'found':sum(s['surface_available'] for s in stadiums), 'expected':len(stadiums)},
-        {'label':'Décors 3D originaux', 'found':sum(s['original_geometry_available'] for s in stadiums), 'expected':len(stadiums)},
+        {'label':'Décors 3D originaux', 'found':sum(s['original_geometry_available'] for s in stadiums), 'expected':len(stadiums),
+         'generated':sum(s['geometry_generated'] for s in stadiums)},
         {'label':'Audio, musiques comprises', 'found':sum(a['available'] for a in audio_files), 'expected':len(audio_files)},
     ]
     for group in asset_groups:
@@ -131,7 +135,7 @@ def audit(root=ROOT):
             'bodies_found':sum(c['body_available'] for c in characters if not c['hero']),
             'bodies_expected':28,'bodies_generated':sum(c['body_generated'] for c in characters if not c['hero']),
             'legends_generated':sum(c['body_generated'] for c in characters if c['hero']),'geometry_found':sum(s['original_geometry_available'] for s in stadiums),
-            'geometry_expected':len(stadiums),'audio_found':sum(a['available'] for a in audio_files),'audio_expected':len(audio_files)}}
+            'geometry_expected':len(stadiums),'geometry_generated':sum(s['geometry_generated'] for s in stadiums),'audio_found':sum(a['available'] for a in audio_files),'audio_expected':len(audio_files)}}
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--check',action='store_true');args=parser.parse_args()

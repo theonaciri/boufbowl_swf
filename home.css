@@ -747,12 +747,13 @@ em {
   max-width: 1020px;
 }
 .restoration-intro p {
+  margin: 0;
   color: #b9c2b3;
   font-size: 15px;
 }
 .status-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 17px;
 }
 .status-card {
@@ -788,12 +789,22 @@ em {
   line-height: 1.9;
 }
 .status-card .card-foot {
-  font-size: 7px;
-  letter-spacing: 0.7px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
   font-weight: 600;
   margin-top: auto;
   padding-top: 20px;
   border-top: 1px solid #566351;
+}
+.status-card .card-foot a {
+  color: inherit;
+}
+.chantier-section .stamp,
+.status-card .orange {
+  color: var(--orange);
+}
+.status-card.done-card {
+  border-color: var(--green);
 }
 .status-card.orange-card {
   background: var(--orange);
@@ -1881,7 +1892,7 @@ button:disabled { cursor: default; }
 .text-button { min-height: 44px; }
 .hero-actions .text-button { font-size: 13px; }
 .hero-platforms a { padding-block: 8px; }
-.restoration-intro p + p, .project-interest > p + p { margin-top: 18px; }
+.project-interest > p + p { margin-top: 18px; }
 .platform-card > p, .feature p { font-size: 16px; line-height: 1.65; }
 .platform-card > p { max-width: 36ch; }
 .site-footer > p { font-size: 12px; letter-spacing: 0; }

@@ -83,6 +83,7 @@ captures outside Git.
 
 All 46 characters (28 class variants and 18 legends) have an animated body: five are
 original, the other 41 are [generated](tools/puppet_review/README.md) for this project;
-unavailable stadium models use Farmstead geometry. Character identities and class rules are retained.
+the Farmstead scenery is original and the eight other
+stadiums are [rebuilt](tools/stadium_review/README.md) from period images. Character identities and class rules are retained.
 Exact historical server odds and class powers were not recovered; the replacement
 rules are configurable and experimental. This is an independent fan restoration.

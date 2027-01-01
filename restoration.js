@@ -155,7 +155,7 @@ import { assetUrl } from "./tools/website/asset-url.js";
         (state.group === "heroes"
           ? !!c.hero
           : !c.hero && c.gender === state.gender) &&
-        (!$("character-found-only").checked || c.body_available || c.body_generated),
+        (!$("character-found-only").checked || c.body_available),
     );
   }
   function chooseCharacter(id) {
@@ -197,7 +197,7 @@ import { assetUrl } from "./tools/website/asset-url.js";
       grid.append(
         el(
           "p",
-          "Aucun corps jouable pour ce filtre. Les illustrations restent consultables en décochant la case.",
+          "Aucun corps d’origine retrouvé dans cette sélection. Décochez la case pour voir les autres.",
           "empty-picker",
         ),
       );
@@ -406,18 +406,20 @@ import { assetUrl } from "./tools/website/asset-url.js";
       );
     const status = $("stadium-asset-status");
     status.replaceChildren();
-    for (const [name, found] of [
+    for (const [name, found, rebuilt] of [
       ["Fond tactique 2D", s.surface_available],
       ["Texture de la surface", s.surface_available],
-      ["Décor et géométrie 3D d’origine", s.original_geometry_available],
+      s.geometry_generated
+        ? ["Décor 3D", false, true]
+        : ["Décor et géométrie 3D d’origine", s.original_geometry_available],
     ]) {
       const line = el("div", null, "stadium-asset-line");
       line.append(
         el("span", name),
         el(
           "strong",
-          found ? "Retrouvé" : "À retrouver",
-          "asset-state" + (found ? "" : " missing"),
+          found ? "Retrouvé" : rebuilt ? "Reconstruit" : "À retrouver",
+          "asset-state" + (found ? "" : rebuilt ? " generated" : " missing"),
         ),
       );
       status.append(line);
@@ -425,6 +427,8 @@ import { assetUrl } from "./tools/website/asset-url.js";
     if (!s.original_geometry_available && window.AssetContributions) status.append(AssetContributions.button(s.model_path));
     $("stadium-honesty").textContent = s.original_geometry_available
       ? "Le modèle de Cania est retrouvé. Les textures, les animations et les détails restent à comparer à des archives du jeu."
+      : s.geometry_generated
+        ? "Le décor 3D a été reconstruit pour le projet, d’après les images d’époque de ce stade. Ce n’est pas le modèle d’Ankama, qui reste recherché."
       : "Le fond 2D et sa surface sont retrouvés. En 3D, le jeu réutilise encore la géométrie et les décors de Cania : le décor propre à ce stade reste à restaurer.";
     const unique = [...new Map(s.tracks.map((t) => [t.file, t])).values()];
     $("stadium-music-count").textContent =
@@ -670,17 +674,17 @@ import { assetUrl } from "./tools/website/asset-url.js";
             `. ${summary.assets_missing} ressources restent à retrouver. Périmètre recensé des ateliers ; une ressource retrouvée peut rester à améliorer.`,
         ),
         metric(
-          summary.bodies_found,
-          summary.bodies_expected,
-          "Corps animés classiques retrouvés",
-          data.characters.filter((c) => !c.hero && c.body_available).map((c) => `${c.name} ${c.gender === 1 ? "H" : "F"}`).join(", ") +
-            `. ${summary.bodies_generated} autres variantes de classe et ${summary.legends_generated} légendes ont un corps généré, compté à part.`,
+          data.characters.filter((c) => c.body_available || c.body_generated).length,
+          data.characters.length,
+          "Personnages modélisés et jouables",
+          `Corps d’origine retrouvés : ${data.characters.filter((c) => c.body_available).map((c) => `${c.name} ${c.gender === 1 ? "H" : "F"}`).join(", ")}. ` +
+            `Les ${summary.bodies_generated + summary.legends_generated} autres ont été générés pour le projet et ne comptent pas parmi les ressources retrouvées.`,
         ),
         metric(
           summary.geometry_found,
           summary.geometry_expected,
           "Décors 3D originaux retrouvés",
-          `${data.stadiums.filter((s) => s.surface_available).length} / ${data.stadiums.length} fonds tactiques retrouvés ; les décors de substitution restent signalés.`,
+          `${data.stadiums.filter((s) => s.surface_available).length} / ${data.stadiums.length} fonds tactiques retrouvés. ${summary.geometry_generated} autres décors 3D ont été reconstruits pour le projet et sont comptés à part.`,
         ),
         metric(
           summary.audio_found,

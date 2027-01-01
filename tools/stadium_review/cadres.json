@@ -1,0 +1,568 @@
+{
+ "1-wabbit-8bit": {
+  "fond--decor-arriere": [
+   "ensemble",
+   [
+    0,
+    0,
+    620,
+    178
+   ]
+  ],
+  "fond--rangee-arbres": [
+   "ensemble",
+   [
+    0,
+    18,
+    620,
+    80
+   ]
+  ],
+  "second-plan--citrouille-et-wabbits": [
+   "ensemble",
+   [
+    405,
+    48,
+    245,
+    124
+   ]
+  ],
+  "second-plan--pilier-wabbit-1": [
+   "ensemble",
+   [
+    136,
+    92,
+    66,
+    76
+   ]
+  ],
+  "second-plan--pilier-wabbit-2": [
+   "ensemble",
+   [
+    360,
+    80,
+    62,
+    88
+   ]
+  ],
+  "second-plan--carotte-geante": [
+   "ensemble",
+   [
+    208,
+    86,
+    72,
+    64
+   ]
+  ],
+  "second-plan--cloture-gauche": [
+   "ensemble",
+   [
+    0,
+    122,
+    168,
+    56
+   ]
+  ],
+  "second-plan--cloture-droite": [
+   "ensemble",
+   [
+    850,
+    122,
+    174,
+    56
+   ]
+  ],
+  "second-plan--decor-vu-de-biais": [
+   "angle",
+   [
+    0,
+    0,
+    370,
+    252
+   ]
+  ],
+  "contour--bord-avant-et-cascades": [
+   "ensemble",
+   [
+    130,
+    462,
+    770,
+    140
+   ]
+  ],
+  "contour--rail-et-arbres-de-biais": [
+   "angle",
+   [
+    690,
+    330,
+    334,
+    272
+   ]
+  ],
+  "premier-plan--pilier-gauche": [
+   "ensemble",
+   [
+    298,
+    460,
+    104,
+    142
+   ]
+  ],
+  "premier-plan--pilier-central": [
+   "ensemble",
+   [
+    443,
+    446,
+    152,
+    156
+   ]
+  ],
+  "premier-plan--pilier-droit": [
+   "ensemble",
+   [
+    627,
+    460,
+    124,
+    142
+   ]
+  ],
+  "premier-plan--buissons-gauche": [
+   "ensemble",
+   [
+    0,
+    434,
+    166,
+    168
+   ]
+  ],
+  "premier-plan--buissons-droite": [
+   "ensemble",
+   [
+    864,
+    418,
+    160,
+    184
+   ]
+  ]
+ },
+ "2-brakmar": {
+  "fond--mur-arriere-gauche": [
+   "ensemble",
+   [
+    0,
+    0,
+    392,
+    112
+   ]
+  ],
+  "fond--lave-gauche": [
+   "ensemble",
+   [
+    0,
+    85,
+    140,
+    350
+   ]
+  ],
+  "fond--lave-droite": [
+   "ensemble",
+   [
+    925,
+    180,
+    99,
+    300
+   ]
+  ],
+  "second-plan--porte-et-grille": [
+   "ensemble",
+   [
+    385,
+    0,
+    240,
+    152
+   ]
+  ],
+  "second-plan--cuve-rouge": [
+   "ensemble",
+   [
+    228,
+    0,
+    100,
+    54
+   ]
+  ],
+  "second-plan--pics-gauche": [
+   "ensemble",
+   [
+    0,
+    60,
+    290,
+    345
+   ]
+  ],
+  "second-plan--pics-droite": [
+   "ensemble",
+   [
+    925,
+    165,
+    99,
+    290
+   ]
+  ],
+  "contour--socle-avant": [
+   "ensemble",
+   [
+    8,
+    440,
+    1000,
+    106
+   ]
+  ],
+  "contour--cadre-gauche": [
+   "ensemble",
+   [
+    14,
+    140,
+    160,
+    400
+   ]
+  ],
+  "contour--cadre-droit": [
+   "ensemble",
+   [
+    875,
+    140,
+    135,
+    400
+   ]
+  ],
+  "premier-plan--pics-avant-gauche": [
+   "ensemble",
+   [
+    222,
+    428,
+    166,
+    170
+   ]
+  ],
+  "premier-plan--pic-avant-droit": [
+   "ensemble",
+   [
+    818,
+    378,
+    100,
+    205
+   ]
+  ],
+  "premier-plan--pic-de-pres": [
+   "angle",
+   [
+    395,
+    330,
+    150,
+    390
+   ]
+  ]
+ },
+ "3-kara": {
+  "fond--ciel-et-rayons": [
+   "ensemble",
+   [
+    0,
+    0,
+    620,
+    250
+   ]
+  ],
+  "fond--tour-centrale": [
+   "ensemble",
+   [
+    436,
+    38,
+    150,
+    302
+   ]
+  ],
+  "fond--coupe-de-pierre": [
+   "ensemble",
+   [
+    380,
+    145,
+    92,
+    192
+   ]
+  ],
+  "fond--nuages": [
+   "ensemble",
+   [
+    250,
+    120,
+    630,
+    150
+   ]
+  ],
+  "fond--canyon-gauche": [
+   "ensemble",
+   [
+    0,
+    145,
+    242,
+    200
+   ]
+  ],
+  "fond--canyon-droit": [
+   "ensemble",
+   [
+    676,
+    145,
+    346,
+    205
+   ]
+  ],
+  "fond--ruines-et-arche": [
+   "ensemble",
+   [
+    322,
+    282,
+    88,
+    58
+   ]
+  ],
+  "second-plan--bloc-grave-gauche": [
+   "ensemble",
+   [
+    196,
+    213,
+    116,
+    140
+   ]
+  ],
+  "second-plan--bloc-droit": [
+   "ensemble",
+   [
+    736,
+    308,
+    92,
+    46
+   ]
+  ],
+  "second-plan--colonnes-gauche": [
+   "ensemble",
+   [
+    0,
+    240,
+    100,
+    170
+   ]
+  ],
+  "second-plan--colonnes-droite": [
+   "ensemble",
+   [
+    842,
+    240,
+    180,
+    180
+   ]
+  ],
+  "contour--falaise": [
+   "ensemble",
+   [
+    0,
+    416,
+    1022,
+    183
+   ]
+  ],
+  "contour--dalles-flottantes": [
+   "ensemble",
+   [
+    458,
+    414,
+    160,
+    130
+   ]
+  ],
+  "contour--bord-du-plateau": [
+   "ensemble",
+   [
+    0,
+    345,
+    1022,
+    80
+   ]
+  ]
+ },
+ "6-plage": {
+  "fond--chateau-de-la-princesse": [
+   "officiel",
+   [
+    342,
+    0,
+    226,
+    302
+   ]
+  ],
+  "fond--ciel-et-mer": [
+   "officiel",
+   [
+    0,
+    0,
+    348,
+    170
+   ]
+  ],
+  "fond--mer-et-ecume": [
+   "match-gauche",
+   [
+    176,
+    195,
+    230,
+    440
+   ]
+  ],
+  "second-plan--chateau-de-sable-face": [
+   "officiel",
+   [
+    236,
+    162,
+    204,
+    172
+   ]
+  ],
+  "second-plan--chateau-de-sable-cote": [
+   "officiel",
+   [
+    1045,
+    10,
+    235,
+    148
+   ]
+  ],
+  "second-plan--porte-du-chateau": [
+   "match-centre",
+   [
+    470,
+    100,
+    255,
+    110
+   ]
+  ],
+  "second-plan--arbre-coeur-gauche": [
+   "officiel",
+   [
+    0,
+    135,
+    112,
+    208
+   ]
+  ],
+  "second-plan--arbre-coeur-centre": [
+   "officiel",
+   [
+    462,
+    220,
+    86,
+    110
+   ]
+  ],
+  "second-plan--palmier-gauche": [
+   "officiel",
+   [
+    86,
+    185,
+    146,
+    156
+   ]
+  ],
+  "second-plan--palmier-droit": [
+   "officiel",
+   [
+    632,
+    203,
+    118,
+    124
+   ]
+  ],
+  "second-plan--palmier-vert": [
+   "officiel",
+   [
+    748,
+    195,
+    99,
+    122
+   ]
+  ],
+  "second-plan--parasols": [
+   "officiel",
+   [
+    706,
+    288,
+    142,
+    60
+   ]
+  ],
+  "second-plan--parasol-de-dessus": [
+   "match-gauche",
+   [
+    472,
+    262,
+    100,
+    88
+   ]
+  ],
+  "second-plan--coin-arriere": [
+   "match-angle",
+   [
+    178,
+    100,
+    320,
+    190
+   ]
+  ],
+  "contour--creneaux": [
+   "officiel",
+   [
+    276,
+    340,
+    460,
+    56
+   ]
+  ],
+  "contour--flanc-de-sable": [
+   "officiel",
+   [
+    0,
+    372,
+    848,
+    150
+   ]
+  ],
+  "contour--flanc-de-cote": [
+   "officiel",
+   [
+    850,
+    172,
+    430,
+    112
+   ]
+  ],
+  "premier-plan--palmier-avant": [
+   "match-gauche",
+   [
+    385,
+    405,
+    292,
+    232
+   ]
+  ],
+  "ensemble--vue-de-haut": [
+   "officiel",
+   [
+    849,
+    288,
+    415,
+    283
+   ]
+  ]
+ }
+}

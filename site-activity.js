@@ -38,8 +38,11 @@
   };
 
   const sections = [...document.querySelectorAll("main > section")];
+  // Same list as SITE_SECTIONS in backend/tracking.py: the server refuses the
+  // whole batch when it holds a name it does not know.
+  const known = new Set(["telecharger", "le-jeu", "le-chantier", "vestiaires", "benevoles"]);
   const sectionName = (section) => {
-    if (section.id) return section.id;
+    if (section.id) return known.has(section.id) ? section.id : "";
     if (section.classList.contains("hero")) return "hero";
     if (section.classList.contains("manifesto-section")) return "manifesto";
     if (section.classList.contains("final-cta")) return "final-cta";

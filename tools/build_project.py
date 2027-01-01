@@ -69,6 +69,9 @@ def build(args):
         run([python, 'patches/rebuild.py', '--ffdec', ffdec], 'Build game client', env)
     else:
         print('Reusing compiled game client.', flush=True)
+        # The client reads these files at run time: a new stadium model or setting needs no compilation.
+        from tools.game_config import apply_resources, load_config
+        apply_resources(ROOT/'resources', load_config())
     source = ROOT/'backend/engine_base.json'
     target = ROOT/'backend/build/engine_base.json'
     if not target.is_file() or target.read_bytes() != source.read_bytes():

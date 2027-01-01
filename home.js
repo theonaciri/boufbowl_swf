@@ -81,6 +81,11 @@ import { assetUrl } from "./tools/website/asset-url.js";
         const inView = visiblePuppets.has(video) && !document.hidden;
         if (!inView || paused) {
           video.pause();
+          // Paused is not empty: show the first frame, also with reduced motion.
+          if (inView && !video.hasAttribute("src")) {
+            video.preload = "auto";
+            video.src = `${assetUrl(video.dataset.puppetSrc)}#t=0.01`;
+          }
           // Cancel offscreen downloads; the cached loop is reused on return.
           if (!inView && video.hasAttribute("src")) {
             video.removeAttribute("src");
@@ -101,6 +106,18 @@ import { assetUrl } from "./tools/website/asset-url.js";
       syncPuppets();
     }, { threshold: 0.01 });
     puppetVideos.forEach((video) => puppetObserver.observe(video));
+    const puppetFilter = $("puppet-filter");
+    if (puppetFilter) {
+      const filters = [...puppetFilter.querySelectorAll("[data-puppet-filter]")];
+      const cards = [...document.querySelectorAll("#puppet-roster .puppet-card")];
+      puppetFilter.hidden = false;
+      for (const button of filters) button.addEventListener("click", () => {
+        const wanted = button.dataset.puppetFilter;
+        for (const other of filters) other.setAttribute("aria-pressed", String(other === button));
+        for (const card of cards) card.hidden = !(wanted === "all" || card.dataset.puppetGroup === wanted
+          || (wanted === "original" && card.hasAttribute("data-puppet-original")));
+      });
+    }
     puppetToggle.addEventListener("click", () => {
       puppetsPaused = !puppetsPaused;
       syncPuppets();
