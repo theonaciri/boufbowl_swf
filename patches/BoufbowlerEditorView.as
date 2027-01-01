@@ -34,6 +34,7 @@ package com.ankamagames.boufbowl.client.premiumservice.boufbowlercustomisation.v
    import com.ankamagames.xgaming.utils.collections.Collections;
    import com.ankamagames.xgaming.utils.event.IndexEvent;
    import com.ankamagames.xgaming.utils.i18n.ITranslator;
+   import com.netease.protobuf.Int64;
    import flash.events.Event;
    import flash.events.FocusEvent;
    import flash.events.MouseEvent;
@@ -74,11 +75,17 @@ package com.ankamagames.boufbowl.client.premiumservice.boufbowlercustomisation.v
       
       private var _paletteLineBuilder:PaletteLineFactory;
       
+      private var _teamClub:ClubModel;
+      
+      private var _teamBoufbowlerId:Int64;
+      
+      private var _teamPressed:Boolean;
+      
       public function BoufbowlerEditorView(param1:BoufbowlerEditorSpriteHolderView, param2:ClassSelectorUI, param3:IColorScheme, param4:ITranslator, param5:IllustrationViewFactory, param6:RulesConstants, param7:BoufbowlerTooltipBuilder, param8:PaletteLineFactory)
       {
          super();
          this._boufbowlerIllustration = param5.getBoufbowlerIllustration(BoufbowlerPosingType.DEFAULT);
-         this._clubIllustration = param5.getClubIllustration();
+         this._clubIllustration = param5.getClubIllustration(true);
          this._boufbowlerSpriteHolder = param1;
          this._classSelector = param2;
          this._colorScheme = param3;
@@ -91,12 +98,24 @@ package com.ankamagames.boufbowl.client.premiumservice.boufbowlercustomisation.v
          this.initTexts();
       }
       
+      internal function get clubIllustration() : ClubIllustrationView
+      {
+         return this._clubIllustration;
+      }
+      
+      internal function commitName(currentName:String) : void
+      {
+         if(boufbowlerName.text != currentName)
+         {
+            this.boufbowlerNameFocusOutHandler(null);
+         }
+      }
+      
       internal function updateName(param1:IClubBoufbowlerModel, param2:ClubModel) : void
       {
          boufbowlerName.text = param1.name;
          this._boufbowlerIllustration.update(param1);
-         this._clubIllustration.update(param2.boufbowlers.toArray());
-         this._clubIllustration.highlightBoufbowler(param1.id);
+         this.updateTeam(param2,param1.id);
       }
       
       internal function updateAttributes(param1:IClubBoufbowlerModel, param2:ClubModel) : void
@@ -108,8 +127,7 @@ package com.ankamagames.boufbowl.client.premiumservice.boufbowlercustomisation.v
          this.updateRolesCount(param2.getBoufbowlerCountByRole());
          this.updateGauges(param1);
          this._boufbowlerIllustration.update(param1);
-         this._clubIllustration.update(param2.boufbowlers.toArray());
-         this._clubIllustration.highlightBoufbowler(param1.id);
+         this.updateTeam(param2,param1.id);
          this._boufbowlerSpriteHolder.updateBoufbowler(param1);
       }
       
@@ -119,8 +137,7 @@ package com.ankamagames.boufbowl.client.premiumservice.boufbowlercustomisation.v
          skinColorGrid.selectColorId(0,param2);
          eyesColorGrid.selectColorId(0,param3);
          this._boufbowlerIllustration.update(param4);
-         this._clubIllustration.update(param5.boufbowlers.toArray());
-         this._clubIllustration.highlightBoufbowler(param4.id);
+         this.updateTeam(param5,param4.id);
          this._boufbowlerSpriteHolder.updateBoufbowler(param4);
       }
       
@@ -182,6 +199,39 @@ package com.ankamagames.boufbowl.client.premiumservice.boufbowlercustomisation.v
          this._classSelector.setSelectedClass(param5);
       }
       
+      // One change sends several notifications, and leaving the name field sends one
+      // in the middle of a click. Draw the team once, and never while it is pressed:
+      // replacing the player under the pointer would lose the click.
+      private function updateTeam(club:ClubModel, boufbowlerId:Int64) : void
+      {
+         this._teamClub = club;
+         this._teamBoufbowlerId = boufbowlerId;
+         addEventListener(Event.ENTER_FRAME,this.drawTeam);
+      }
+      
+      private function drawTeam(param1:Event) : void
+      {
+         if(this._teamPressed)
+         {
+            return;
+         }
+         removeEventListener(Event.ENTER_FRAME,this.drawTeam);
+         this._clubIllustration.update(this._teamClub.boufbowlers.toArray());
+         this._clubIllustration.highlightBoufbowler(this._teamBoufbowlerId);
+      }
+      
+      private function teamPressedHandler(param1:MouseEvent) : void
+      {
+         this._teamPressed = true;
+         stage.addEventListener(MouseEvent.MOUSE_UP,this.teamReleasedHandler);
+      }
+      
+      private function teamReleasedHandler(param1:MouseEvent) : void
+      {
+         this._teamPressed = false;
+         param1.currentTarget.removeEventListener(MouseEvent.MOUSE_UP,this.teamReleasedHandler);
+      }
+      
       private function initClassSelectorRolesTooltips(param1:int) : void
       {
          this._classSelector.setRoleTooltip(param1,this._translator.getEnumTranslation(LangConstants.ROLES_DESC,param1));
@@ -229,6 +279,7 @@ package com.ankamagames.boufbowl.client.premiumservice.boufbowlercustomisation.v
          boufbowlerHolder.addChild(this._boufbowlerIllustration);
          this._clubIllustration.scaleX = this._clubIllustration.scaleY = 0.44;
          teamCutsceneHolder.addChild(this._clubIllustration);
+         teamCutsceneHolder.addEventListener(MouseEvent.MOUSE_DOWN,this.teamPressedHandler);
          this._boufbowlerSpriteHolder.scaleX = this._boufbowlerSpriteHolder.scaleY = 1.8;
          inGameHolder.addChild(this._boufbowlerSpriteHolder);
          this.initClassSelector();

@@ -15,7 +15,7 @@ from tools.player_server import player_server
 from tools.release_version import release, record_artifact
 from tools.update_launcher import build_updaters
 from tools.player_branding import build_icons
-from tools.player_assets import website_stadium_preview
+from tools.player_assets import packaged_asset
 from tools.build_tools import BuildError, ffdec_jar, java_binary
 import zipfile
 
@@ -139,12 +139,13 @@ def build(root, server_url=None, ffdec=None, java=None, makensis=None, platforms
     icons = build_icons(root, root/'.local/player-icons')
     player = (root / 'bin/flashplayer_32_sa.exe').read_bytes()
     bundled_files = []
+    packaged = packaged_asset(root)
     for folder in ('assets', 'resources'):
         base = root / folder
         if not base.is_dir():
             raise FileNotFoundError(f'Required game files folder is missing: {base}')
         for path in sorted(base.rglob('*')):
-            if (path.is_file() and not website_stadium_preview(path)
+            if (path.is_file() and packaged(path)
                     and not (folder == 'assets' and path.is_relative_to(base / 'site'))):
                 bundled_files.append((f'Boufbowl/{path.relative_to(root).as_posix()}', path))
     bundled_files.append(('Boufbowl/icon.png', icons/'icon-256.png'))

@@ -99,7 +99,6 @@ package com.ankamagames.boufbowl.client.matchmaking.view
          premiumServicesList.setTeamCreationCredits(param1.getCustomisationCredits(CustomisationType.FULL_TEAM),this._translator.getText(LangConstants.PREMIUMSERVICE_CREDIT_COUNT_TOOLTIP,param1.getCustomisationCredits(CustomisationType.FULL_TEAM),this._translator.getEnumTranslation(LangConstants.WELCOMEPANEL_PREMIUMSERVICE_CUSTOMISATION_ENUM,CustomisationType.FULL_TEAM)));
          premiumServicesList.setTeamLookCutomisationCredits(param1.getCustomisationCredits(CustomisationType.CLUB_APPEARANCE),this._translator.getText(LangConstants.PREMIUMSERVICE_CREDIT_COUNT_TOOLTIP,param1.getCustomisationCredits(CustomisationType.CLUB_APPEARANCE),this._translator.getEnumTranslation(LangConstants.WELCOMEPANEL_PREMIUMSERVICE_CUSTOMISATION_ENUM,CustomisationType.CLUB_APPEARANCE)));
          premiumServicesList.setTeamCompositionCredits(param1.getCustomisationCredits(CustomisationType.BOUFBOWLER_ATTRIBUTES),this._translator.getText(LangConstants.PREMIUMSERVICE_CREDIT_COUNT_TOOLTIP,param1.getCustomisationCredits(CustomisationType.BOUFBOWLER_ATTRIBUTES),this._translator.getEnumTranslation(LangConstants.WELCOMEPANEL_PREMIUMSERVICE_CUSTOMISATION_ENUM,CustomisationType.BOUFBOWLER_ATTRIBUTES)));
-         premiumServicesList.setBoufbowlerCustomisationCredits(param1.getCustomisationCredits(CustomisationType.BOUFBOWLER_APPEARANCE),this._translator.getText(LangConstants.PREMIUMSERVICE_CREDIT_COUNT_TOOLTIP,param1.getCustomisationCredits(CustomisationType.BOUFBOWLER_APPEARANCE),this._translator.getEnumTranslation(LangConstants.WELCOMEPANEL_PREMIUMSERVICE_CUSTOMISATION_ENUM,CustomisationType.BOUFBOWLER_APPEARANCE)));
       }
       
       private function init() : void
@@ -127,10 +126,9 @@ package com.ankamagames.boufbowl.client.matchmaking.view
          while(_loc1_ < 10)
          {
             _loc2_ = premiumServicesList.boufbowlersList.getLine(_loc1_);
-            _loc2_.appearanceCustomisationButton.setTooltip(this._translator.getEnumTranslation(LangConstants.WELCOMEPANEL_PREMIUMSERVICE_CUSTOMISATION_DETAILS_ENUM,4));
             _loc2_.attributesCustomisationButton.setTooltip(this._translator.getEnumTranslation(LangConstants.WELCOMEPANEL_PREMIUMSERVICE_CUSTOMISATION_DETAILS_ENUM,3));
-            _loc2_.appearanceCustomisationButton.visible = this._config.premiumServiceEnabled;
-            _loc2_.appearanceCustomisationButton.addEventListener(MouseEvent.CLICK,this.appearanceCustomisationButtonClickHandler);
+            // The other button opens the same editor with every choice, looks included.
+            _loc2_.appearanceCustomisationButton.visible = false;
             _loc2_.attributesCustomisationButton.visible = this._config.premiumServiceEnabled;
             _loc2_.attributesCustomisationButton.addEventListener(MouseEvent.CLICK,this.attributesCustomisationButtonClickHandler);
             _loc1_++;
@@ -184,17 +182,6 @@ package com.ankamagames.boufbowl.client.matchmaking.view
             _loc4_ = premiumServicesList.boufbowlersList.getLine(_loc1_++);
             _loc4_.update(_loc3_.id,_loc3_.name,_loc3_.skinId);
          }
-      }
-      
-      private function appearanceCustomisationButtonClickHandler(param1:MouseEvent) : void
-      {
-         var _loc2_:BoufbowlerLine = BoufbowlerLine(DisplayObject(param1.currentTarget).parent);
-         if(_loc2_.id == null)
-         {
-            return;
-         }
-         dispatchEvent(new CustomisationSessionRequestEvent(CUSTOMISATION_CLICKED,CustomisationType.BOUFBOWLER_APPEARANCE,_loc2_.id));
-         dispatchEvent(new InterfaceSoundEvent(InterfaceSoundEvents.WELCOMEPANEL_CUSTOMIZEBOUFBOWLERBUTTON_CLICKED));
       }
       
       private function attributesCustomisationButtonClickHandler(param1:MouseEvent) : void

@@ -80,6 +80,16 @@ async function preloadRuntime(html, root) {
   return html.replace("</head>", `  ${link}\n</head>`);
 }
 
+// Stadium files that the game never opens; same rule as tools/player_assets.py.
+export async function unusedStadiumSources(root) {
+  const manifest = path.join(root, "resources/stadium_art.json");
+  if (!await exists(manifest)) return [];
+  const { textures, stadiums, generated_models: rebuilt = {} } = JSON.parse(await fs.readFile(manifest, "utf8"));
+  const drawn = new Set(Object.entries(stadiums).filter(([stadium]) => !(stadium in rebuilt)).map(([, theme]) => theme));
+  return Object.entries(textures).flatMap(([theme, texture]) =>
+    drawn.has(theme) ? [texture.path] : [`assets/models/stadiums/theme_${theme}/`, texture.path]);
+}
+
 export async function buildSite({ root = ROOT, output = path.join(root, ".local/website/dist"), check = false } = {}) {
   root = await fs.realpath(path.resolve(root));
   output = await canonicalPath(path.resolve(output));
@@ -121,9 +131,11 @@ export async function buildSite({ root = ROOT, output = path.join(root, ".local/
     files.set(name, { bytes: Buffer.byteLength(bytes), sha256: digest(bytes) });
   };
   try {
+    const unused = await unusedStadiumSources(root);
     for (const folder of ["assets", "resources", "vendor"]) {
       for (const relative of await walk(path.join(root, folder))) {
         const name = `${folder}/${relative}`;
+        if (unused.some((old) => old.endsWith("/") ? name.startsWith(old) : name === old)) continue;
         await record(name, await fs.readFile(path.join(root, name)));
       }
     }

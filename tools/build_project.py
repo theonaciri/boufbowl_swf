@@ -95,7 +95,7 @@ def build(args):
               'assets/artworks/*.swf', 'assets/sprites/**/*', 'vendor/ruffle/*']
     stages = {
         'images': (['tools/convert_site_avif.py', 'tools/media_fingerprints.py', 'tools/build_parallel.py', 'resources/stadium_art.json',
-                    'assets/site/logo.webp', 'assets/textures/stadiums/*.png'],
+                    'assets/site/logo.webp', 'assets/textures/stadiums/*.png', 'assets/textures/stadiums/*.jpg'],
                    ['assets/textures/stadiums/*.avif', 'assets/site/logo.avif']),
         'tutorial': (['tools/build_site_videos.py', 'tools/build_parallel.py', 'assets/videos/tutorial-intro.flv',
                       'assets/videos/layout_tuto_01.flv'],

@@ -6,6 +6,7 @@ import unittest
 import zipfile
 import shlex
 import json
+from tools.player_assets import ignore_unpackaged_assets, packaged_asset
 from tools.player_server import player_server
 from tools.build_player_downloads import build as original_build
 from unittest.mock import patch
@@ -27,6 +28,31 @@ def fake_executable(archive, *args):
     output = archive.with_suffix('.exe')
     output.write_bytes(b'executable')
     return output
+
+
+class PackagedAssetsTests(unittest.TestCase):
+    def test_stadium_files_the_game_never_opens_stay_out_of_the_packages(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root/'resources').mkdir()
+            (root/'resources/stadium_art.json').write_text(json.dumps({
+                'textures': {theme: {'path': f'assets/textures/stadiums/{theme}.png'} for theme in ('grass', 'sand')},
+                'stadiums': {'FARMSTEAD': 'grass', 'BEACH': 'sand'},
+                'generated_models': {'BEACH': 'fan_plage/model.dae'}}))
+            packaged = packaged_asset(root)
+            models, textures = root/'assets/models/stadiums', root/'assets/textures/stadiums'
+            for path in (models/'theme_grass/model.dae', models/'fan_plage/model.dae',
+                         models/'006_prairies/model.dae', root/'resources/lang.json'):
+                self.assertTrue(packaged(path), path)
+            for path in (models/'theme_sand', models/'theme_sand/images/sand.png', textures/'sand.png', textures/'grass.png', textures/'grass.avif'):
+                self.assertFalse(packaged(path), path)
+            self.assertEqual(ignore_unpackaged_assets(root)(str(models), ['theme_grass', 'theme_sand', 'fan_plage']), ['theme_sand'])
+
+    def test_every_stadium_of_the_game_is_packaged(self):
+        root = Path(__file__).resolve().parent.parent
+        packaged = packaged_asset(root)
+        for name, stadium in json.loads((root/'resources/stadiums.json').read_text())['stadiums'].items():
+            self.assertTrue(packaged(root/'assets/models/stadiums'/stadium['path']), name)
 
 
 class PlayerDownloadsTests(unittest.TestCase):

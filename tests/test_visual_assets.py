@@ -1,10 +1,12 @@
 import json
 from pathlib import Path
+import shutil
+import tempfile
 import unittest
 from unittest.mock import patch
 import xml.etree.ElementTree as ET
 from tools.game_config import ROOT, load_config, startup_source
-from tools.visual_assets import NS, palettes, palette_translations, palette_item_source
+from tools.visual_assets import NS, palettes, palette_translations, palette_item_source, picture_size, prepare_stadiums
 
 
 class VisualAssetTests(unittest.TestCase):
@@ -153,6 +155,18 @@ class VisualAssetTests(unittest.TestCase):
                 coordinates=list(map(float,uv.text.split()))
                 self.assertTrue(all(0<=v<=1 for v in coordinates))
         self.assertEqual(len(distinct),9)
+
+    def test_a_package_keeps_the_finished_stadium_without_its_drawing(self):
+        art=json.loads((ROOT/'resources/stadium_art.json').read_text())
+        drawing=ROOT/art['textures']['grass']['path']
+        self.assertEqual(picture_size(drawing.read_bytes()),(1075,650))
+        with tempfile.TemporaryDirectory() as directory:
+            package=Path(directory)
+            for name in ('resources','assets/models/stadiums/theme_grass'): (package/name).mkdir(parents=True)
+            shutil.copy2(ROOT/'resources/stadium_art.json',package/'resources')
+            model=package/'assets/models/stadiums/theme_grass/model.dae';model.write_text('ready')
+            self.assertEqual(prepare_stadiums(package)['FARMSTEAD'],'theme_grass/model.dae')
+            self.assertEqual(model.read_text(),'ready')
 
     def test_rebuilt_stadiums_follow_what_the_engine_can_draw(self):
         art=json.loads((ROOT/'resources/stadium_art.json').read_text())

@@ -110,7 +110,7 @@
 <image id="metal-image"><init_from>./images/metal.jpg</init_from></image>
 <image id="cuve-image"><init_from>./images/cuve.png</init_from></image>
 <image id="bordure-image"><init_from>./images/bordure.jpg</init_from></image>
-<image id="terrain_jpg"><init_from>./images/aire-de-jeu.png</init_from></image>
+<image id="terrain_jpg"><init_from>./images/aire-de-jeu.jpg</init_from></image>
 <image id="tranche-image"><init_from>./images/tranche.jpg</init_from></image>
 <image id="tranche-gauche-image"><init_from>./images/tranche-gauche.jpg</init_from></image>
 <image id="tranche-droite-image"><init_from>./images/tranche-droite.jpg</init_from></image>

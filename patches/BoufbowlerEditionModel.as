@@ -96,6 +96,8 @@ package com.ankamagames.boufbowl.client.premiumservice.boufbowlercustomisation.m
       
       private var _boufbowlerBySkinId:IMap;
       
+      private var _initialChoices:String;
+      
       public function BoufbowlerEditionModel(param1:IArrayList, param2:RulesConstants, param3:ClubBoufbowlerFactory, param4:ITranslator)
       {
          super();
@@ -141,8 +143,18 @@ package com.ankamagames.boufbowl.client.premiumservice.boufbowlercustomisation.m
       
       public function set availablePalettes(param1:ILinkedMap) : void
       {
+         var untouched:Boolean = !this.modified;
          this._availablePalettes = param1;
          this.updateApplicablePalettes();
+         if(untouched)
+         {
+            this._initialChoices = this.choices();
+         }
+      }
+      
+      public function get modified() : Boolean
+      {
+         return this._initialChoices != this.choices();
       }
       
       public function get boufbowlerBySkinId() : IMap
@@ -261,6 +273,33 @@ package com.ankamagames.boufbowl.client.premiumservice.boufbowlercustomisation.m
          this.updated(ANIMATION_UPDATED);
       }
       
+      // Players edited since this club was opened. The one on screen is a pending choice.
+      public function editedBoufbowlers(openedClub:ClubModel, withCurrent:Boolean) : Array
+      {
+         var boufbowler:IClubBoufbowlerModel = null;
+         var edited:Array = [];
+         var players:IIterator = this._customizedClub.boufbowlers.getIterator();
+         while(players.hasNext())
+         {
+            boufbowler = players.getNext();
+            if(boufbowler.id.equals(this._boufbowlerId) ? withCurrent && this.modified : boufbowler != openedClub.getBoufbowler(boufbowler.id))
+            {
+               edited.push(boufbowler);
+            }
+         }
+         return edited;
+      }
+      
+      // Edit a teammate and keep what was changed on the players edited before.
+      public function selectBoufbowler(boufbowlerId:Int64) : void
+      {
+         var club:ClubModel = this.modified ? this._customizedClub : this._club;
+         this._currentPalette = null;
+         this._currentUniqueNameAutoFilled = false;
+         this.setup(this._customisationType,club,boufbowlerId);
+         this.updated(BOUFBOWLERS_LIST_CHANGED);
+      }
+      
       public function setup(param1:int, param2:ClubModel, param3:Int64) : void
       {
          this._customisationType = param1;
@@ -284,6 +323,7 @@ package com.ankamagames.boufbowl.client.premiumservice.boufbowlercustomisation.m
          this._currentEyeColor = _loc4_.eyeColor;
          this.updateBoufbowler();
          this.updateApplicablePalettes();
+         this._initialChoices = this.choices();
          this.updated(NAME_UPDATED);
          this.updated(ATTRIBUTES_UPDATED);
          this.updated(COLORS_UPDATED);
@@ -295,6 +335,11 @@ package com.ankamagames.boufbowl.client.premiumservice.boufbowlercustomisation.m
          this._currentBoufbowlerClass = BoufbowlerClass.IOP;
          this._currentUniqueCharacter = 0;
          this._currentAnimationIndex = 0;
+      }
+      
+      private function choices() : String
+      {
+         return [this._currentBoufbowlerClass,this._currentGender,this._currentUniqueCharacter,this._currentPalette == null ? 0 : this._currentPalette.id,this._currentHairColorId,this._currentSkinColorId,this._currentEyeColorId,this._currentName].join("|");
       }
       
       private function emptyPalette() : BoufbowlerPaletteItem

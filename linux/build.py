@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from tools.game_config import apply_resources, load_config
-from tools.player_assets import ignore_website_stadium_previews
+from tools.player_assets import ignore_unpackaged_assets
 from tools.player_branding import build_icons
 from backend.server import STATIC_PAGES
 
@@ -41,11 +41,12 @@ def main():
         shutil.copy2(root / "backend/engine_base.json", root / "backend/build/engine_base.json")
     if not (root / "backend/build/engine.js").is_file() or not (root / "backend/build/engine_base.json").is_file():
         parser.error("Compiled worker missing: update the checkout, or use --rebuild-worker with sibling server source available")
+    unpackaged = ignore_unpackaged_assets(root)
     for name in ("bin", "assets", "resources", "tools", "protocol", "backend", "docs"):
         shutil.copytree(root / name, bundle / name,
                         ignore=lambda directory, names: (
                             set(shutil.ignore_patterns(".tutorial-build-*", "__pycache__")(directory, names))
-                            | set(ignore_website_stadium_previews(directory, names))
+                            | set(unpackaged(directory, names))
                         ))
     apply_resources(bundle / "resources", config)
     (bundle / "backend/runtime").mkdir(exist_ok=True)

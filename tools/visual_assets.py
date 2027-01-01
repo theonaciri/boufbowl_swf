@@ -124,6 +124,21 @@ def palette_translations(text):
     return text[:start]+json.dumps(value,ensure_ascii=False,indent=4)+text[start+length:]
 
 
+def picture_size(data):
+    """Width and height of a PNG or JPEG file."""
+    if data[:8]==b'\x89PNG\r\n\x1a\n':
+        return struct.unpack('>II',data[16:24])
+    if data[:2]==b'\xff\xd8':
+        at=2
+        while at+9<=len(data) and data[at]==0xff:
+            # Frame headers are C0 to CF, except the C4, C8 and CC tables.
+            if 0xc0<=data[at+1]<=0xcf and data[at+1] not in (0xc4,0xc8,0xcc):
+                height,width=struct.unpack('>HH',data[at+5:at+9])
+                return width,height
+            at+=2+struct.unpack('>H',data[at+2:at+4])[0]
+    raise ValueError('Stadium textures must be PNG or JPEG')
+
+
 def prepare_stadiums(root):
     root=Path(root)
     manifest=json.loads((root/'resources/stadium_art.json').read_text())
@@ -137,13 +152,14 @@ def prepare_stadiums(root):
             paths[stadium]=manifest['generated_models'][stadium];continue
         art=manifest['textures'][theme]
         texture=root/art['path']
-        data=texture.read_bytes()
-        if data[:8]!=b'\x89PNG\r\n\x1a\n': raise ValueError('Stadium textures must be PNG')
-        width,height=struct.unpack('>II',data[16:24])
+        path=root/f'assets/models/stadiums/theme_{theme}/model.dae'
+        if not texture.is_file() and path.is_file():
+            # Packages only hold the finished model, which has its own copy of the drawing.
+            paths[stadium]=path.relative_to(root/'assets/models/stadiums').as_posix();continue
+        width,height=picture_size(texture.read_bytes())
         x,y,w,h=art['region']
         if min(x,y)<0 or min(w,h)<=0 or x+w>width or y+h>height:
             raise ValueError('Stadium atlas region is outside the texture')
-        path=root/f'assets/models/stadiums/theme_{theme}/model.dae'
         document=ET.parse(template)
         for image in document.findall('.//c:library_images/c:image',NS):
             init=image.find('c:init_from',NS)
@@ -155,6 +171,10 @@ def prepare_stadiums(root):
             image_path.parent.mkdir(parents=True,exist_ok=True)
             shutil.copy2(target,image_path)
             init.text='images/'+target.name
+        # Drop the pictures of an earlier version of this generated model.
+        used={image.find('c:init_from',NS).text.split('/')[-1] for image in document.findall('.//c:library_images/c:image',NS)}
+        for image_path in (path.parent/'images').iterdir():
+            if image_path.name not in used: image_path.unlink()
         # Away3D appends UV sources into a single table without rebasing face
         # indices. Modify only indices exclusively used by the ground triangles.
         mesh=document.find('.//c:geometry[@id="geom-colline"]/c:mesh',NS)

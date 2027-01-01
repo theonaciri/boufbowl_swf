@@ -2,7 +2,7 @@
   "template": "assets/models/stadiums/006_prairies/model.dae",
   "textures": {
     "grass": {
-      "path": "assets/textures/stadiums/grass.png",
+      "path": "assets/textures/stadiums/grass.jpg",
       "web_path": "assets/textures/stadiums/grass.avif",
       "region": [
         30,
@@ -10,11 +10,11 @@
         838,
         424
       ],
-      "source": "../boufbowl/assets/courts/1632.webp",
-      "sha256": "3e7a900ef2eeb62e882c64c65f994ceaf754a657d466b52f4ebf97d74e946237"
+      "source": "boufbowl-client-1.9.6.swf/1632.jpg",
+      "sha256": "ae17162bc7274671a475a99ab294d53a4740895e997417aa11263159a1a0cdb8"
     },
     "brakmar": {
-      "path": "assets/textures/stadiums/brakmar.png",
+      "path": "assets/textures/stadiums/brakmar.jpg",
       "web_path": "assets/textures/stadiums/brakmar.avif",
       "region": [
         0,
@@ -22,8 +22,8 @@
         914,
         425
       ],
-      "source": "../boufbowl/assets/courts/1634.webp",
-      "sha256": "5ee61041d7d67629c48ad321bce3701d937af6b63ad30d74f87a7f73fd80744b"
+      "source": "boufbowl-client-1.9.6.swf/1634.jpg",
+      "sha256": "e9d780b8a79e8bfbbf65a85e9dc488251251654c67bc15204fdcca6ff7fdd114"
     },
     "sand": {
       "path": "assets/textures/stadiums/sand.png",

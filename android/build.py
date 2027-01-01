@@ -20,12 +20,11 @@ from tools.game_config import DEFAULT_CONFIG, apply_resources, flashvars_source,
 from tools.visual_assets import palette_item_source
 from tools.package_cache import Inputs, Receipt, digest, copy_changed, sync_tree, runtime_identity
 from tools.release_version import release, android_descriptor, record_artifact
-from tools.player_assets import website_stadium_preview
+from tools.player_assets import packaged_asset
 from tools.player_server import player_server
 from tools.android_signing import signing_credentials
 from tools.player_branding import build_icons
 from tools.release_version import release, android_descriptor, record_artifact
-from tools.player_assets import ignore_website_stadium_previews
 
 
 def run(command, *, env=None, timeout=600):
@@ -108,9 +107,10 @@ def build_locked(args, parser):
     output = build/('Boufbowl Fan'+suffix+'.apk')
     inputs = Inputs()
     asset_root = root/'assets'
+    packaged = packaged_asset(root)
     game_assets = {path.relative_to(root).as_posix(): inputs.file(path)
                    for path in sorted(asset_root.rglob('*')) if path.is_file()
-                   and not path.is_relative_to(asset_root/'site') and not website_stadium_preview(path)}
+                   and not path.is_relative_to(asset_root/'site') and packaged(path)}
     tools = ['game_config', 'visual_assets', 'mock_codegen', 'server_codegen',
              'stadium_celebrations', 'power_descriptions', 'tournament_text',
              'player_assets', 'player_branding', 'package_cache']
@@ -150,7 +150,7 @@ def build_locked(args, parser):
     preserve = [source.relative_to(asset_root).with_suffix('.mp4') for source in video_sources]
     asset_stats = sync_tree(asset_root, stage/'assets',
                            include=lambda p: not p.is_relative_to(asset_root/'site')
-                           and not website_stadium_preview(p) and p not in video_sources,
+                           and packaged(p) and p not in video_sources,
                            preserve=preserve)
     resource_stats = sync_tree(root/'resources', stage/'resources')
     print(f'Android staging: assets {asset_stats}; resources {resource_stats}', flush=True)

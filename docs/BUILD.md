@@ -147,7 +147,11 @@ Outputs `windows/build/Boufbowl Fan.exe` and
 `linux/build/Boufbowl Fan.run`: one executable download per platform.
 Both embed the local SWF, game assets, resources, and Flash player. Website
 stadium previews (`assets/textures/stadiums/*.avif`) are excluded from desktop
-and Android packaging; the PNG textures remain included for the game.
+and Android packaging. So are the stadium files that the game never opens, which
+the website leaves out too: the drawings of the pitches, because every 3D stadium
+has its own copy and the client SWF holds the ones of the order phase, and the
+`theme_*` models of the stadiums rebuilt in 3D (`generated_models` in
+`resources/stadium_art.json`). They stay in the checkout (`tools/player_assets.py`).
 
 Build prerequisites: Java/FFDec, FFmpeg, and NSIS
 (`sudo apt-get install ffmpeg nsis` on Ubuntu).
