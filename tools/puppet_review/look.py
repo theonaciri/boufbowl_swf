@@ -269,7 +269,11 @@ def bodies(id, scale=6):
     moves, dressed = timelines(), native.names(id)
     items = native.FEMALE if player(id).female else native.MALE
     parts = {name: native.part(shapes) for name, shapes in items.items()}
-    parts |= {name: native.costume(id, name) for name in dressed if name != "aile_3"}
+    parts |= {
+        name: native.costume(id, name)
+        for name in dressed
+        if id != 31 or name != "aile_3"
+    }
     parts["tete_neutre_3"] = measured(id)
     cache, row = {}, []
     for name, frame in POSES:

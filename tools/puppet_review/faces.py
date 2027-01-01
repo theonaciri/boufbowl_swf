@@ -17,6 +17,7 @@ from . import cast
 from . import shapes as sw
 from .angles import HAIR_AT
 from .face_svg import INK, LABEL, LINK, SODI, SVG, paint, read
+from .tint import SHIRT
 
 WORK = cast.ROOT / ".local/retouche"
 SHEETS = cast.HERE / "planches"
@@ -33,7 +34,8 @@ FRONT = ("3", "2", "2b", "f")
 CELLS = [("neutre", v) for v in VIEWS]
 CELLS += [(f"expression{i:02}", v) for v in FRONT for i in range(1, 10)]
 CELLS.append(("triste", "f"))
-CHANNELS = ("", "Cheveux", "Iris", "Peau")
+CHANNELS = ("", "Cheveux", "Iris", "Peau", "Maillot")
+TEAM = "3578cf"  # Shirt of the illustrations.
 
 
 def heads(parts):
@@ -134,6 +136,9 @@ def sheet(actor, info, parts, after=None, *, cells=None, stored=None):
     width = w * cols
     height = 220 + h * len(rows) + (220 if after is None else 0)
     colors = [info[k] for k in ("hair", "eyes", "skin")]
+    drawn = (item for version in versions for items in version.values() for item in items or ())  # fmt: skip
+    if any(not isinstance(item, sw.Layer) and item[1] == SHIRT for item in drawn):
+        colors.append(TEAM)
     palette = [None, *map(bytes.fromhex, colors)]
     root = ET.Element(
         SVG + "svg",

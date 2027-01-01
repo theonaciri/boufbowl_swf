@@ -26,7 +26,7 @@ package com.ankamagames.boufbowl.resolution.display.animation
       
       // Skins found in assets/sprites/skins, original or drawn for this project.
       // The others fall back to the Cra of the same gender.
-      private static const PUPPETS:Array = [11,12,21,22,31,32,41,42,51,52,61,62,71,72,81,82,91,92,101,102,111,112,121,122,131,132,141,501,505,506,509,511,516];
+      private static const PUPPETS:Array = [11,12,21,22,31,32,41,42,51,52,61,62,71,72,81,82,91,92,101,102,111,112,121,122,131,132,141,142,151,152,161,162,501,502,503,504,505,506,507,508,509,510,511,512,513,514,515,516,517,518];
       
       private static const LOOK_PATTERN:RegExp = /\{(.+)\|(.*)\|(.*)\}/i;
       
@@ -268,6 +268,7 @@ package com.ankamagames.boufbowl.resolution.display.animation
       }
       
       // Legends have a complete skin of their own, without the one of their class.
+      // A Zobal who changes mask becomes class 15 or 16.
       private function get puppet() : int
       {
          return this.isUniqueCharacter ? int(this._uniqueCharacter) : this._boufbowlerClass * 10 + this._gender;

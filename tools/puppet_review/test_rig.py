@@ -14,6 +14,7 @@ from shapely.ops import unary_union
 from . import angles, legends, look, originals, rig, wigs
 from .cast import ACTORS
 from .face_svg import path
+from .tint import EYES, Tint
 
 OUTLINES = json.loads(Path(__file__).with_name("originals.json").read_text())
 SEEN = ("2", "2b", "f", "4", "4b", "d")
@@ -90,14 +91,36 @@ class RotatingHead(unittest.TestCase):
                 self.assertTrue(mask.contains(near))
                 self.assertGreater((mask & far).area, 0.97 * far.area)
                 self.assertFalse(far.intersects(near))
-                nose = next(p for p in wigs.zobal_m() if isinstance(p, rig.Lock)).body(view)  # fmt: skip
+                nose = next(p for p in wigs.zobal() if isinstance(p, rig.Lock)).body(view)  # fmt: skip
                 self.assertLess(nose.centroid.x, near.centroid.x)
                 self.assertFalse(nose.covers(near) or nose.covers(far))
 
     def test_mask_of_the_zobal_covers_his_chin(self):
         # Nothing of the head follows the colour of the skin but the eyelids.
         for view in SEEN:
-            self.assertEqual([channel for channel, _ in angles.skin(141, view)], [0], view)  # fmt: skip
+            self.assertEqual([channel for channel, _ in angles.skin(141, view)], [EYES], view)  # fmt: skip
+
+    def test_the_teeth_of_the_psychopath_stay_white(self):
+        # His mask takes the colour chosen for the eyes, like the one of the class.
+        tint = Tint(151)
+        self.assertEqual(tint(wigs.WHITE), (0, "ffffff"))
+        self.assertEqual(tint("ffffff"), (EYES, "808080"))
+        for view in wigs.GRIN:
+            with self.subTest(view=view):
+                teeth = wigs.grin(view)
+                mask = angles.naked(151, view)[0].buffer(0.35)
+                self.assertGreater((mask & teeth.body(view)).area, 0.97 * teeth.body(view).area)  # fmt: skip
+                for x, y, w, h in wigs.HOLES[view]:
+                    self.assertTrue(mask.contains(Point(x, y).buffer(min(w, h))))
+
+    def test_the_rings_of_the_coward_stay_on_his_mask(self):
+        for view, discs in wigs.TARGETS.items():
+            mask = angles.naked(161, view)[0].buffer(0.6)
+            far, near = (Polygon(wigs.oval(*disc)) for disc in discs)
+            with self.subTest(view=view):
+                self.assertFalse(far.intersects(near))
+                for disc in (far, near):
+                    self.assertGreater((mask & disc).area, 0.95 * disc.area)
 
     def test_closed_eyes_show_on_a_black_hood(self):
         light = bytes.fromhex("f4f1ea")

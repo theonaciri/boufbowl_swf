@@ -14,7 +14,7 @@ from shapely.geometry import Polygon
 
 from . import rig
 from . import shapes as sw
-from .tint import HAIR, SKIN
+from .tint import EYES, HAIR, SHIRT, SKIN, Tint
 from .trace import flatten
 
 SHAPES = json.loads(Path(__file__).with_name("native_shapes.json").read_text())
@@ -124,6 +124,9 @@ def greys(items, tint):
 
 
 # Limbs of each costume, in every angle of the body.
+ARMS = ("bras", "avantBras", "main")
+ARMED = (502, 503, 507, 508, 512, 513, 514, 515)
+WINGS = {31: "23211d", 512: "262222", 518: "fe9ece"}
 SKINNED = ("torse", "ventre", "epaule", "bras", "avantBras", "main", "cou_", "jambe")
 WORN = {
     501: ("torse", "ventre", "epaule", "bras", "avantBras", "main", "jambe"),
@@ -133,6 +136,18 @@ WORN = {
     101: ("main", "avantBras"),
     102: ("main", "avantBras"),
     91: ("avantBras", "main"),
+    502: ("bras", "avantBras", "main", "jambe", "chaussette"),
+    503: ("bras", "avantBras", "main", "jambe", "chaussette"),
+    507: ("bras", "avantBras", "main"),
+    508: ("bras", "avantBras", "jambe", "chaussette"),
+    510: ("jambe",),
+    512: ("bras", "avantBras", "aile_"),
+    513: ("bras", "avantBras", "chaussette"),
+    515: ("torse", "epaule", "bras", "avantBras", "main", "cou_", "jambe", "chaussette"),
+    518: ("torse", "aile_"),
+    504: ("avantBras", "ceinture", "chaussette"),
+    514: ("bras", "avantBras", "main", "ceinture"),
+    517: ("torse", "ventre", "epaule", "bras", "jambe", "chaussette"),
     81: SKINNED,
     82: SKINNED,
     121: ("avantBrasG_3", "brasG_3"),
@@ -147,7 +162,7 @@ WORN = {
 
 
 def library(id):
-    female = id in (92, 506) or (id < 500 and id % 10 == 2)
+    female = id in (502, 503, 506, 507, 508, 510) or (id < 500 and id % 10 == 2)
     return FEMALE if female else MALE
 
 
@@ -157,7 +172,7 @@ def dressed(id, name, items):
     # Only the near arm shows the shadow of a sleeve.
     if id in (501, 505) and name.startswith("bras"):
         return len(greys(items, SKIN)) == 2
-    if id in (81, 82, 91, 131, 132):
+    if id in (81, 82, 91, 131, 132) or id in ARMED and name.startswith(ARMS):
         return bool(greys(items, SKIN))
     return True
 
@@ -165,13 +180,14 @@ def dressed(id, name, items):
 def names(id):
     if id == 31:
         return tuple(SHAPES["wings"])
-    return tuple(n for n, items in library(id).items() if dressed(id, n, items))
+    wings = tuple(SHAPES["wings"]) if id in WINGS else ()
+    return (*wings, *(n for n, items in library(id).items() if dressed(id, n, items)))
 
 
 def costume(id, name):
     """Layers of one limb of a class or of a legend."""
-    if id == 31:
-        return wing(name)
+    if name.startswith("aile_"):
+        return wing(id, name)
     items = library(id)[name]
     if id == 509:
         return part(items, GOLD)
@@ -181,6 +197,8 @@ def costume(id, name):
         return part(items, cloth("413a1f", "2a2614"), tints=(SKIN,))
     if id == 91:
         return gauntlet(name, items)
+    if id in OUTFITS:
+        return OUTFITS[id](name, items)
     if id in (101, 102, 501) and name.startswith("avantBras"):
         return part(items, extra=flames(id, name, items))
     if id in (101, 102):
@@ -214,6 +232,260 @@ def costume(id, name):
             hem=("363636" if far else "525252", 5),
         )
     return bare(items, skin, heart(name) if id == 501 else ())
+
+
+def dyed(items, channel, swap=None):
+    """Items which take a colour of the player in place of their own."""
+    if swap is None:
+        return [{**i, "tint": channel if i["tint"] == SKIN else i["tint"]} for i in items]  # fmt: skip
+    return [{**i, "fill": swap[i["fill"]], "tint": channel} if i["fill"] in swap else i for i in items]  # fmt: skip
+
+
+BOOTS = {"a88c66": "808080", "6e5b43": "54514a", "5e4d39": "484540"}
+
+
+def sleeve(items, channel, share=0.34):
+    """Upper arm covered from a share of its height, in a colour of the player."""
+    out = []
+    for i in items:
+        out.append(i)
+        if i["tint"] == SKIN and i["fill"] == max(greys(items, SKIN)):
+            out.append({**i, "d": lower(i["d"], share), "tint": channel})
+    return out
+
+
+def pita(name, items):
+    """Gloves up to the arm and boots in the colour of the hood, black garters."""
+    if name.startswith("chaussette"):
+        return part(dyed(items, EYES, BOOTS))
+    if name.startswith("jambe"):
+        # The garter covers the lower half of the bare thigh.
+        out = []
+        for i in items:
+            out.append(i)
+            if i["tint"] == SKIN and i["fill"]:
+                out.append({**i, "d": lower(i["d"], 0.56), "fill": "000000", "tint": 0})
+        return part(out)
+    if name.startswith("bras"):
+        return part(sleeve(items, EYES))
+    return part(dyed(items, EYES))
+
+
+def miranda(name, items):
+    """Long gloves of the team."""
+    if name.startswith("bras"):
+        return part(sleeve(items, SHIRT))
+    return part(dyed(items, SHIRT))
+
+
+def evangelyne(name, items):
+    """Sleeves of the team below a brown cuff, and brown boots up to the thigh."""
+    brown = {"808080": "734a10", "54514a": "4e3009"}
+    if name.startswith("chaussette"):
+        return part(dyed(items, 0, {"a88c66": "734a10", "6e5b43": "52340e", "5e4d39": "452b0a"}))  # fmt: skip
+    if name.startswith("jambe"):
+        out = []
+        for i in items:
+            out.append(i)
+            if i["tint"] == SKIN and i["fill"]:
+                out.append({**i, "d": lower(i["d"], 0.5), "fill": brown[i["fill"]], "tint": 0})  # fmt: skip
+        return part(out)
+    if name.startswith("bras"):
+        cuff = [{**i, "fill": "5a3a12", "tint": 0} if k and i["tint"] == SHIRT else i for k, i in enumerate(sleeve(items, SHIRT, 0.3))]  # fmt: skip
+        light = max(greys(items, SKIN))
+        for i in items:
+            if i["tint"] == SKIN and i["fill"] == light:
+                cuff.append({**i, "d": lower(i["d"], 0.52), "tint": SHIRT})
+        return part(cuff)
+    return part(dyed(items, SHIRT))
+
+
+def chauchane(name, items):
+    """Black frill below the short."""
+    out = []
+    for i in items:
+        out.append(i)
+        if i["tint"] and i["tint"] != SKIN and i["fill"]:
+            out.append({**i, "d": lower(i["d"], 0.74), "fill": "0b0a0a", "tint": 0})
+    return part(out)
+
+
+def spots(items):
+    """Darker spots on a bare arm."""
+    out = []
+    for item in items:
+        if item["tint"] != SKIN or not item["fill"]:
+            continue
+        x0, y0, x1, y1 = (*outline(item).min(0), *outline(item).max(0))
+        arm = rig.solid(Polygon(outline(item))).buffer(-0.25)
+        for u, v, r in ((0.36, 0.3, 1.0), (0.66, 0.62, 0.8)):
+            spot = Polygon(rig.spline([(x0 + u * (x1 - x0) + r * np.cos(t), y0 + v * (y1 - y0) + 1.25 * r * np.sin(t)) for t in np.arange(8) * np.pi / 4], True)) & arm  # fmt: skip
+            if spot.area > 0.6:
+                out.append((rig.outline(rig.solid(spot), 0.06), dim(item["fill"], 0.77)))  # fmt: skip
+    return out
+
+
+def brumen(name, items):
+    layers = part(items)
+    flat = lambda x, y: (x * 20, y * 20)
+    ink = [(SKIN, sw.shape([(d, tone, "", 0)], flat)) for d, tone in spots(items)]
+    return [*layers, *grouped(ink)]
+
+
+def harebourg(name, items):
+    """Bandaged arms, and boots of the colour of the hat."""
+    if name.startswith("chaussette"):
+        return part(dyed(items, HAIR, BOOTS))
+    return part(items, extra=wraps(items))
+
+
+# Light on the chest of Ironman: its place and its width on each torso.
+REACTOR = {"torse_f": (5.9, 6.4, 1.9), "torse_2b": (4.6, 6.4, 1.8), "torse_2": (3.2, 6.5, 1.6), "torse_3": (0.9, 6.6, 0.8), "torse02_3": (0.9, 6.6, 0.8)}  # fmt: skip
+
+
+def pauldron(items):
+    """Round shoulder of an armour, larger than the sleeve which it covers."""
+    flat = lambda x, y: (x * 20, y * 20)
+    sleeves = [rig.solid(Polygon(outline(i))) for i in items if i["tint"] and i["fill"]]
+    out = []
+    for arm in sleeves:
+        x, y = arm.centroid.coords[0]
+        wide = arm.convex_hull.buffer(0.95)
+        light = Polygon(rig.spline([(x - 0.4 + 1.5 * np.cos(t), y - 1.0 + 1.3 * np.sin(t)) for t in np.arange(8) * np.pi / 4], True)) & wide  # fmt: skip
+        d = rig.outline(wide, 0.08)
+        out.append((HAIR, sw.shape([(d, "7a7a7a", "", 0)], flat)))
+        out.append((HAIR, sw.shape([(rig.outline(rig.solid(light), 0.06), "a0a0a0", "", 0)], flat)))  # fmt: skip
+        out.append((0, sw.shape([(d, "", "00000073", 1)], flat)))
+    return grouped(out)
+
+
+def ironman(name, items):
+    """Red armour on the chest and the shoulders, bandages of the team on the arms."""
+    if name.startswith("chaussette"):
+        return part(dyed(items, HAIR, BOOTS))
+    if name.startswith("cou_"):
+        return part(items)
+    if name.startswith("jambe"):
+        # Knee plate, above the boot.
+        out = []
+        for i in items:
+            out.append(i)
+            if i["tint"] and i["fill"]:
+                out.append({**i, "d": lower(i["d"], 0.7), "fill": "808080" if i["fill"] == "525252" else "54514a", "tint": HAIR})  # fmt: skip
+        return part(out)
+    if name.startswith(ARMS):
+        lines = () if name.startswith("main") else wraps(items, "132b4a90")
+        return part(dyed(items, SHIRT), extra=lines)
+    if name.startswith("epaule"):
+        return pauldron(items)
+    # The chest, down to the lower edge of the armour.
+    swap = {"b7b7b7": "8c8c8c", "aaaaaa": "8c8c8c", "636363": "5f5f5f"}
+    out = [{**i, "fill": swap.get(i["fill"], i["fill"]), "tint": HAIR} if i["tint"] else i for i in items]  # fmt: skip
+    layers = part(out)
+    if name in REACTOR:
+        x, y, r = REACTOR[name]
+        flat = lambda u, v: (u * 20, v * 20)
+        light = Polygon(rig.spline([(x + r * np.cos(t), y + 2.0 * np.sin(t)) for t in np.arange(8) * np.pi / 4], True))  # fmt: skip
+        layers += grouped([
+            (0, sw.shape([(rig.outline(light.buffer(0.45), 0.05), "240404", "", 0)], flat)),
+            (EYES, sw.shape([(rig.outline(light, 0.05), "808080", "", 0)], flat)),
+        ])  # fmt: skip
+    return layers
+
+
+# Necklace of Skunk: the way of its beads, then the heart, on each torso.
+NECKLACE = {
+    "torse_f": [(5.9, 1.2), (5.9, 3.0), (5.9, 4.8), (5.9, 6.6)], "torse_2b": [(4.9, 1.2), (4.7, 3.0), (4.6, 4.8), (4.6, 6.6)],
+    "torse_2": [(3.6, 1.2), (3.2, 3.0), (3.0, 4.8), (3.0, 6.6)], "torse_3": [(2.4, 1.4), (1.7, 3.1), (1.2, 4.8), (1.0, 6.6)],
+    "torse02_3": [(2.4, 1.4), (1.7, 3.1), (1.2, 4.8), (1.0, 6.6)],
+}  # fmt: skip
+
+
+def skunk(name, items):
+    """Black beads and a pink heart on the chest."""
+    if name not in NECKLACE:
+        return part(items)
+    way = NECKLACE[name]
+    line = "M" + "L".join(f"{x} {y}" for x, y in way)
+    x, y = way[-1]
+    thin = 0.62 if name.endswith("_3") else 1.0
+    heart = f"M{x} {y + 0.6}Q{x - 1.1 * thin:.2f} {y - 0.9} {x - 2.1 * thin:.2f} {y + 0.5}Q{x - 2.4 * thin:.2f} {y + 2.4} {x} {y + 4.4}Q{x + 2.4 * thin:.2f} {y + 2.4} {x + 2.1 * thin:.2f} {y + 0.5}Q{x + 1.1 * thin:.2f} {y - 0.9} {x} {y + 0.6}Z"  # fmt: skip
+    beads = [(sw.ellipse(u, v, 0.78, 0.78), "0b0a0a", "", 0) for u, v in way[:-1]]
+    return part(items, extra=[(line, "", "0b0a0aff", 8), *beads, (heart, "fe9ece", "a83a62ff", 5)])  # fmt: skip
+
+
+def masked(name, items):
+    """Bracelet, belt and boots of one colour."""
+    if name.startswith("chaussette"):
+        return part(dyed(items, EYES, BOOTS))
+    if name.startswith("ceinture"):
+        return part(dyed(items, EYES, {"000000": "808080"}))
+    return part(dyed(items, EYES, {"ffffff": "808080"}))
+
+
+def pan_diego(name, items):
+    """Arms of the colour of his ears, and a gourd on the hip."""
+    if not name.startswith("ceinture"):
+        return part(dyed(items, HAIR))
+    view = name.split("_")[1]
+    x, y = GOURD[view]
+    left, top = corner(items)
+    drops = [Polygon(rig.spline([(left + x + r * np.cos(t), top + dy + y + r * np.sin(t)) for t in np.arange(8) * np.pi / 4], True)) for dy, r in ((0, 1.7), (3.0, 2.3))]  # fmt: skip
+    entries = [(i["tint"], sw.shape([(i["d"], i["fill"], i["line"], max(1, round(i["width"])))], lambda u, v, i=i: scaled(i, u, v))) for i in items]  # fmt: skip
+    flat = lambda u, v: (u * 20, v * 20)
+    for drop in drops:
+        entries.append((EYES, sw.shape([(rig.outline(drop, 0.05), "808080", "", 0)], flat)))  # fmt: skip
+        entries.append((0, sw.shape([(rig.outline(drop, 0.05), "", "00000073", 1)], flat)))  # fmt: skip
+    return grouped(entries)
+
+
+# Gourd of Pan Diego on the belt, from its corner.
+GOURD = {"3": (6.6, 3.0), "2": (8.4, 3.2), "2b": (9.6, 3.0), "f": (9.4, 2.6), "4": (7.4, 3.0), "d": (1.6, 2.8)}  # fmt: skip
+
+
+def armand(name, items):
+    """Bare chest above a cloth of the team, bare legs, then boots of leaves."""
+    if name.startswith("chaussette"):
+        return part(dyed(items, HAIR, BOOTS))
+    if name.startswith("epaule"):
+        back = [("M4.3 0.1L5.8 3.9", "", "00000073", 1)] if name == "epauleG_3" else []
+        return bare(items, ("808080", "54514a"), back, seams=False)
+    if name.startswith("bras"):
+        return part(items) if len(greys(items, SKIN)) < 2 else bare(items, ("808080", "808080"))  # fmt: skip
+    if name.startswith("jambe"):
+        far = "D" in name
+        tone = "54514a" if far else "808080"
+        return bare(items, (tone, tone), hem=("363636" if far else "525252", 5))
+    # Only the waist keeps a band of the shirt, above the belt.
+    out = []
+    low = max(outline(i)[:, 1].max() for i in items if i["fill"])
+    for i in items:
+        swap = cloth("808080", "54514a")
+        out.append({**i, "fill": swap.get(i["fill"], i["fill"]), "tint": SKIN} if i["tint"] else i)  # fmt: skip
+        if i["tint"] and i["fill"] and name.startswith("ventre"):
+            band = lower(i["d"], None, (low - 4.4 - i["m"][5]) / i["m"][3])
+            if band:
+                out.append({**i, "d": band, "fill": "b7b7b7", "line": ""})
+    return part(out)
+
+
+OUTFITS = {
+    502: pita, 503: pita, 504: masked, 507: miranda, 508: evangelyne, 510: chauchane, 512: brumen,
+    513: harebourg, 514: pan_diego, 515: ironman, 517: armand, 518: skunk,
+}  # fmt: skip
+
+
+def lower(d, share, limit=None):
+    """Part of a closed outline below a share of its height, or a height."""
+    points = max(flatten(d), key=len)
+    if limit is None:
+        limit = points[:, 1].min() + share * np.ptp(points[:, 1])
+    turned = points * [1, -1]
+    if turned[:, 1].min() > -limit:
+        return ""
+    path = "M" + "L".join(f"{x:.3f} {y:.3f}" for x, y in turned) + "Z"
+    low = below(path, -limit)
+    return re.sub(r"(-?[\d.]+) (-?[\d.]+)", lambda m: f"{m[1]} {-float(m[2]):.3f}", low)  # fmt: skip
 
 
 def gauntlet(name, items):
@@ -335,7 +607,7 @@ def flames(id, name, items):
     return [(rig.outline(ink, 0.08), tone, "", 0)]
 
 
-def wraps(items):
+def wraps(items, ink="8a877cb0"):
     """Edges of the bandages, across the limb."""
     skin = [i for i in items if i["tint"] == SKIN and i["fill"]]
     out = []
@@ -361,7 +633,7 @@ def wraps(items):
                 (
                     f"M{a[0]:.2f} {a[1]:.2f}Q{c[0]:.2f} {c[1]:.2f} {b[0]:.2f} {b[1]:.2f}",
                     "",
-                    "8a877cb0",
+                    ink,
                     3,
                 )
             )
@@ -410,12 +682,16 @@ def tail(id, view, at=(0, 0)):
     return [(rig.fit(q, True, 0.05), fill, line, 5)]
 
 
-def wing(name):
-    colors = {"ffffdb2c": "23211d"}
+def wing(id, name):
+    """Wing of an Eniripsa: black, black and tinted for Brumen, or pink for Skunk."""
+    channel, fill = Tint(id)(WINGS[id]) if id == 512 else (0, WINGS[id])
+    ink = "a83a62ff" if id == 518 else "0a0908ff"
     items = [
-        {**i, "line": "0a0908ff" if i["line"] else ""} for i in SHAPES["wings"][name]
+        {**i, "line": ink if i["line"] else "", "fill": fill if i["fill"] else ""}
+        | ({"tint": channel} if i["fill"] else {})
+        for i in SHAPES["wings"][name]
     ]
-    return part(items, colors)
+    return part(items)
 
 
 def robe(name, items):

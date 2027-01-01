@@ -26,6 +26,9 @@ ACTORS = {
     51: "Féca M", 132: "Xélor F", 131: "Xélor M", 41: "Enutrof M", 501: "Kriss la Krass",
     505: "Goultard", 506: "Amalia", 509: "Ruel Stroud", 511: "Kabrok",
     516: "Jack Chaferton", 92: "Roublarde", 91: "Roublard M", 141: "Zobal M",
+    142: "Zobal F", 151: "Zobal M, psychopathe", 152: "Zobal F, psychopathe", 161: "Zobal M, pleutre", 162: "Zobal F, pleutre",
+    502: "Pita Smisse", 503: "Maude", 504: "Le Boufbowler Masqué", 507: "Miranda", 508: "Evangelyne", 510: "Chauchane",
+    512: "Brumen Tinctorias", 513: "Comte Harebourg", 514: "Pan Diego", 515: "Ironman", 517: "Armand", 518: "Skunk",
 }  # fmt: skip
 
 
@@ -54,7 +57,7 @@ def artwork(id, *, folder=CACHE):
         if name.startswith(("tete_", "cheveux")):
             return angles.draw(id, name, cache)
         if name in limbs:
-            return actor.wing() if name == "aile_3" else native.costume(id, name)
+            return actor.wing() if id == 31 and name == "aile_3" else native.costume(id, name)  # fmt: skip
         # Hair belongs to the head symbols, except from behind.
         return []
 

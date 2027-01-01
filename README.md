@@ -81,8 +81,8 @@ extracted protocol contracts remain because their external source trees are
 absent from this checkout. Keep private keys, passwords, databases, and local
 captures outside Git.
 
-Twenty-eight character bodies are [generated](tools/puppet_review/README.md), not original;
-the other missing ones use Crâ of the same gender; unavailable stadium models
-use Farmstead geometry. Character identities and class rules are retained.
+All 46 characters (28 class variants and 18 legends) have an animated body: five are
+original, the other 41 are [generated](tools/puppet_review/README.md) for this project;
+unavailable stadium models use Farmstead geometry. Character identities and class rules are retained.
 Exact historical server odds and class powers were not recovered; the replacement
 rules are configurable and experimental. This is an independent fan restoration.

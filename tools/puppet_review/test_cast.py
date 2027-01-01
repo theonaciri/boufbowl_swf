@@ -118,7 +118,7 @@ class GeneratedPuppets(unittest.TestCase):
         on_disk = {int(p.stem) for p in SKINS.glob("*.swl")} - {0, 1, 2}
         self.assertEqual(ORIGINALS | set(self.actors), on_disk)
         for id, info in self.actors.items():
-            female = id == 506 or (id < 500 and id % 10 == 2)
+            female = id in (502, 503, 506, 507, 508, 510) or (id < 500 and id % 10 == 2)
             self.assertEqual(info["gender"], 2 if female else 1, id)
 
     def test_symbols(self):
@@ -151,7 +151,7 @@ class GeneratedPuppets(unittest.TestCase):
                         self.assertFalse(drawn[name], name)
                 # Without a costume, the shirt is the one of the game, which
                 # follows the colours of the team.
-                if id not in (501, 505, 506, 516):
+                if id not in (501, 505, 506, 515, 516, 517, 518):
                     self.assertFalse(
                         any(n.startswith("torse") for n in listed)
                         and id not in (81, 82)
@@ -171,8 +171,15 @@ class GeneratedPuppets(unittest.TestCase):
             for name in set(names(id)) - added:
                 if name.startswith("bassin") and id in (21, 22, 71, 72):
                     continue  # Its tail.
+                if name.startswith("ceinture") and id == 514:
+                    continue  # Its gourd.
                 with self.subTest(id=id, name=name):
                     self.assertLess(np.hypot(*(own[name] - game[info["gender"]][name])), 1)  # fmt: skip
+
+    def test_every_character_of_the_game_has_a_puppet(self):
+        # Fourteen classes, the two other masks of the Zobal, then the legends.
+        known = {n * 10 + gender for n in range(1, 17) for gender in (1, 2)} | set(range(501, 519))  # fmt: skip
+        self.assertEqual(ORIGINALS | set(self.actors), known)
 
     def test_tails_grow_from_the_hips(self):
         # The belt is over the legs: a tail drawn there crosses the near thigh.

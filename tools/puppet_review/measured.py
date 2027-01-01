@@ -164,6 +164,23 @@ class Player:
 SKINS = {
     91: "c99957",
     141: "b69674",
+    142: "b6aa8e",
+    151: "b69674",
+    152: "b6aa8e",
+    161: "b69674",
+    162: "b6aa8e",
+    503: "ca9656",
+    507: "8b5a30",
+    508: "fcc987",
+    510: "d99a50",
+    512: "dedeca",
+    513: "fef2ee",
+    515: "cfa007",
+    518: "f6d2b2",
+    502: "e7b98c",
+    504: "37291b",
+    514: "f6f1e2",
+    517: "8a5532",
     92: "d4a77a",
     501: "93713e",
     505: "f5c678",
@@ -174,15 +191,22 @@ SKINS = {
 }
 
 
+FEMALE = (92, 142, 152, 162, 502, 503, 506, 507, 508, 510)
+EXACT = (141, 142, 151, 152, 161, 162, 504, 513, 515)  # Masks without eyelids.
+
+
 class Legend(Player):
     """Head drawn in plain curves, for the players without a field sheet."""
 
     def __init__(self, id):
         self.id = id
-        self.female = id in (92, 506)
+        self.female = id in FEMALE
         self.origin = (125, 325)
         self.scale = 1.0
-        self.drawing = painted(HEADS[id], (190, 185), self.origin, width=1.4)
+        paths = [(d, fill.lstrip("="), *more) for d, fill, *more in HEADS[id]]
+        # The quiff of Skunk reaches further forward than any other head.
+        size = (212 if id == 518 else 190, 185)
+        self.drawing = painted(paths, size, self.origin, width=1.4)
         shape = self.drawing.area.shape
         self.body = anatomy.Frame(shape, self.female, self.origin)
         self.head = self.drawing.inside
@@ -195,7 +219,7 @@ class Legend(Player):
         flat = lambda x, y: (x * 20, y * 20)
         top = topping(self.id, name)
         top = grouped([(0, sw.shape(top, flat))]) if top else []
-        if self.id != 141:
+        if self.id not in EXACT:
             return [*super().draw(name, cache, tint), *top]
         # No eyelid moves on this mask: nothing needs to be traced.
         if "head" not in cache:

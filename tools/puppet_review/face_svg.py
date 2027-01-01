@@ -216,7 +216,8 @@ def read(data, actor, expected, traces=None):
     if root.tag != SVG + "svg" or root.get("data-actor") != str(actor):
         raise ValueError(f"planche attendue pour le personnage {actor}")
     palette = [None, *map(bytes.fromhex, root.attrib["data-palette"].split())]
-    if len(palette) != 4 or any(len(c) != 3 for c in palette[1:]):
+    # The colour of the team comes last, for the few heads which wear it.
+    if len(palette) not in (4, 5) or any(len(c) != 3 for c in palette[1:]):
         raise ValueError("palette de référence invalide")
     ids = {}
     for node in root.iter():
@@ -272,7 +273,7 @@ def read(data, actor, expected, traces=None):
                     if stack is None or channel:
                         raise ValueError("calque de teinte mal placé")
                     channel = int(node.get("data-channel"))
-                    if channel not in range(4):
+                    if channel not in range(len(palette)):
                         raise ValueError("teinte inconnue")
                     if channel:
                         inner = []

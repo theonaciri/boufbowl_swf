@@ -1,6 +1,6 @@
 # Dessiner un pantin à partir de son profil
 
-Guide pour reprendre le travail : corriger un des 28 pantins générés ou en
+Guide pour reprendre le travail : corriger un des 45 pantins générés ou en
 ajouter un. Le [README](README.md) décrit les fichiers, la construction et les
 retouches dans Inkscape. Ce guide explique **comment dessiner et juger**.
 
@@ -160,6 +160,40 @@ que celui de `man()`, qui a l’épaisseur d’une coiffe.
   la capuche. Les bandes blanches du poignet viennent du corps commun du match : la
   planche n’en montre sur aucune classe.
 
+### Masques et légendes dessinés sur des captures
+
+Le Zobal psychopathe (151), Pita Smisse (502), le Boufbowler Masqué (504), Pan Diego
+(514) et Armand (517) viennent chacun d’une ou deux captures de match, calées sur le crâne
+commun par les pieds et le menton. Les illustrations du jeu donnent les détails.
+
+- **Couleurs.** Rendre l’illustration avec des cheveux verts, des yeux bleus et une peau
+  rouge montre ce que chaque couleur du joueur commande : la capuche, les gants et les
+  bottes de Pita suivent celle des yeux, comme le masque d’un Zobal. Une teinte précédée
+  de `=` reste fixe même si elle ressemble à une teinte du joueur (dents du psychopathe).
+- **Illustrations cachées.** Les bibliothèques du jeu contiennent aussi les images des
+  masques, `cg_151`, `cg_152`, `cg_161` et `cg_162`, que le site n’exporte pas.
+- **Tenues.** `native.OUTFITS` donne une fonction par personnage : gants, jarretières,
+  bottes, bracelets, gourde ou torse nu, dessinés sur les membres du jeu.
+- **Masque en match.** Le client ajoute 1 ou 2 à la classe d’un Zobal qui change de
+  masque. `InGameBoufbowlerSpriteFactory` rend son masque à qui revient pendant un match.
+
+### Zobals et légendes tirés des illustrations
+
+La Zobal (142, 152, 162), le pleutre (161) et huit légendes n’ont pas de capture. Leur
+profil est calqué sur l’illustration `action-03` du site (« Tacle glissé »), la seule de
+profil strict. Tous les personnages y ont la même pose : une similitude calée une fois sur
+le casque d’Ironman ramène leur tête sur le crâne commun. Retourner l’image, la tourner de
+15°, puis la réduire à 0,35 pixel de planche par pixel d’une image de 1080 de haut.
+
+- Les autres poses (`default`, `draw`, `alternate`) donnent la face et les trois quarts : la
+  raie, l’autre côté d’une frange, la place des pompons. Le dos reste une interprétation.
+- **Cheveux longs.** Cette pose les couche dans le vent. Au repos, ils tombent dans le dos,
+  comme sur `default` : Maude et Miranda.
+- **Cornes du psychopathe.** L’illustration les raye de blanc, la capture de match les
+  montre rouges. Le pantin suit la capture, pour l’homme et la femme.
+- **Vêtements.** `native.WINGS` colore les ailes, `native.pauldron` arrondit l’épaule
+  d’Ironman, `native.NECKLACE` et `native.REACTOR` placent le collier et le réacteur.
+
 ## Corriger un personnage
 
 1. Lancer `heads` et `bodies`, et nommer le défaut avant de toucher au code.
@@ -176,22 +210,11 @@ Demander avant d’écarter une retouche.
 
 ## Ajouter un personnage
 
-Il manque la Zobal F (142) et douze légendes :
-
-| Numéro | Légende | Classe | Numéro | Légende | Classe |
-| --- | --- | --- | --- | --- | --- |
-| 502 | Pita Smisse, F | Roublard | 512 | Brumen Tinctorias, M | Eniripsa |
-| 503 | Maude, F | Sacrieur | 513 | Comte Harebourg, M | Xélor |
-| 504 | Le Boufbowler Masqué, M | Sram | 514 | Pan Diego, M | Pandawa |
-| 507 | Miranda, F | Ecaflip | 515 | Ironman, M | Féca |
-| 508 | Evangelyne, F | Crâ | 517 | Armand, M | Sadida |
-| 510 | Chauchane, F | Eniripsa | 518 | Skunk, M | Zobal |
-
-Aucune capture de match n’est connue pour ces treize-là. Chercher d’abord une vraie
-capture. À défaut, partir des illustrations
-`assets/site/restoration/<personnage>-<pose>.webp` et le dire : le profil devient
-alors lui aussi une interprétation. Une légende garde le profil, l’œil et le corps
-de sa classe. Ses couleurs sont dans `docs/site/media-sources.json`.
+Tous les personnages connus du jeu ont un pantin. Ces étapes servent à en refaire un
+quand une meilleure image apparaît, ou à en créer un nouveau. Préférer une vraie capture de
+match. À défaut, partir des illustrations
+`assets/site/restoration/<personnage>-<pose>.webp` et le dire. Une légende garde l’œil et le
+corps de sa classe. Ses couleurs sont dans `docs/site/media-sources.json`.
 
 1. **Profil.** Avec une planche du jeu : cadre dans `sources.py` (`frames`), ancre
    des pieds dans `measured.py` (`ANCHORS`) et, si besoin, `COLLARS`. Sans
@@ -248,7 +271,7 @@ Regarder à la taille du match autant qu’en grand. Défauts déjà rencontrés
 `test_rig` refait les cinq originaux à partir de leur profil et compare les
 silhouettes : 84 % de surface commune en moyenne, 75 % au moins. Il vérifie aussi
 le nombre de courbes. Il ne juge ni les ombres ni les mèches. **Après un
-changement de `rig.py`, regarder `look originals` et les 28 têtes.**
+changement de `rig.py`, regarder `look originals` et toutes les têtes.**
 
 ## Garder un dessin léger
 
@@ -285,8 +308,8 @@ python3 -m unittest tools.puppet_review.test_cast tools.puppet_review.test_rig \
   tools.puppet_review.test_faces tools.puppet_review.test_look
 ```
 
-Avant d’effacer une planche, lancer `faces status` (environ deux minutes pour les
-28) : une retouche pas encore importée serait perdue. Contrôler ensuite dans le vrai
+Avant d’effacer une planche, lancer `faces status` (environ trois minutes pour les
+45) : une retouche pas encore importée serait perdue. Contrôler ensuite dans le vrai
 client, comme décrit dans le [README](README.md#reconstruire-et-vérifier).
 Regrouper les personnages, puis :
 

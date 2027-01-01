@@ -1,9 +1,9 @@
 # Pantins générés
 
-Vingt-huit personnages du jeu n'ont plus de pantin d'origine. Ce dossier les
-génère à partir des images du jeu, sous forme de bibliothèques Flash `.swl`
-vectorielles. Ce ne sont pas des originaux : le site et l'inventaire les
-comptent à part.
+Quarante et un personnages du jeu n'ont plus de pantin d'origine, et le Zobal change de
+tête avec ses deux autres masques. Ce dossier génère ces 45 pantins à partir des images
+du jeu, sous forme de bibliothèques Flash `.swl` vectorielles. Ce ne sont pas des
+originaux : le site et l'inventaire les comptent à part.
 
 **Pour corriger une tête ou ajouter un personnage, suivre [METHODE.md](METHODE.md).**
 
@@ -11,8 +11,9 @@ comptent à part.
 - Liste et couleurs de référence : `resources/fan_puppets.json`.
 - Choix du pantin dans le client : `PUPPETS` dans `patches/BoufbowlerSprite.as`.
 
-Restent sans pantin : Zobal F (142) et douze légendes.
-Ils gardent le Crâ de leur sexe.
+Avec les cinq originaux, tous les personnages ont maintenant un pantin. Les numéros 151 et
+152 sont le Zobal et la Zobal sous le masque du psychopathe, 161 et 162 sous celui du
+pleutre. Un joueur les met pendant un match.
 
 ## Sources
 
@@ -21,6 +22,8 @@ les classes de profil. Les captures `field-references/` montrent les légendes e
 la Roublarde en match. Le Roublard et le Zobal viennent d’un extrait de ces planches, fourni
 par le propriétaire du projet. Seul le Zobal est vu sous un autre angle que le profil, sur
 des captures : pour les autres, les vues de face et de dos sont une interprétation.
+La Zobal, le masque du pleutre et huit légendes (503, 507, 508, 510, 512, 513, 515 et 518)
+n’ont aucune capture connue : leur profil vient d’une illustration du jeu.
 Elles partent du profil, et les illustrations du site (`<classe>-default.webp`,
 `-winner.webp`, `-draw.webp`) tranchent ce qu’il cache, comme l’autre côté d’une frange.
 
@@ -37,7 +40,7 @@ propres à une classe sont redessinées. La tête est entièrement générée.
 | `light.py` | Profil mesuré redessiné avec peu de courbes : aplats simples, encre en traits, œil en quelques formes |
 | `legends.py` | Profil dessiné des légendes, des Roublards et du Zobal, à partir du pantin de leur classe |
 | `rig.py` | Crâne tournant mesuré sur les têtes du jeu, et pièces vectorielles posées dessus |
-| `wigs.py` | Coiffures, coiffes, cornes et barbes des 28 personnages, relevées sur leur profil |
+| `wigs.py` | Coiffures, coiffes, cornes et barbes de chaque pantin, relevées sur leur profil |
 | `angles.py` | Autres angles : tête nue, yeux et expressions du jeu, puis les pièces de `wigs.py` |
 | `look.py` | Planches de contrôle : règle, angles, expressions, poses, avant et après |
 | `originals.py`, `originals.json` | Les cinq pantins d’origine refaits à partir de leur seul profil, pour juger la méthode |
@@ -102,7 +105,7 @@ personnages différents en 3D.
 
 ## Retoucher les visages dans Inkscape
 
-Les [28 planches](planches/) sont prêtes à ouvrir. **Git et Inkscape suffisent
+Les [45 planches](planches/) sont prêtes à ouvrir. **Git et Inkscape suffisent
 pour dessiner.** Depuis la racine du dépôt, récupérer les dernières retouches
 avec `git pull --ff-only`. Ouvrir par exemple [62.svg](planches/62.svg), modifier
 les tracés puis enregistrer en **SVG Inkscape**, sous le même nom. Vérifier les

@@ -1,0 +1,1047 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="2600" height="1369" viewBox="0 0 9000 4740" data-layout="angles" data-actor="514" data-source="659217e206da2650f612f57daec8d5373c83483d05b8f49451d3ea5f36f7b9a7" data-palette="fffff6 e8a21c f6f1e2" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round">
+  <g inkscape:groupmode="layer" inkscape:label="Repères • verrouillés" id="reperes" sodipodi:insensitive="true">
+    <rect x="0" y="0" width="9000" height="4740" fill="#dce3e5" />
+    <rect x="0" y="0" width="9000" height="220" fill="#173444" />
+    <text x="50" y="100" fill="#ffffff" font-size="76" font-family="DejaVu Sans, sans-serif" font-weight="bold">Pan Diego   /   514</text>
+    <text x="50" y="178" fill="#a2ead6" font-size="54" font-family="DejaVu Sans, sans-serif" font-weight="normal">Le jeu reflète le profil (3 → 0) et les diagonales (2 → 1 et 4 → 5) quand le côté opposé manque. Une seule retouche suffit.</text>
+    <rect x="0" y="220" width="9000" height="110" fill="#275566" />
+    <text x="50" y="295" fill="#ffffff" font-size="55" font-family="DejaVu Sans, sans-serif" font-weight="bold">Neutre  /  Les sept angles</text>
+    <rect x="4" y="334" width="1278" height="852" fill="#e5f5f1" />
+    <text x="32" y="402" fill="#204354" font-size="58" font-family="DejaVu Sans, sans-serif" font-weight="bold">Profil · 3</text>
+    <rect x="1290" y="334" width="1278" height="852" fill="#e5f5f1" />
+    <text x="1318" y="402" fill="#204354" font-size="58" font-family="DejaVu Sans, sans-serif" font-weight="bold">¾ avant · 2</text>
+    <rect x="2575" y="334" width="1278" height="852" fill="#e5f5f1" />
+    <text x="2603" y="402" fill="#204354" font-size="58" font-family="DejaVu Sans, sans-serif" font-weight="bold">¾ avant · 2b</text>
+    <rect x="3861" y="334" width="1278" height="852" fill="#e5f5f1" />
+    <text x="3889" y="402" fill="#204354" font-size="58" font-family="DejaVu Sans, sans-serif" font-weight="bold">Face · f</text>
+    <rect x="5147" y="334" width="1278" height="852" fill="#e5f5f1" />
+    <text x="5175" y="402" fill="#204354" font-size="58" font-family="DejaVu Sans, sans-serif" font-weight="bold">¾ arrière · 4</text>
+    <rect x="6433" y="334" width="1278" height="852" fill="#e5f5f1" />
+    <text x="6461" y="402" fill="#204354" font-size="58" font-family="DejaVu Sans, sans-serif" font-weight="bold">¾ arrière · 4b</text>
+    <rect x="7718" y="334" width="1278" height="852" fill="#e5f5f1" />
+    <text x="7746" y="402" fill="#204354" font-size="58" font-family="DejaVu Sans, sans-serif" font-weight="bold">Dos · d</text>
+    <rect x="0" y="1190" width="9000" height="110" fill="#275566" />
+    <text x="50" y="1265" fill="#ffffff" font-size="55" font-family="DejaVu Sans, sans-serif" font-weight="bold">Expressions par angle</text>
+    <rect x="4" y="1304" width="992" height="852" fill="#faf9f5" />
+    <text x="32" y="1372" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">Profil · 3  /  Expression 01</text>
+    <rect x="1004" y="1304" width="992" height="852" fill="#faf9f5" />
+    <text x="1032" y="1372" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">Profil · 3  /  Expression 02</text>
+    <rect x="2004" y="1304" width="992" height="852" fill="#faf9f5" />
+    <text x="2032" y="1372" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">Profil · 3  /  Expression 03</text>
+    <rect x="3004" y="1304" width="992" height="852" fill="#faf9f5" />
+    <text x="3032" y="1372" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">Profil · 3  /  Expression 04</text>
+    <rect x="4004" y="1304" width="992" height="852" fill="#faf9f5" />
+    <text x="4032" y="1372" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">Profil · 3  /  Expression 05</text>
+    <rect x="5004" y="1304" width="992" height="852" fill="#faf9f5" />
+    <text x="5032" y="1372" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">Profil · 3  /  Expression 06</text>
+    <rect x="6004" y="1304" width="992" height="852" fill="#faf9f5" />
+    <text x="6032" y="1372" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">Profil · 3  /  Expression 07</text>
+    <rect x="7004" y="1304" width="992" height="852" fill="#faf9f5" />
+    <text x="7032" y="1372" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">Profil · 3  /  Expression 08</text>
+    <rect x="8004" y="1304" width="992" height="852" fill="#faf9f5" />
+    <text x="8032" y="1372" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">Profil · 3  /  Expression 09</text>
+    <rect x="4" y="2164" width="992" height="852" fill="#faf9f5" />
+    <text x="32" y="2232" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">¾ avant · 2  /  Expression 01</text>
+    <rect x="1004" y="2164" width="992" height="852" fill="#faf9f5" />
+    <text x="1032" y="2232" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">¾ avant · 2  /  Expression 02</text>
+    <rect x="2004" y="2164" width="992" height="852" fill="#faf9f5" />
+    <text x="2032" y="2232" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">¾ avant · 2  /  Expression 03</text>
+    <rect x="3004" y="2164" width="992" height="852" fill="#faf9f5" />
+    <text x="3032" y="2232" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">¾ avant · 2  /  Expression 04</text>
+    <rect x="4004" y="2164" width="992" height="852" fill="#faf9f5" />
+    <text x="4032" y="2232" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">¾ avant · 2  /  Expression 05</text>
+    <rect x="5004" y="2164" width="992" height="852" fill="#faf9f5" />
+    <text x="5032" y="2232" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">¾ avant · 2  /  Expression 06</text>
+    <rect x="6004" y="2164" width="992" height="852" fill="#faf9f5" />
+    <text x="6032" y="2232" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">¾ avant · 2  /  Expression 07</text>
+    <rect x="7004" y="2164" width="992" height="852" fill="#faf9f5" />
+    <text x="7032" y="2232" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">¾ avant · 2  /  Expression 08</text>
+    <rect x="8004" y="2164" width="992" height="852" fill="#faf9f5" />
+    <text x="8032" y="2232" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">¾ avant · 2  /  Expression 09</text>
+    <rect x="4" y="3024" width="992" height="852" fill="#faf9f5" />
+    <text x="32" y="3092" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">¾ avant · 2b  /  Expression 01</text>
+    <rect x="1004" y="3024" width="992" height="852" fill="#faf9f5" />
+    <text x="1032" y="3092" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">¾ avant · 2b  /  Expression 02</text>
+    <rect x="2004" y="3024" width="992" height="852" fill="#faf9f5" />
+    <text x="2032" y="3092" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">¾ avant · 2b  /  Expression 03</text>
+    <rect x="3004" y="3024" width="992" height="852" fill="#faf9f5" />
+    <text x="3032" y="3092" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">¾ avant · 2b  /  Expression 04</text>
+    <rect x="4004" y="3024" width="992" height="852" fill="#faf9f5" />
+    <text x="4032" y="3092" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">¾ avant · 2b  /  Expression 05</text>
+    <rect x="5004" y="3024" width="992" height="852" fill="#faf9f5" />
+    <text x="5032" y="3092" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">¾ avant · 2b  /  Expression 06</text>
+    <rect x="6004" y="3024" width="992" height="852" fill="#faf9f5" />
+    <text x="6032" y="3092" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">¾ avant · 2b  /  Expression 07</text>
+    <rect x="7004" y="3024" width="992" height="852" fill="#faf9f5" />
+    <text x="7032" y="3092" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">¾ avant · 2b  /  Expression 08</text>
+    <rect x="8004" y="3024" width="992" height="852" fill="#faf9f5" />
+    <text x="8032" y="3092" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">¾ avant · 2b  /  Expression 09</text>
+    <rect x="4" y="3884" width="892" height="852" fill="#faf9f5" />
+    <text x="32" y="3952" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">Face · f  /  Expression 01</text>
+    <rect x="904" y="3884" width="892" height="852" fill="#faf9f5" />
+    <text x="932" y="3952" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">Face · f  /  Expression 02</text>
+    <rect x="1804" y="3884" width="892" height="852" fill="#faf9f5" />
+    <text x="1832" y="3952" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">Face · f  /  Expression 03</text>
+    <rect x="2704" y="3884" width="892" height="852" fill="#faf9f5" />
+    <text x="2732" y="3952" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">Face · f  /  Expression 04</text>
+    <rect x="3604" y="3884" width="892" height="852" fill="#faf9f5" />
+    <text x="3632" y="3952" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">Face · f  /  Expression 05</text>
+    <rect x="4504" y="3884" width="892" height="852" fill="#faf9f5" />
+    <text x="4532" y="3952" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">Face · f  /  Expression 06</text>
+    <rect x="5404" y="3884" width="892" height="852" fill="#faf9f5" />
+    <text x="5432" y="3952" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">Face · f  /  Expression 07</text>
+    <rect x="6304" y="3884" width="892" height="852" fill="#faf9f5" />
+    <text x="6332" y="3952" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">Face · f  /  Expression 08</text>
+    <rect x="7204" y="3884" width="892" height="852" fill="#faf9f5" />
+    <text x="7232" y="3952" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">Face · f  /  Expression 09</text>
+    <rect x="8104" y="3884" width="892" height="852" fill="#faf9f5" />
+    <text x="8132" y="3952" fill="#204354" font-size="45" font-family="DejaVu Sans, sans-serif" font-weight="bold">Face · f  /  Triste</text>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Profil · 3  /  Neutre" transform="translate(472 652)" data-symbol="tete_neutre_3" data-origin="472 652">
+    <g inkscape:groupmode="layer" inkscape:label="Coiffe et détails" id="piece1" data-channel="0">
+      <path id="piece1-0" d="M-8 315Q-9 325 -14 334Q-17 350 4 353Q7 357 10 359Q30 342 11 318Q7 315 -8 315" fill="#0b0907" stroke="none" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece2" data-channel="1">
+      <path id="piece2-0" d="M-34 198Q-14 311 -4 323Q1 323 5 325Q8 327 13 345L6 355Q18 382 25 411Q79 428 101 420Q165 397 158 245Q156 209 93 160Q45 122 -5 151Q-23 173 -34 198" fill="#fffff6" stroke="none" data-fill="808080" />
+      <path id="piece2-1" d="M328 -11Q327 -12 321 -54Q307 -137 228 -142Q154 -116 156 -33Q155 -32 151 -30Q150 -29 149 -28Q156 -14 161 2Q166 10 178 6Q183 -15 192 -36Q242 -81 269 -15Q277 26 242 51Q236 58 240 70Q270 85 303 42Q319 17 328 -11" fill="#a39d8a" stroke="none" data-fill="524f48" />
+      <path id="piece2-2" d="M253 68Q253 68 248 65L246 64Q257 50 269 36Q300 -36 229 -65Q205 -67 188 -45Q175 -25 171 -2Q169 -2 167 -4Q166 -6 164 -4Q162 37 197 62Q227 83 253 70L253 68" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Peau • teinte" id="piece3" data-channel="3">
+      <path id="piece3-0" d="M127 470Q128 467 128 461Q128 453 128 451Q158 437 179 408Q255 350 330 293Q404 223 432 126Q416 24 321 -13Q310 11 298 35Q222 103 173 15Q159 -29 157 -30Q67 -14 10 60L-33 42Q-70 27 -77 28Q-72 52 -61 75Q-83 95 -102 118Q-74 137 -45 154Q-44 155 -34 195Q-33 199 -31 203Q-17 193 -12 174Q19 121 81 162Q127 194 149 245Q159 329 118 401Q103 411 87 417Q44 399 24 407L35 432Q42 457 43 458Q65 462 78 450Q83 449 87 451Q90 454 91 461Q93 469 95 472Q110 478 127 470" fill="#f6f1e2" stroke="none" data-fill="808080" />
+      <path id="piece3-1" d="M188 454Q190 451 189 445Q188 437 188 435Q196 427 212 420Q232 427 248 417Q249 414 248 408Q247 400 247 398Q255 387 269 380Q285 388 305 379Q305 364 304 348Q363 310 401 252Q445 147 430 118Q421 133 416 151Q351 295 209 369Q147 417 131 448Q134 450 141 448Q149 446 152 447Q153 448 153 451Q154 455 157 458Q173 462 188 454" fill="#c2bcaa" stroke="none" data-fill="656460" />
+      <path id="piece3-2" d="M434 144L425 144Q417 198 394 247Q393 252 397 256Q422 239 434 173L434 144" fill="#f6f1e2" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Coiffe et contours" id="piece4" data-channel="0">
+      <path id="piece4-0" d="M158 445L159 453Q171 454 184 451L183 435M-25 248Q-27 157 -47 146Q-90 121 -95 117Q-89 99 -54 80M298 356Q280 358 276 376M96 448L98 469Q109 471 123 466L122 446M37 416Q40 416 40 413L39 413Q33 405 61 409L87 417M190 44Q129 -56 204 -129Q259 -164 301 -97Q347 13 261 62Q226 71 200 53M71 444L71 451Q56 455 44 453Q36 413 18 377M43 431Q66 443 97 447Q131 445 158 445Q159 444 182 434Q196 425 213 417Q217 416 241 416Q243 414 243 401M316 -11Q423 24 431 164Q404 284 303 345Q301 347 301 376Q300 376 272 376Q271 376 242 399Q235 402 228 406Q221 411 219 416M-25 92Q-54 80 -54 80Q-63 56 -70 34Q-30 47 7 64Q10 64 38 35Q96 -26 162 -26" fill="none" stroke="#000000" data-pad="7" stroke-opacity="0.450980" stroke-width="7" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece5" data-channel="0">
+      <path id="piece5-0" d="M128 233Q100 233 7 284Q1 288 -4 293Q7 355 53 396Q55 398 58 405Q69 412 80 410Q108 396 123 369Q141 325 128 233M52 367Q54 362 58 357Q58 356 58 354Q54 344 49 335Q53 328 58 322Q60 317 60 313Q36 276 86 265Q102 258 110 258Q130 317 103 371Q75 395 52 367" fill="#0b0907" stroke="none" />
+      <path id="piece5-1" d="M128 239Q22 278 0 298Q7 380 81 404Q124 406 132 338Q138 280 128 240L128 239M17 297Q86 262 109 258Q136 369 85 380Q44 389 19 311L17 297" fill="#0b0907" stroke="none" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Iris • teinte" id="piece6" data-channel="2">
+      <path id="piece6-0" d="M60 356Q60 351 50 334Q67 316 50 300Q51 282 50 280Q33 283 14 296Q19 339 50 369Q59 364 60 356" fill="#e8a21c" stroke="none" data-fill="808080" />
+    </g>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="¾ avant · 2  /  Neutre" transform="translate(1732 634)" data-symbol="tete_neutre_2" data-origin="1732 634">
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece7" data-channel="1">
+      <path id="piece7-0" d="M74 -153Q-6 -132 3 -45Q12 40 94 32Q176 -24 131 -117Q110 -152 74 -152L74 -153" fill="#a39d8a" stroke="#000000" data-pad="6" data-fill="524f48" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece7-1" d="M52 -101Q-5 -85 7 -24Q26 43 81 11Q125 -52 67 -98Q60 -101 52 -101" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Peau • teinte" id="piece8" data-channel="3">
+      <path id="piece8-0" d="M30 444Q34 446 38 444Q45 426 46 403Q43 401 40 402L30 444" fill="#a19983" stroke="#000000" data-pad="6" data-fill="54514a" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece8-1" d="M214 -32Q57 -25 1 122Q-26 226 0 331Q5 360 3 389Q12 445 89 452Q175 449 250 403Q346 339 399 237Q418 155 408 112Q372 -12 243 -30L214 -32" fill="#f6f1e2" stroke="none" data-fill="808080" />
+      <path id="piece8-2" d="M208 424Q248 409 288 376L321 345Q348 315 347 308Q381 276 399 233Q410 191 412 147Q379 184 341 216Q310 237 274 250L246 332L232 373Q219 409 220 415Q214 420 208 424" fill="#a19983" stroke="none" data-fill="54514a" />
+      <path id="piece8-3" d="M-13 225Q-9 294 4 362Q-3 429 63 449Q134 465 234 412Q342 348 399 236Q415 159 411 130Q385 -6 248 -30Q92 -46 14 89Q-18 152 -13 225" fill="none" stroke="#000000" data-pad="6" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece9" data-channel="1">
+      <path id="piece9-0" d="M53 392Q31 324 56 305Q47 279 32 255Q12 206 6 203Q-1 200 -10 201Q-10 282 7 361Q6 398 14 412Q42 424 53 392M60 307Q63 350 58 392Q92 474 175 433Q210 417 215 333Q222 263 153 283Q92 293 60 307" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece10" data-channel="0">
+      <path id="piece10-0" d="M181 303L191 302Q194 333 186 364Q177 405 154 422L107 423Q85 408 75 369Q70 348 71 328L77 326L82 362Q89 396 109 410L150 409Q169 394 178 359Q185 331 181 303M33 343Q34 380 29 389Q24 398 16 373Q8 347 2 303Q-4 259 -4 223L1 238L7 300Q11 339 18 360Q25 382 29 375L33 343" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece10-1" d="M181 303Q185 331 178 359Q169 394 150 409L109 410Q89 396 82 362L77 326Q126 310 181 303M32 302L33 321L33 333L33 343L29 375Q25 382 18 360Q11 339 7 300L1 238Q15 282 32 302" fill="#ffffff" stroke="none" data-pad="6" />
+      <path id="piece10-2" d="M77 326L71 328Q70 348 75 369Q85 408 107 423L154 422Q177 405 186 364Q194 333 191 302L181 303Q185 331 178 359Q169 394 150 409L109 410Q89 396 82 362L77 326Q126 310 181 303M32 302L33 321L33 333L33 343Q34 380 29 389Q24 398 16 373Q8 347 2 303Q-4 259 -4 223L1 238Q15 282 32 302L35 306L38 269M33 343L29 375Q25 382 18 360Q11 339 7 300L1 238M71 328L69 328L71 294M80 432Q54 430 34 410M205 300L191 302" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Iris • teinte" id="piece11" data-channel="2">
+      <path id="piece11-0" d="M132 362L129 361Q123 363 120 366Q117 371 117 376L120 382L126 386L121 393Q111 405 101 401L98 400Q89 395 84 380Q78 366 79 349L79 343L84 324L122 313L128 325Q134 341 132 361L132 362M33 304L34 315L34 349L33 354L33 356L27 362Q22 360 18 345Q13 329 11 309L12 272L13 270L33 304" fill="#e8a21c" stroke="none" data-pad="6" data-fill="808080" />
+      <path id="piece11-1" d="M132 362L132 361Q134 341 128 325L122 313M84 324L79 343L79 349Q78 366 84 380Q89 395 98 400L101 401Q111 405 121 393L126 386M33 304L34 315L34 349L33 354L33 356L27 362Q22 360 18 345Q13 329 11 309L12 272L13 270" fill="#e8a21c" stroke="#000000" data-pad="6" data-fill="808080" data-stroke="000000" stroke-opacity="0.301961" stroke-width="6" />
+      <path id="piece11-2" d="M122 313L84 324M13 270L33 304" fill="#e8a21c" stroke="#000000" data-pad="6" data-fill="808080" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece12" data-channel="0">
+      <path id="piece12-0" d="M50 383Q26 383 34 400Q49 418 66 402Q71 395 64 388Q59 383 50 383" fill="#0b0907" stroke="none" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Peau • teinte" id="piece13" data-channel="3">
+      <path id="piece13-0" d="M306 342L313 383Q320 383 325 379L316 339Q310 339 306 342" fill="#a19983" stroke="#000000" data-pad="6" data-fill="54514a" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece13-1" d="M54 477Q58 480 64 480L71 439Q67 436 63 436L54 477" fill="#a19983" stroke="#000000" data-pad="6" data-fill="54514a" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece13-2" d="M77 492L93 495L98 454L84 451L77 492" fill="#a19983" stroke="#000000" data-pad="6" data-fill="54514a" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece13-3" d="M101 488L121 489L122 447L105 446L101 488" fill="#a19983" stroke="#000000" data-pad="6" data-fill="54514a" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece13-4" d="M238 393L242 434L259 431L252 391L238 393" fill="#a19983" stroke="#000000" data-pad="6" data-fill="54514a" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece13-5" d="M161 428L161 429L162 470L182 469L179 428L161 428" fill="#a19983" stroke="#000000" data-pad="6" data-fill="54514a" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece14" data-channel="1">
+      <path id="piece14-0" d="M275 -114Q195 -93 203 -6Q214 77 293 71Q375 18 333 -75Q311 -114 275 -114" fill="#a39d8a" stroke="#000000" data-pad="6" data-fill="524f48" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece14-1" d="M262 -61Q206 -44 215 17Q236 86 293 49Q334 -14 275 -58Q269 -61 262 -61" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Peau • teinte" id="piece15" data-channel="3">
+      <path id="piece15-0" d="M5 118Q38 189 82 123Q109 73 90 58Q89 57 61 59Q46 60 10 28Q5 58 7 72L14 93Q22 110 20 115Q18 116 5 118" fill="#f6f1e2" stroke="none" data-fill="808080" />
+      <path id="piece15-1" d="M76 57Q36 62 10 28Q5 58 7 72L14 93Q22 110 20 115Q18 116 5 118Q14 143 26 151" fill="none" stroke="#000000" data-pad="6" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="¾ avant · 2b  /  Neutre" transform="translate(2997 625)" data-symbol="tete_neutre_2b" data-origin="2997 625">
+    <g inkscape:groupmode="layer" inkscape:label="Peau • teinte" id="piece16" data-channel="3">
+      <path id="piece16-0" d="M57 407Q61 409 66 407Q73 385 73 365Q70 364 66 366L57 407" fill="#a19983" stroke="#000000" data-pad="6" data-fill="54514a" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece16-1" d="M362 372Q367 373 370 369L359 329Q356 328 353 331L361 372L362 372" fill="#a19983" stroke="#000000" data-pad="6" data-fill="54514a" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece17" data-channel="1">
+      <path id="piece17-0" d="M80 -142Q15 -123 15 -50Q12 23 76 46Q140 34 143 -36Q146 -73 131 -103Q112 -141 80 -141L80 -142" fill="#a39d8a" stroke="#000000" data-pad="6" data-fill="524f48" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece17-1" d="M65 -89Q22 -89 22 -26Q22 36 65 36Q107 36 107 -26Q107 -89 65 -89" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Peau • teinte" id="piece18" data-channel="3">
+      <path id="piece18-0" d="M238 -32Q108 -24 45 90Q19 153 33 221Q41 311 65 399Q99 463 172 471Q252 475 307 418Q366 339 394 247Q428 132 402 71Q351 -28 238 -32" fill="#f6f1e2" stroke="none" data-fill="808080" />
+      <path id="piece18-1" d="M291 434Q310 419 352 350Q399 261 413 160Q385 207 355 252Q340 336 303 412L291 434" fill="#a19983" stroke="none" data-fill="54514a" />
+      <path id="piece18-2" d="M35 225Q51 383 74 416Q112 466 174 471Q254 474 308 417Q402 292 415 136Q408 13 289 -24Q186 -54 94 26Q12 103 33 215L34 225L35 225" fill="none" stroke="#000000" data-pad="6" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece19" data-channel="1">
+      <path id="piece19-0" d="M153 341Q106 282 40 247Q56 399 89 430Q134 470 155 411Q153 398 150 385Q146 354 153 341M157 341Q164 375 160 409Q172 450 211 465Q297 455 322 374Q357 273 307 283L231 309Q163 334 157 341" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Coiffe et contours" id="piece20" data-channel="0">
+      <path id="piece20-0" d="M301 310L312 305L300 369Q284 412 258 434Q230 453 207 437Q184 423 177 380L176 355L184 351L185 363L184 371L190 397Q197 417 210 425L255 422Q278 403 292 365L301 310M130 348L133 369Q137 410 125 421Q114 433 93 407Q72 381 54 334L36 270L47 277L62 331Q77 373 93 396Q111 419 121 408L127 394L128 387L127 350L125 342L130 348" fill="#0b0706" stroke="none" data-pad="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece21" data-channel="0">
+      <path id="piece21-0" d="M301 310L292 365Q278 403 255 422L210 425Q197 417 190 397L184 371L185 363L184 351L301 310M47 277L81 302L125 342L127 350L128 387L127 394L121 408Q111 419 93 396Q77 373 62 331L47 277" fill="#ffffff" stroke="none" data-pad="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Coiffe et contours" id="piece22" data-channel="0">
+      <path id="piece22-0" d="M184 351L176 355L177 380Q184 423 207 437Q230 453 258 434Q284 412 300 369L312 305L301 310L292 365Q278 403 255 422L210 425Q197 417 190 397M184 351L301 310M176 355L175 355L175 324M130 348L133 369Q137 410 125 421Q114 433 93 407Q72 381 54 334L36 270L47 277L81 302L125 342L130 348L136 354L132 318M47 277L62 331Q77 373 93 396Q111 419 121 408L127 394" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece23" data-channel="0">
+      <path id="piece23-0" d="M190 397L184 371L185 363M127 394L128 387L127 350L125 342" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.301961" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Bouche" id="piece24" data-channel="0">
+      <path id="piece24-0" d="M129 439Q153 461 190 449" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Iris • teinte" id="piece25" data-channel="2">
+      <path id="piece25-0" d="M247 361L248 366L240 370L235 380L240 388L245 391L240 401L219 419Q206 422 197 407L190 397L184 371L185 363L187 350L240 331L247 361M83 334Q79 314 81 302L125 342L127 350L128 387L127 394Q124 400 118 397Q110 395 99 378L91 360Q95 364 97 360L99 354L94 342L84 334L83 334" fill="#e8a21c" stroke="none" data-pad="6" data-fill="808080" />
+      <path id="piece25-1" d="M247 361L240 331L187 350L185 363L184 371L190 397L197 407Q206 422 219 419L240 401L245 391L240 388L235 380L240 370L248 366L247 361M83 334Q79 314 81 302L125 342L127 350L128 387L127 394Q124 400 118 397Q110 395 99 378L91 360Q95 364 97 360L99 354L94 342L84 334L83 334" fill="#e8a21c" stroke="#000000" data-pad="6" data-fill="808080" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Coiffe et contours" id="piece26" data-channel="0">
+      <path id="piece26-0" d="M109 142Q130 99 148 53L150 144Q172 85 187 23Q181 61 193 142" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Bouche" id="piece27" data-channel="0">
+      <path id="piece27-0" d="M167 404Q142 405 150 422Q165 440 183 423Q187 416 181 410Q176 405 167 405L167 404" fill="#0b0907" stroke="none" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Peau • teinte" id="piece28" data-channel="3">
+      <path id="piece28-0" d="M79 454Q84 458 89 457L96 416Q92 413 88 413L79 454" fill="#a19983" stroke="#000000" data-pad="6" data-fill="54514a" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece28-1" d="M315 387L322 428Q328 428 333 424L325 384Q319 384 315 387" fill="#a19983" stroke="#000000" data-pad="6" data-fill="54514a" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece28-2" d="M122 486L137 489L143 448L130 445L122 486" fill="#a19983" stroke="#000000" data-pad="6" data-fill="54514a" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece28-3" d="M153 500L173 502L175 460L158 459L153 500" fill="#a19983" stroke="#000000" data-pad="6" data-fill="54514a" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece29" data-channel="1">
+      <path id="piece29-0" d="M337 -122Q272 -103 273 -31Q269 42 333 66Q397 53 401 -17Q404 -53 389 -83Q370 -122 337 -122" fill="#a39d8a" stroke="#000000" data-pad="6" data-fill="524f48" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece29-1" d="M334 -68Q292 -68 292 -6Q292 57 334 57Q377 57 377 -6Q377 -68 334 -68" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Peau • teinte" id="piece30" data-channel="3">
+      <path id="piece30-0" d="M248 429L252 470L270 467L263 426L248 429" fill="#a19983" stroke="#000000" data-pad="6" data-fill="54514a" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece30-1" d="M186 493L207 492L205 451L187 452L186 493" fill="#a19983" stroke="#000000" data-pad="6" data-fill="54514a" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Face · f  /  Neutre" transform="translate(4274 619)" data-symbol="tete_neutre_f" data-origin="4274 619">
+    <g inkscape:groupmode="layer" inkscape:label="Peau • teinte" id="piece31" data-channel="3">
+      <path id="piece31-0" d="M73 361Q78 363 83 360L91 319Q87 317 83 320L73 361" fill="#a19983" stroke="#000000" data-pad="6" data-fill="54514a" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece31-1" d="M224 -32Q94 -27 49 71Q28 122 43 176Q58 274 81 369Q105 407 149 420Q179 435 208 450Q245 456 276 434Q321 417 359 388Q381 355 384 315Q403 222 412 128Q403 20 301 -18Q260 -33 224 -32" fill="#f6f1e2" stroke="#000000" data-pad="6" data-fill="808080" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece32" data-channel="1">
+      <path id="piece32-0" d="M169 427Q233 395 221 320Q210 292 114 259Q49 238 69 306Q76 401 169 427M283 428Q376 400 384 302Q398 235 332 260Q227 296 227 333Q226 416 283 428" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece33" data-channel="0">
+      <path id="piece33-0" d="M357 277L365 274L354 334Q340 375 317 394Q293 413 274 400Q255 387 251 348L250 327L256 323L256 328L255 333Q254 354 262 367L267 375L278 388Q295 400 315 382Q334 365 347 330L357 277M199 329L198 347Q194 386 175 398Q157 412 132 393Q110 374 96 333Q85 302 85 274L94 277Q92 302 102 330Q115 365 134 382Q155 400 172 388L187 367Q194 354 193 333L193 332L193 325Q196 326 199 329" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece33-1" d="M357 277L347 330Q334 365 315 382Q295 400 278 388L267 375L262 367Q254 354 255 333L256 328L258 321L256 328L256 323L258 321Q281 306 304 297Q330 284 357 277M94 277Q118 284 145 297L191 323L193 325L193 332L193 333Q194 354 187 367L172 388Q155 400 134 382Q115 365 102 330Q92 302 94 277M191 323L193 332L191 323" fill="#ffffff" stroke="none" data-pad="6" />
+      <path id="piece33-2" d="M357 277L365 274L354 334Q340 375 317 394Q293 413 274 400Q255 387 251 348L250 327L245 329L250 288M267 375L278 388Q295 400 315 382Q334 365 347 330L357 277Q330 284 304 297Q281 306 258 321L256 323L256 328M250 327L256 323M199 329L201 329L196 284M199 329L198 347Q194 386 175 398Q157 412 132 393Q110 374 96 333Q85 302 85 274L94 277Q118 284 145 297L191 323L193 325Q196 326 199 329M193 325L193 332M187 367L172 388Q155 400 134 382Q115 365 102 330Q92 302 94 277M194 423Q222 433 257 423" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece33-3" d="M258 321L256 328L255 333Q254 354 262 367L267 375M193 332L193 333Q194 354 187 367M193 332L191 323" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.301961" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Iris • teinte" id="piece34" data-channel="2">
+      <path id="piece34-0" d="M304 298L305 301Q312 314 311 332L301 338L297 347L301 354L305 357L299 367L279 381Q271 382 267 376L262 369Q254 355 255 334L256 329L258 323L304 298M191 324L193 333L193 334Q194 355 187 369Q180 382 170 381Q159 381 149 367L143 356L146 352L150 346L146 336L137 332Q136 313 143 301L145 298L191 324" fill="#e8a21c" stroke="none" data-pad="6" data-fill="808080" />
+      <path id="piece34-1" d="M311 332Q312 314 305 301L304 298M258 323L256 329L255 334Q254 355 262 369L267 376Q271 382 279 381L299 367L305 357M191 324L193 333L193 334Q194 355 187 369Q180 382 170 381Q159 381 149 367L143 356M137 332Q136 313 143 301L145 298" fill="#e8a21c" stroke="#000000" data-pad="6" data-fill="808080" data-stroke="000000" stroke-opacity="0.301961" stroke-width="6" />
+      <path id="piece34-2" d="M304 298L258 323M145 298L191 324" fill="#e8a21c" stroke="#000000" data-pad="6" data-fill="808080" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Coiffe et contours" id="piece35" data-channel="0">
+      <path id="piece35-0" d="M177 151Q189 131 201 58Q213 95 223 147Q237 106 229 25Q257 107 265 141" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Peau • teinte" id="piece36" data-channel="3">
+      <path id="piece36-0" d="M77 416Q81 420 85 419L93 378Q91 375 87 375L77 416" fill="#a19983" stroke="#000000" data-pad="6" data-fill="54514a" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece36-1" d="M361 419Q365 420 369 416L359 375Q355 375 353 378L361 419" fill="#a19983" stroke="#000000" data-pad="6" data-fill="54514a" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece37" data-channel="0">
+      <path id="piece37-0" d="M223 387Q198 388 206 405Q222 422 239 406Q243 399 237 393Q232 388 223 388L223 387" fill="#0b0907" stroke="none" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece38" data-channel="1">
+      <path id="piece38-0" d="M86 -131Q26 -114 24 -47Q17 25 78 56Q137 51 146 -13Q161 -90 98 -130L86 -131" fill="#a39d8a" stroke="#000000" data-pad="6" data-fill="524f48" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece38-1" d="M80 -78Q38 -78 38 -14Q39 49 80 47Q122 46 121 -17Q119 -78 80 -78" fill="#fffff6" stroke="none" data-fill="808080" />
+      <path id="piece38-2" d="M360 -131Q300 -114 298 -47Q291 25 351 56Q411 51 420 -13Q435 -90 372 -130L360 -131" fill="#a39d8a" stroke="#000000" data-pad="6" data-fill="524f48" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece38-3" d="M366 -78Q324 -78 325 -14Q326 49 367 47Q409 46 408 -17Q406 -78 366 -78" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Peau • teinte" id="piece39" data-channel="3">
+      <path id="piece39-0" d="M304 424L310 466Q317 465 324 462L316 421Q310 422 304 424" fill="#a19983" stroke="#000000" data-pad="6" data-fill="54514a" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece39-1" d="M122 462Q129 465 136 466L142 424Q136 422 130 421L122 462" fill="#a19983" stroke="#000000" data-pad="6" data-fill="54514a" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece39-2" d="M212 503L234 503L232 461L214 461L212 503" fill="#a19983" stroke="#000000" data-pad="6" data-fill="54514a" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece39-3" d="M247 452L249 493L268 491L263 450L247 452" fill="#a19983" stroke="#000000" data-pad="6" data-fill="54514a" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece39-4" d="M178 491L197 493L199 452L183 450L178 491" fill="#a19983" stroke="#000000" data-pad="6" data-fill="54514a" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="¾ arrière · 4  /  Neutre" transform="translate(5580 652)" data-symbol="tete_neutre_4" data-origin="5580 652">
+    <g inkscape:groupmode="layer" inkscape:label="Peau • teinte" id="piece40" data-channel="3">
+      <path id="piece40-0" d="M-13 40Q12 116 57 91Q96 64 87 18Q86 16 49 3Q34 -3 -8 -48Q-13 -22 -11 -5L-5 16Q4 35 4 36Q3 40 -1 42Q-2 42 -13 40" fill="#f6f1e2" stroke="#000000" data-pad="6" data-fill="808080" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece41" data-channel="1">
+      <path id="piece41-0" d="M266 -164Q179 -143 192 -50Q214 40 298 15Q383 -62 308 -150Q289 -164 266 -164" fill="#a39d8a" stroke="#000000" data-pad="6" data-fill="524f48" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Peau • teinte" id="piece42" data-channel="3">
+      <path id="piece42-0" d="M230 -33Q89 -23 18 103Q-49 224 21 345Q30 376 36 408Q67 475 189 431Q314 382 400 278Q424 251 425 215Q460 72 335 -6Q286 -33 230 -33" fill="#f6f1e2" stroke="none" data-fill="808080" />
+      <path id="piece42-1" d="M428 201Q341 276 226 267Q171 263 119 245Q68 236 34 268Q16 285 9 318Q30 357 34 401Q61 457 124 449Q244 425 335 343Q392 302 422 239Q422 220 428 201" fill="#a19983" stroke="none" data-fill="54514a" />
+      <path id="piece42-2" d="M-1 143Q-36 248 21 343Q30 374 36 406Q69 461 133 447Q250 421 339 340Q393 300 422 240Q426 205 433 170Q433 33 306 -19Q156 -64 54 54Q14 99 -1 143" fill="none" stroke="#000000" data-pad="6" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="¾ arrière · 4 • Chevelure" transform="translate(5579 649)" data-symbol="cheveux_4" data-origin="5579 649">
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece43" data-channel="1">
+      <path id="piece43-0" d="M99 -116Q12 -95 24 -1Q46 88 131 63Q216 -14 140 -102Q121 -116 99 -116" fill="#a39d8a" stroke="#000000" data-pad="6" data-fill="524f48" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="¾ arrière · 4b  /  Neutre" transform="translate(6828 656)" data-symbol="tete_neutre_4b" data-origin="6828 656">
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece44" data-channel="1">
+      <path id="piece44-0" d="M332 -157Q251 -136 260 -48Q273 36 352 27Q434 -29 389 -122Q367 -157 332 -157" fill="#a39d8a" stroke="#000000" data-pad="6" data-fill="524f48" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Peau • teinte" id="piece45" data-channel="3">
+      <path id="piece45-0" d="M246 -33Q98 -22 33 112Q-3 193 33 343Q49 412 69 430Q101 458 177 451Q287 433 363 354Q438 257 446 135Q433 18 320 -20Q282 -33 246 -33" fill="#f6f1e2" stroke="none" data-fill="808080" />
+      <path id="piece45-1" d="M20 265Q27 344 58 417Q94 458 149 451Q224 454 310 400Q395 346 434 215L439 194Q411 231 373 257Q290 298 136 247Q85 230 46 245Q35 250 20 265" fill="#a19983" stroke="none" data-fill="54514a" />
+      <path id="piece45-2" d="M29 122Q-7 218 47 393Q70 455 138 451Q215 454 282 415Q380 364 418 259Q494 80 364 0Q227 -74 103 21Q51 66 29 122" fill="none" stroke="#000000" data-pad="6" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="¾ arrière · 4b • Chevelure" transform="translate(6842 655)" data-symbol="cheveux_4b" data-origin="6842 655">
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece46" data-channel="1">
+      <path id="piece46-0" d="M76 -130Q-5 -108 4 -20Q17 64 96 55Q178 -1 133 -94Q111 -129 76 -129L76 -130" fill="#a39d8a" stroke="#000000" data-pad="6" data-fill="524f48" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Dos · d  /  Neutre" transform="translate(8130 645)" data-symbol="tete_neutre_d" data-origin="8130 645">
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece47" data-channel="1">
+      <path id="piece47-0" d="M364 -145Q304 -127 302 -60Q295 12 355 43Q415 38 424 -26Q439 -103 376 -143L364 -144L364 -145" fill="#a39d8a" stroke="#000000" data-pad="6" data-fill="524f48" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece47-1" d="M90 -145Q30 -127 28 -60Q21 12 82 43Q141 38 150 -26Q165 -103 102 -143L90 -144L90 -145" fill="#a39d8a" stroke="#000000" data-pad="6" data-fill="524f48" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Peau • teinte" id="piece48" data-channel="3">
+      <path id="piece48-0" d="M222 -32Q99 -27 54 63Q27 127 46 197Q56 278 75 359Q84 392 133 416Q203 451 227 450Q256 448 320 413Q376 386 380 323Q401 223 413 122Q400 23 307 -15Q260 -33 222 -32" fill="#f6f1e2" stroke="none" data-fill="808080" />
+      <path id="piece48-1" d="M52 243Q72 364 87 384Q102 404 192 443Q236 459 277 433Q354 399 368 371Q379 348 393 252Q288 350 151 308Q94 287 52 243" fill="#a19983" stroke="none" data-fill="54514a" />
+      <path id="piece48-2" d="M51 236Q74 361 81 374Q95 400 174 435Q228 465 281 432Q356 398 369 369Q399 246 413 120Q398 20 303 -17Q192 -56 97 11Q16 85 45 192Q52 232 51 236" fill="none" stroke="#000000" data-pad="6" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Profil · 3  /  Expression 01" transform="translate(328 1622)" data-symbol="tete_expression01_3" data-origin="328 1622">
+    <use xlink:href="#piece1" inkscape:label="Coiffe et détails • clone" />
+    <use xlink:href="#piece2" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece3" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece4" inkscape:label="Coiffe et contours • clone" />
+    <use xlink:href="#piece5" inkscape:label="Yeux et sourcils • clone" />
+    <use xlink:href="#piece6" inkscape:label="Iris • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Profil · 3  /  Expression 02" transform="translate(1328 1622)" data-symbol="tete_expression02_3" data-origin="1328 1622">
+    <use xlink:href="#piece1" inkscape:label="Coiffe et détails • clone" />
+    <use xlink:href="#piece2" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece3" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece4" inkscape:label="Coiffe et contours • clone" />
+    <use xlink:href="#piece5" inkscape:label="Yeux et sourcils • clone" />
+    <use xlink:href="#piece6" inkscape:label="Iris • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece49" data-channel="1">
+      <path id="piece49-0" d="M140 284L135 220L-19 220L-6 323Q-4 323 7 323Q11 337 12 339L140 284" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece50" data-channel="0">
+      <path id="piece50-0" d="M139 288Q138 283 136 281Q66 298 11 335Q11 341 14 344Q62 330 139 288" fill="#15100f" stroke="none" />
+    </g>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Profil · 3  /  Expression 03" transform="translate(2328 1622)" data-symbol="tete_expression03_3" data-origin="2328 1622">
+    <use xlink:href="#piece1" inkscape:label="Coiffe et détails • clone" />
+    <use xlink:href="#piece2" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece3" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece4" inkscape:label="Coiffe et contours • clone" />
+    <use xlink:href="#piece5" inkscape:label="Yeux et sourcils • clone" />
+    <use xlink:href="#piece6" inkscape:label="Iris • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece51" data-channel="1">
+      <path id="piece51-0" d="M142 299L135 220L-19 219Q-15 264 -6 308L142 299" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece52" data-channel="0">
+      <path id="piece52-0" d="M139 303Q140 299 139 297Q67 290 -4 304Q0 313 65 310L139 303" fill="#15100f" stroke="none" />
+    </g>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Profil · 3  /  Expression 04" transform="translate(3328 1622)" data-symbol="tete_expression04_3" data-origin="3328 1622">
+    <use xlink:href="#piece1" inkscape:label="Coiffe et détails • clone" />
+    <use xlink:href="#piece2" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece3" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece4" inkscape:label="Coiffe et contours • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece53" data-channel="0">
+      <path id="piece53-0" d="M138 362Q117 292 50 296Q5 314 18 361Q19 361 27 359Q44 298 102 333Q108 338 129 366Q131 365 138 362" fill="#15100f" stroke="none" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece54" data-channel="1">
+      <path id="piece54-0" d="M118 266L118 265Q95 265 71 265L37 259L20 253Q9 249 5 250Q18 276 86 274Q103 274 118 267L118 266" fill="#83837d" stroke="none" data-fill="424241" />
+    </g>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Profil · 3  /  Expression 05" transform="translate(4328 1622)" data-symbol="tete_expression05_3" data-origin="4328 1622">
+    <use xlink:href="#piece1" inkscape:label="Coiffe et détails • clone" />
+    <use xlink:href="#piece2" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece3" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece4" inkscape:label="Coiffe et contours • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece55" data-channel="0">
+      <path id="piece55-0" d="M57 245Q-11 265 10 333Q24 410 99 394Q162 334 104 265Q84 245 57 245" fill="#15100f" stroke="none" />
+      <path id="piece55-1" d="M61 265Q7 283 26 340Q54 400 105 362Q124 336 109 302Q93 265 61 266L61 265" fill="#ffffff" stroke="none" />
+    </g>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Profil · 3  /  Expression 06" transform="translate(5328 1622)" data-symbol="tete_expression06_3" data-origin="5328 1622">
+    <use xlink:href="#piece1" inkscape:label="Coiffe et détails • clone" />
+    <use xlink:href="#piece2" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece3" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece4" inkscape:label="Coiffe et contours • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece56" data-channel="0">
+      <path id="piece56-0" d="M136 354Q114 275 39 291Q24 299 16 317Q12 326 11 334Q11 348 9 352Q14 355 17 352Q50 281 111 333L129 358Q134 357 136 354" fill="#15100f" stroke="none" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece57" data-channel="1">
+      <path id="piece57-0" d="M111 254L111 253Q93 238 59 239Q15 241 12 259L54 249Q83 249 110 255L111 254" fill="#83837d" stroke="none" data-fill="424241" />
+    </g>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Profil · 3  /  Expression 07" transform="translate(6328 1622)" data-symbol="tete_expression07_3" data-origin="6328 1622">
+    <use xlink:href="#piece1" inkscape:label="Coiffe et détails • clone" />
+    <use xlink:href="#piece2" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece3" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece4" inkscape:label="Coiffe et contours • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece58" data-channel="1">
+      <path id="piece58-0" d="M65 250Q-8 264 11 340Q38 411 104 384Q157 321 96 262Q81 252 65 251L65 250" fill="#d7d7ce" stroke="none" data-fill="6c6c6b" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece59" data-channel="0">
+      <path id="piece59-0" d="M134 336Q132 332 127 332Q100 414 34 364Q23 349 11 336Q21 407 91 404Q132 391 134 336" fill="#15100f" stroke="none" />
+    </g>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Profil · 3  /  Expression 08" transform="translate(7328 1622)" data-symbol="tete_expression08_3" data-origin="7328 1622">
+    <use xlink:href="#piece1" inkscape:label="Coiffe et détails • clone" />
+    <use xlink:href="#piece2" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece3" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece4" inkscape:label="Coiffe et contours • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece60" data-channel="0">
+      <path id="piece60-0" d="M57 244Q-11 265 10 334Q22 408 96 397Q158 346 114 274Q89 243 57 244" fill="#15100f" stroke="none" />
+      <path id="piece60-1" d="M58 261Q8 280 21 334Q39 393 94 376Q144 320 85 269Q71 261 58 261" fill="#ffffff" stroke="none" />
+      <path id="piece60-2" d="M73 327Q62 321 60 321Q59 329 63 333Q65 333 73 327" fill="#15100f" stroke="none" />
+      <path id="piece60-3" d="M81 335Q76 327 73 326Q71 327 62 334Q73 340 81 335" fill="#15100f" stroke="none" />
+      <path id="piece60-4" d="M88 313L78 315Q75 321 75 327Q77 333 80 336Q88 331 88 313" fill="#15100f" stroke="none" />
+      <path id="piece60-5" d="M88 314Q85 300 71 292Q67 296 66 302Q76 314 78 316Q83 317 87 315L88 314" fill="#15100f" stroke="none" />
+      <path id="piece60-6" d="M66 301Q70 298 71 292Q55 283 42 298Q43 302 50 305Q54 302 59 301Q62 302 66 301" fill="#15100f" stroke="none" />
+      <path id="piece60-7" d="M46 334Q44 317 51 305L41 297Q31 317 35 337L46 334" fill="#15100f" stroke="none" />
+      <path id="piece60-8" d="M68 360Q54 352 45 333Q39 334 34 337Q44 362 63 370Q66 367 68 360" fill="#15100f" stroke="none" />
+      <path id="piece60-9" d="M106 359L97 352Q86 359 67 361Q65 364 63 370Q86 377 106 359" fill="#15100f" stroke="none" />
+      <path id="piece60-10" d="M114 304Q112 303 104 305Q104 337 97 352Q100 357 105 358Q126 334 114 304" fill="#15100f" stroke="none" />
+      <path id="piece60-11" d="M113 304Q111 287 85 261L77 270Q94 286 104 307Q111 305 113 304" fill="#15100f" stroke="none" />
+    </g>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Profil · 3  /  Expression 09" transform="translate(8328 1622)" data-symbol="tete_expression09_3" data-origin="8328 1622">
+    <use xlink:href="#piece1" inkscape:label="Coiffe et détails • clone" />
+    <use xlink:href="#piece2" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece3" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece4" inkscape:label="Coiffe et contours • clone" />
+    <use xlink:href="#piece5" inkscape:label="Yeux et sourcils • clone" />
+    <use xlink:href="#piece6" inkscape:label="Iris • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece61" data-channel="1">
+      <path id="piece61-0" d="M140 279L135 220L-19 220L-6 323Q-5 323 5 324Q5 324 10 330L140 279" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece62" data-channel="0">
+      <path id="piece62-0" d="M137 277L136 276Q69 291 10 326Q8 329 10 334Q23 332 76 310Q129 288 138 278L137 277" fill="#15100f" stroke="none" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Bouche" id="piece63" data-channel="0">
+      <path id="piece63-0" d="M112 435L118 396L45 388L48 429L80 450L112 435" fill="#8d2b26" stroke="none" />
+      <path id="piece63-1" d="M118 396L45 388L48 408L115 414Q119 406 118 396" fill="#ffffff" stroke="none" />
+    </g>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="¾ avant · 2  /  Expression 01" transform="translate(302 2464)" data-symbol="tete_expression01_2" data-origin="302 2464">
+    <use xlink:href="#piece7" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece8" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece9" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece10" inkscape:label="Yeux et sourcils • clone" />
+    <use xlink:href="#piece11" inkscape:label="Iris • clone" />
+    <use xlink:href="#piece12" inkscape:label="Yeux et sourcils • clone" />
+    <use xlink:href="#piece13" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece14" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece15" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="¾ avant · 2  /  Expression 02" transform="translate(1302 2464)" data-symbol="tete_expression02_2" data-origin="1302 2464">
+    <use xlink:href="#piece7" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece8" inkscape:label="Peau • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece64" data-channel="1">
+      <path id="piece64-0" d="M53 393Q30 325 56 305Q47 279 32 255Q12 206 6 203Q-1 200 -10 201Q-10 282 7 361Q6 398 14 412Q41 423 53 393M60 307Q63 351 58 394Q90 472 171 435Q213 419 215 326Q217 263 153 283Q92 293 60 307" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece65" data-channel="0">
+      <path id="piece65-0" d="M181 313L190 309Q192 336 185 364Q176 405 153 422L106 423Q84 408 74 369L71 351L78 350L80 362Q88 396 108 410L149 409Q168 394 177 359L181 313M1 250L7 300Q11 339 18 360Q25 382 29 375L33 343Q34 380 29 389Q24 398 16 373Q8 347 2 303L-4 232L1 250" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece65-1" d="M181 313L177 359Q168 394 149 409L108 410Q88 396 80 362L78 350Q131 339 181 313M1 250L33 342L33 343L29 375Q25 382 18 360Q11 339 7 300L1 250" fill="#ffffff" stroke="none" data-pad="6" />
+      <path id="piece65-2" d="M-4 232L-7 220M190 309L202 301M78 350L71 351L74 369Q84 408 106 423L153 422Q176 405 185 364Q192 336 190 309L181 313L177 359Q168 394 149 409L108 410Q88 396 80 362L78 350Q131 339 181 313M33 343L33 342L1 250L7 300Q11 339 18 360Q25 382 29 375L33 343Q34 380 29 389Q24 398 16 373Q8 347 2 303L-4 232L1 250M71 351L67 352Q67 278 80 237M80 435Q57 419 34 418M33 342L35 218" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Iris • teinte" id="piece66" data-channel="2">
+      <path id="piece66-0" d="M34 330L33 348L33 349L33 350L26 362Q21 360 17 345Q12 329 10 309L11 278L33 342L34 330M126 386L121 393Q111 405 101 401L96 398L84 380L79 356L79 350L131 335L132 361L132 362L128 361Q122 363 119 366Q116 371 116 376L119 382L126 386" fill="#e8a21c" stroke="none" data-pad="6" data-fill="808080" />
+      <path id="piece66-1" d="M34 330L33 348L33 349L33 350L26 362Q21 360 17 345Q12 329 10 309L11 278M79 350L79 356L84 380L96 398L101 401Q111 405 121 393L126 386M132 362L132 361L131 335" fill="#e8a21c" stroke="#000000" data-pad="6" data-fill="808080" data-stroke="000000" stroke-opacity="0.301961" stroke-width="6" />
+      <path id="piece66-2" d="M11 278L33 342L34 330M131 335L79 350" fill="#e8a21c" stroke="#000000" data-pad="6" data-fill="808080" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <use xlink:href="#piece12" inkscape:label="Yeux et sourcils • clone" />
+    <use xlink:href="#piece13" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece14" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece15" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="¾ avant · 2  /  Expression 03" transform="translate(2302 2464)" data-symbol="tete_expression03_2" data-origin="2302 2464">
+    <use xlink:href="#piece7" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece8" inkscape:label="Peau • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece67" data-channel="1">
+      <path id="piece67-0" d="M53 393Q32 332 51 270Q54 248 26 235Q21 217 8 204Q0 200 -10 201Q-9 282 7 362Q4 396 15 413Q41 422 53 393M56 271Q66 332 58 393Q80 462 150 442Q224 422 214 305Q201 266 155 283Q118 293 89 263Q70 250 56 271" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece68" data-channel="0">
+      <path id="piece68-0" d="M181 327L177 359Q168 394 149 409L108 410Q88 396 80 362Q72 328 80 293L83 287Q132 323 181 327M1 263L27 260L27 263L30 289L30 298L32 321L32 333L32 343L28 375Q24 382 17 360Q10 339 6 300L1 263" fill="#ffffff" stroke="none" data-pad="6" />
+      <path id="piece68-1" d="M181 327L191 327L185 364Q176 405 153 422L106 423Q84 408 74 369Q64 329 74 288L76 282L83 287L80 293Q72 328 80 362Q88 396 108 410L149 409Q168 394 177 359L181 327M32 343Q33 380 28 389Q23 398 15 373Q7 347 1 303L-3 257L1 263L6 300Q10 339 17 360Q24 382 28 375L32 343" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece68-2" d="M191 327L197 327M83 287L76 282L74 288Q64 329 74 369Q84 408 106 423L153 422Q176 405 185 364L191 327L181 327L177 359Q168 394 149 409L108 410Q88 396 80 362Q72 328 80 293L83 287Q132 323 181 327M76 282L69 277L73 224M27 260L32 254L34 202M1 263L27 260L27 263L30 289L30 298L32 321L32 333L32 343Q33 380 28 389Q23 398 15 373Q7 347 1 303L-3 257L1 263L6 300Q10 339 17 360Q24 382 28 375L32 343M78 434Q55 418 32 417" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Iris • teinte" id="piece69" data-channel="2">
+      <path id="piece69-0" d="M17 304Q19 294 24 295L29 309L32 338L30 364L24 374L17 360L15 331L17 304M120 390L116 398Q110 408 103 406L91 390L88 361Q89 345 93 335Q100 327 106 328L118 344L122 372L121 372L121 373L121 371L119 372Q116 373 113 376L111 378L110 384L113 389L119 390L120 390M119 377L122 376L122 377L119 377" fill="#e8a21c" stroke="none" data-pad="6" data-fill="808080" />
+      <path id="piece69-1" d="M17 304Q19 294 24 295L29 309L32 338L30 364L24 374L17 360L15 331L17 304M122 372L118 344L106 328Q100 327 93 335Q89 345 88 361L91 390L103 406Q110 408 116 398L120 390" fill="#e8a21c" stroke="#000000" data-pad="6" data-fill="808080" data-stroke="000000" stroke-opacity="0.301961" stroke-width="6" />
+    </g>
+    <use xlink:href="#piece12" inkscape:label="Yeux et sourcils • clone" />
+    <use xlink:href="#piece13" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece14" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece15" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="¾ avant · 2  /  Expression 04" transform="translate(3302 2464)" data-symbol="tete_expression04_2" data-origin="3302 2464">
+    <use xlink:href="#piece7" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece8" inkscape:label="Peau • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece70" data-channel="1">
+      <path id="piece70-0" d="M52 395Q43 381 45 359Q40 334 49 312Q51 309 56 305Q47 279 32 255Q12 206 6 203Q-1 200 -10 201Q-10 282 7 361Q6 398 14 412Q39 423 52 395M60 307Q81 377 56 395Q94 473 174 434Q176 433 187 422Q195 417 201 412Q212 400 215 328Q218 263 153 283Q92 293 60 307" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Bouche" id="piece71" data-channel="0">
+      <path id="piece71-0" d="M70 441Q46 401 23 415" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece72" data-channel="0">
+      <path id="piece72-0" d="M180 359L167 339Q153 324 129 324Q94 324 79 348L73 360L73 361L70 372L80 389Q100 352 124 354Q151 350 184 396L187 387L180 359" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece72-1" d="M79 216Q76 263 99 274L141 289" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece72-2" d="M1 293L2 317L4 329Q12 299 23 315Q32 327 43 372L45 360L43 347L43 346L39 331Q30 300 17 283Q9 271 4 280L1 293" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece72-3" d="M53 204Q39 252 24 244L10 235" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece72-4" d="M-8 311L-6 324L0 331L9 331L14 321L12 309L3 302L-5 301L-8 311" fill="#ffffff" stroke="none" data-pad="6" />
+      <path id="piece72-5" d="M166 391L171 401L183 403Q190 402 194 396L198 385L192 374L180 372L169 378L166 391" fill="#ffffff" stroke="none" data-pad="6" />
+      <path id="piece72-6" d="M50 383Q26 383 34 400Q49 418 66 402Q71 395 64 388Q59 383 50 383" fill="#0b0907" stroke="none" />
+    </g>
+    <use xlink:href="#piece13" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece14" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece15" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="¾ avant · 2  /  Expression 05" transform="translate(4302 2464)" data-symbol="tete_expression05_2" data-origin="4302 2464">
+    <use xlink:href="#piece7" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece8" inkscape:label="Peau • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece73" data-channel="1">
+      <path id="piece73-0" d="M53 397Q32 344 56 293Q53 238 28 191Q11 174 -9 189Q-12 276 7 361Q5 397 14 412Q38 422 53 397M58 397Q91 479 181 431Q216 412 216 343Q222 274 156 247Q90 232 61 294Q64 325 64 357L58 397" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Bouche" id="piece74" data-channel="0">
+      <path id="piece74-0" d="M80 434Q57 418 34 417" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece75" data-channel="0">
+      <path id="piece75-0" d="M76 317Q67 349 76 379Q86 411 108 424L155 422Q178 408 187 377Q197 345 189 315Q179 284 155 272Q132 259 109 272Q86 286 76 317" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece75-1" d="M76 317Q67 349 76 379Q86 411 108 424L155 422Q178 408 187 377Q197 345 189 315Q179 284 155 272Q132 259 109 272Q86 286 76 317" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece75-2" d="M83 374Q90 401 110 411L151 410Q170 398 179 372Q187 345 179 318Q171 292 151 281L110 282Q91 294 83 320Q74 347 83 374" fill="#ffffff" stroke="none" data-pad="6" />
+      <path id="piece75-3" d="M83 374Q90 401 110 411L151 410Q170 398 179 372Q187 345 179 318Q171 292 151 281L110 282Q91 294 83 320Q74 347 83 374" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece75-4" d="M31 280L18 222Q10 199 6 208Q-1 216 0 247Q0 279 7 316Q12 354 19 374Q26 394 32 387L38 348L31 280" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece75-5" d="M31 280L38 348L32 387Q26 394 19 374Q12 354 7 316Q0 279 0 247Q-1 216 6 208Q10 199 18 222L31 280" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece75-6" d="M33 341L29 282L17 232Q11 213 6 220Q1 226 1 254L7 313L17 363Q25 381 29 375Q34 369 33 341" fill="#ffffff" stroke="none" data-pad="6" />
+      <path id="piece75-7" d="M33 341Q34 369 29 375Q25 381 17 363L7 313L1 254Q1 226 6 220Q11 213 17 232L29 282L33 341" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece75-8" d="M50 383Q26 383 34 400Q49 418 66 402Q71 395 64 388Q59 383 50 383" fill="#0b0907" stroke="none" />
+    </g>
+    <use xlink:href="#piece13" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece14" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece15" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="¾ avant · 2  /  Expression 06" transform="translate(5302 2464)" data-symbol="tete_expression06_2" data-origin="5302 2464">
+    <use xlink:href="#piece7" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece8" inkscape:label="Peau • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece76" data-channel="1">
+      <path id="piece76-0" d="M48 404Q28 378 43 350Q43 335 44 321Q47 312 56 305Q47 279 32 255Q12 206 6 203Q-1 200 -10 201Q-10 282 7 361Q6 398 14 412Q34 420 48 404M60 307Q68 347 64 386Q59 395 52 404Q74 426 99 445Q168 457 203 401Q231 312 208 287Q197 275 134 287L60 307" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Bouche" id="piece77" data-channel="0">
+      <path id="piece77-0" d="M72 418Q35 455 26 401" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece78" data-channel="0">
+      <path id="piece78-0" d="M174 364L161 344Q147 329 122 329Q88 329 73 354L67 365L67 366L63 377L74 394Q93 358 118 359Q145 356 178 402L181 392L174 364" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece78-1" d="M74 266Q87 236 109 245Q133 256 144 292" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece78-2" d="M17 320Q27 332 39 377L41 365L39 352L38 351L34 336L13 288Q3 277 -1 285L-3 298L-3 323L0 334Q7 304 17 320" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece78-3" d="M28 250Q19 212 12 211Q4 211 6 240" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece78-4" d="M50 383Q26 383 34 400Q49 418 66 402Q71 395 64 388Q59 383 50 383" fill="#0b0907" stroke="none" />
+    </g>
+    <use xlink:href="#piece13" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece14" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece15" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="¾ avant · 2  /  Expression 07" transform="translate(6302 2464)" data-symbol="tete_expression07_2" data-origin="6302 2464">
+    <use xlink:href="#piece7" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece8" inkscape:label="Peau • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece79" data-channel="1">
+      <path id="piece79-0" d="M52 396Q28 306 57 269Q48 186 10 184Q0 183 -9 189Q-12 276 7 361Q5 397 14 412Q39 422 52 396M61 270Q63 322 65 374L57 394Q52 410 89 439Q116 460 174 434Q200 422 211 374Q230 292 190 278Q182 273 174 265Q120 223 61 270" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Bouche" id="piece80" data-channel="0">
+      <path id="piece80-0" d="M72 436L24 407" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece81" data-channel="0">
+      <path id="piece81-0" d="M178 303Q138 247 77 287Q61 330 79 394Q142 426 174 395Q203 365 178 303" fill="#000000" stroke="none" data-pad="6" fill-opacity="0.152941" />
+      <path id="piece81-1" d="M69 382Q93 421 130 424Q170 424 180 395L163 382Q152 405 133 406Q106 409 73 377L69 382" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece81-2" d="M73 308Q88 285 118 290Q84 266 73 308" fill="#000000" stroke="none" data-pad="6" fill-opacity="0.301961" />
+      <path id="piece81-3" d="M0 214Q-9 259 1 310Q12 361 32 372Q39 319 33 268Q13 186 0 214" fill="#000000" stroke="none" data-pad="6" fill-opacity="0.152941" />
+      <path id="piece81-4" d="M39 367L38 359Q27 371 17 348Q11 334 8 303L2 305Q6 342 18 367Q31 390 39 367" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece81-5" d="M34 289Q31 240 21 241Q30 257 34 289" fill="#000000" stroke="none" data-pad="6" fill-opacity="0.301961" />
+      <path id="piece81-6" d="M50 383Q26 383 34 400Q49 418 66 402Q71 395 64 388Q59 383 50 383" fill="#0b0907" stroke="none" />
+    </g>
+    <use xlink:href="#piece13" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece14" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece15" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="¾ avant · 2  /  Expression 08" transform="translate(7302 2464)" data-symbol="tete_expression08_2" data-origin="7302 2464">
+    <use xlink:href="#piece7" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece8" inkscape:label="Peau • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece82" data-channel="1">
+      <path id="piece82-0" d="M54 394Q32 330 54 293Q33 176 -9 190Q-12 276 7 361Q5 398 14 412Q34 420 54 394M58 293Q69 344 58 394Q90 475 175 433Q210 416 215 332Q225 285 183 278Q174 271 164 263Q96 222 58 293" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Bouche" id="piece83" data-channel="0">
+      <path id="piece83-0" d="M75 434Q52 418 29 417" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece84" data-channel="0">
+      <path id="piece84-0" d="M1 267Q0 241 9 236L17 257L31 331L30 358L24 356L24 357L18 346L14 319L14 303L16 308L22 308L17 289L11 282L8 306L14 354L28 381L29 378L34 381L37 360L34 321Q26 259 13 224L0 211Q-8 223 -5 274L11 369L1 267" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece84-1" d="M95 306L118 294Q134 292 163 318L171 349L160 370L161 372L148 379L132 370L128 351L134 346L142 327L130 325L117 341L120 376L146 401L177 378L176 374L185 355L181 327L165 295Q133 263 102 273L76 309Q67 354 89 393L111 413L146 428L109 392L95 364Q87 340 95 306" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece84-2" d="M50 383Q26 383 34 400Q49 418 66 402Q71 395 64 388Q59 383 50 383" fill="#0b0907" stroke="none" />
+    </g>
+    <use xlink:href="#piece13" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece14" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece15" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="¾ avant · 2  /  Expression 09" transform="translate(8302 2464)" data-symbol="tete_expression09_2" data-origin="8302 2464">
+    <use xlink:href="#piece7" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece8" inkscape:label="Peau • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece85" data-channel="1">
+      <path id="piece85-0" d="M52 396Q22 318 56 300Q44 277 32 254Q26 220 2 200Q-3 198 -10 197Q-10 280 7 361Q5 398 14 412Q39 422 52 396M60 302Q64 372 56 396Q93 479 176 433Q212 413 215 328Q217 260 147 280Q103 288 60 302" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece86" data-channel="0">
+      <path id="piece86-0" d="M29 340Q30 377 25 386Q19 395 12 370Q3 344 -2 300Q-8 256 -8 220L-3 235L2 297Q7 335 14 357Q21 379 25 372L29 340M177 300L186 299Q190 330 182 361Q172 402 150 419L103 420Q80 405 71 365Q65 345 67 325L73 323L77 359Q85 393 105 407L146 406Q165 391 174 356Q181 328 177 300" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece86-1" d="M-3 235Q11 279 28 299L29 318L29 330L29 340L25 372Q21 379 14 357Q7 335 2 297L-3 235M177 300Q181 328 174 356Q165 391 146 406L105 407Q85 393 77 359L73 323Q122 306 177 300" fill="#ffffff" stroke="none" data-pad="6" />
+      <path id="piece86-2" d="M28 299L31 303L33 266M-3 235Q11 279 28 299L29 318L29 330L29 340Q30 377 25 386Q19 395 12 370Q3 344 -2 300Q-8 256 -8 220L-3 235L2 297Q7 335 14 357Q21 379 25 372L29 340M67 325L64 325L67 290M73 323L67 325Q65 345 71 365Q80 405 103 420L150 419Q172 402 182 361Q190 330 186 299L177 300Q181 328 174 356Q165 391 146 406L105 407Q85 393 77 359L73 323Q122 306 177 300M186 299L200 297" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Bouche" id="piece87" data-channel="0">
+      <path id="piece87-0" d="M23 428Q34 422 53 425Q74 425 92 437L92 438L70 438Q42 436 23 428" fill="#ffffff" stroke="none" data-pad="6" />
+      <path id="piece87-1" d="M23 428Q42 436 70 438L92 438L92 437Q104 442 110 455L111 460Q109 466 95 465Q49 459 38 450L25 437L23 428" fill="#993333" stroke="none" data-pad="6" />
+      <path id="piece87-2" d="M92 437Q74 425 53 425Q34 422 23 428Q42 436 70 438L92 438L92 437Q104 442 110 455L111 460Q109 466 95 465Q49 459 38 450L25 437L23 428" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Iris • teinte" id="piece88" data-channel="2">
+      <path id="piece88-0" d="M132 358L129 357Q123 359 120 362Q117 366 117 372L120 378L126 381L121 389Q111 401 101 396L98 395Q89 391 84 376Q78 362 79 345L79 339L84 319L122 309L128 320Q134 336 132 357L132 358M33 300L34 311L34 345L33 349L33 351L27 358Q22 356 18 341Q13 325 11 304L12 268L13 266L33 300" fill="#e8a21c" stroke="none" data-pad="6" data-fill="808080" />
+      <path id="piece88-1" d="M132 358L132 357Q134 336 128 320L122 309M84 319L79 339L79 345Q78 362 84 376Q89 391 98 395L101 396Q111 401 121 389L126 381M33 300L34 311L34 345L33 349L33 351L27 358Q22 356 18 341Q13 325 11 304L12 268L13 266" fill="#e8a21c" stroke="#000000" data-pad="6" data-fill="808080" data-stroke="000000" stroke-opacity="0.301961" stroke-width="6" />
+      <path id="piece88-2" d="M122 309L84 319M13 266L33 300" fill="#e8a21c" stroke="#000000" data-pad="6" data-fill="808080" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <use xlink:href="#piece12" inkscape:label="Yeux et sourcils • clone" />
+    <use xlink:href="#piece13" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece14" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece15" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="¾ avant · 2b  /  Expression 01" transform="translate(283 3315)" data-symbol="tete_expression01_2b" data-origin="283 3315">
+    <use xlink:href="#piece16" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece17" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece18" inkscape:label="Peau • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece89" data-channel="1">
+      <path id="piece89-0" d="M154 339Q149 330 102 287Q60 250 40 247Q56 399 90 431Q133 469 156 415Q156 415 152 394Q144 355 154 339M158 339Q167 376 161 412Q174 452 213 465Q322 444 334 330Q345 265 282 292Q165 333 158 339" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Coiffe et contours" id="piece90" data-channel="0">
+      <path id="piece90-0" d="M309 415L306 419Q251 474 158 470Q58 440 54 358L53 356M354 352L309 415" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece90-1" d="M304 310L314 305L302 369Q286 412 260 434Q232 453 209 437Q186 423 179 380L178 355L186 351L187 363L186 371L192 397Q199 417 213 425L258 422Q280 403 294 365L304 310M127 342L132 348L136 369Q139 410 127 421Q116 433 95 407Q75 381 56 334L38 270L49 277L64 331Q79 373 95 396Q113 419 123 408L129 394L130 387L129 350L127 342" fill="#0b0706" stroke="none" data-pad="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece91" data-channel="0">
+      <path id="piece91-0" d="M304 310L294 365Q280 403 258 422L213 425Q199 417 192 397L186 371L187 363L186 351L304 310M49 277L83 302L127 342L129 350L130 387L129 394L123 408Q113 419 95 396Q79 373 64 331L49 277" fill="#ffffff" stroke="none" data-pad="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Coiffe et contours" id="piece92" data-channel="0">
+      <path id="piece92-0" d="M178 355L177 355L177 324M186 351L178 355L179 380Q186 423 209 437Q232 453 260 434Q286 412 302 369L314 305L304 310L294 365Q280 403 258 422L213 425Q199 417 192 397M186 351L304 310M132 348L138 354L134 318M127 342L132 348L136 369Q139 410 127 421Q116 433 95 407Q75 381 56 334L38 270L49 277L83 302L127 342M129 394L123 408Q113 419 95 396Q79 373 64 331L49 277" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece93" data-channel="0">
+      <path id="piece93-0" d="M192 397L186 371L187 363M127 342L129 350L130 387L129 394" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.301961" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Bouche" id="piece94" data-channel="0">
+      <path id="piece94-0" d="M131 439Q155 461 192 449" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Iris • teinte" id="piece95" data-channel="2">
+      <path id="piece95-0" d="M249 361L250 366L243 370L237 380L243 388L247 391L243 401L221 419Q208 422 199 407L192 397L186 371L187 363L189 350L243 331L249 361M85 334Q81 314 83 302L127 342L129 350L130 387L129 394Q126 400 121 397Q112 395 101 378L93 360Q97 364 99 360L101 354L96 342L86 334L85 334" fill="#e8a21c" stroke="none" data-pad="6" data-fill="808080" />
+      <path id="piece95-1" d="M249 361L243 331L189 350L187 363L186 371L192 397L199 407Q208 422 221 419L243 401L247 391L243 388L237 380L243 370L250 366L249 361M85 334Q81 314 83 302L127 342L129 350L130 387L129 394Q126 400 121 397Q112 395 101 378L93 360Q97 364 99 360L101 354L96 342L86 334L85 334" fill="#e8a21c" stroke="#000000" data-pad="6" data-fill="808080" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <use xlink:href="#piece26" inkscape:label="Coiffe et contours • clone" />
+    <use xlink:href="#piece27" inkscape:label="Bouche • clone" />
+    <use xlink:href="#piece28" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece29" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece30" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="¾ avant · 2b  /  Expression 02" transform="translate(1283 3315)" data-symbol="tete_expression02_2b" data-origin="1283 3315">
+    <use xlink:href="#piece16" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece17" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece18" inkscape:label="Peau • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece96" data-channel="1">
+      <path id="piece96-0" d="M153 341Q106 282 40 247Q56 399 89 430Q134 470 155 411Q152 398 150 385Q147 352 153 341M157 341Q165 375 160 409Q187 485 258 451Q324 419 334 316Q331 266 281 292Q163 334 157 341" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Coiffe et contours" id="piece97" data-channel="0">
+      <path id="piece97-0" d="M49 288L62 331Q77 373 93 396Q111 419 121 408Q129 401 127 371L134 375Q136 411 125 421Q114 433 93 407Q72 381 54 334Q42 301 37 272L49 288M132 318L136 376L134 375L136 376L132 318M301 318L311 310Q310 338 300 369Q284 412 258 434Q230 453 207 437Q184 423 177 382L187 380Q191 413 210 425L255 422Q278 403 292 365L301 318" fill="#0b0706" stroke="none" data-pad="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece98" data-channel="0">
+      <path id="piece98-0" d="M127 371Q129 401 121 408Q111 419 93 396Q77 373 62 331L49 288Q91 345 127 371M301 318L292 365Q278 403 255 422L210 425Q191 413 187 380Q250 363 301 318" fill="#ffffff" stroke="none" data-pad="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Coiffe et contours" id="piece99" data-channel="0">
+      <path id="piece99-0" d="M127 371Q129 401 121 408Q111 419 93 396Q77 373 62 331L49 288L37 272Q42 301 54 334Q72 381 93 407Q114 433 125 421Q136 411 134 375L136 376L132 318M187 380L177 382Q184 423 207 437Q230 453 258 434Q284 412 300 369Q310 338 311 310L301 318L292 365Q278 403 255 422L210 425Q191 413 187 380Q250 363 301 318M177 382L175 382L175 324M129 439Q153 425 190 449M127 371L134 375M49 288Q91 345 127 371M317 303L311 310" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Iris • teinte" id="piece100" data-channel="2">
+      <path id="piece100-0" d="M245 391L240 401Q231 418 219 419Q206 422 197 407L190 397L185 380Q217 372 247 356L247 361L248 366L240 370L235 380L240 388L245 391M91 360Q95 364 97 360L99 354L94 342L84 334L83 334L82 329L130 373L128 387L127 394Q124 400 118 397Q110 395 99 378L91 360" fill="#e8a21c" stroke="none" data-pad="6" data-fill="808080" />
+      <path id="piece100-1" d="M185 380L190 397L197 407Q206 422 219 419Q231 418 240 401L245 391M248 366L247 361L247 356M83 334L82 329M130 373L128 387L127 394Q124 400 118 397Q110 395 99 378L91 360" fill="#e8a21c" stroke="#000000" data-pad="6" data-fill="808080" data-stroke="000000" stroke-opacity="0.301961" stroke-width="6" />
+      <path id="piece100-2" d="M247 356Q217 372 185 380M82 329L130 373" fill="#e8a21c" stroke="#000000" data-pad="6" data-fill="808080" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <use xlink:href="#piece26" inkscape:label="Coiffe et contours • clone" />
+    <use xlink:href="#piece27" inkscape:label="Bouche • clone" />
+    <use xlink:href="#piece28" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece29" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece30" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="¾ avant · 2b  /  Expression 03" transform="translate(2283 3315)" data-symbol="tete_expression03_2b" data-origin="2283 3315">
+    <use xlink:href="#piece16" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece17" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece18" inkscape:label="Peau • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece101" data-channel="1">
+      <path id="piece101-0" d="M105 291Q75 265 40 247Q56 399 89 430Q134 470 155 411Q153 397 150 383Q153 340 142 299Q135 285 105 291M312 282Q310 282 233 309Q227 311 198 290Q163 265 155 330Q158 349 161 368Q150 436 211 465Q241 471 292 430Q335 372 335 300Q330 282 312 282" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece102" data-channel="0">
+      <path id="piece102-0" d="M296 350L292 365Q278 403 255 422L210 425Q190 412 186 375Q180 346 190 315Q226 349 296 350M116 313L126 362Q130 400 121 408Q111 419 93 396Q77 373 62 331Q54 312 50 293Q88 326 116 313" fill="#ffffff" stroke="none" data-pad="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Coiffe et contours" id="piece103" data-channel="0">
+      <path id="piece103-0" d="M296 350L306 350L300 369Q284 412 258 434Q230 453 207 437Q184 423 177 380Q173 345 184 309L190 315Q180 346 186 375Q190 412 210 425L255 422Q278 403 292 365L296 350M116 313L122 310L133 369Q137 410 125 421Q114 433 93 407Q72 381 54 334L39 283L50 293Q54 312 62 331Q77 373 93 396Q111 419 121 408Q130 400 126 362L116 313" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece103-1" d="M190 315L184 309Q173 345 177 380Q184 423 207 437Q230 453 258 434Q284 412 300 369L306 350L296 350L292 365Q278 403 255 422L210 425Q190 412 186 375Q180 346 190 315Q226 349 296 350M184 309L175 298L175 255M116 313L122 310L133 298L132 254M116 313L126 362Q130 400 121 408Q111 419 93 396Q77 373 62 331Q54 312 50 293L39 283L54 334Q72 381 93 407Q114 433 125 421Q137 410 133 369L122 310M129 439Q153 426 190 449M50 293Q88 326 116 313M306 350L314 349" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Iris • teinte" id="piece104" data-channel="2">
+      <path id="piece104-0" d="M229 386L224 389L222 396L225 402L226 404L224 411L212 424Q204 426 199 417Q191 405 190 390Q191 374 195 362Q201 351 207 349Q216 348 222 358L229 384L229 386M93 362Q91 349 94 342Q96 332 103 334L116 349L126 376L125 401Q122 410 115 407L102 392L98 382L100 380L102 376L98 369L93 362" fill="#e8a21c" stroke="none" data-pad="6" data-fill="808080" />
+      <path id="piece104-1" d="M229 386L229 384L222 358Q216 348 207 349Q201 351 195 362Q191 374 190 390Q191 405 199 417Q204 426 212 424L224 411L226 404M93 362Q91 349 94 342Q96 332 103 334L116 349L126 376L125 401Q122 410 115 407L102 392L98 382" fill="#e8a21c" stroke="#000000" data-pad="6" data-fill="808080" data-stroke="000000" stroke-opacity="0.301961" stroke-width="6" />
+    </g>
+    <use xlink:href="#piece26" inkscape:label="Coiffe et contours • clone" />
+    <use xlink:href="#piece27" inkscape:label="Bouche • clone" />
+    <use xlink:href="#piece28" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece29" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece30" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="¾ avant · 2b  /  Expression 04" transform="translate(3283 3315)" data-symbol="tete_expression04_2b" data-origin="3283 3315">
+    <use xlink:href="#piece16" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece17" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece18" inkscape:label="Peau • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece105" data-channel="1">
+      <path id="piece105-0" d="M152 421Q151 401 150 381Q148 351 153 341Q106 282 40 247Q56 399 90 431Q131 470 152 421M157 341Q166 390 156 421Q208 504 294 428Q334 371 335 300Q328 275 280 292Q163 334 157 341" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece106" data-channel="0">
+      <path id="piece106-0" d="M55 344L58 331Q62 321 68 317Q78 309 94 320Q118 335 129 366L133 381L133 382L137 395L129 407Q115 362 97 351Q82 340 64 357L62 349L55 344M279 385Q256 364 235 373Q209 380 187 423L177 410L184 397L184 396L192 382Q209 355 243 344L279 345L289 360L292 373L282 377Q279 380 279 385" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece106-1" d="M55 344L62 349L64 357L64 362L61 372L52 374L45 367L41 356L46 345L54 343L55 344M292 373L293 373L304 376L309 387L304 397L293 403L281 400L278 389L279 385Q279 380 282 377L292 373" fill="#ffffff" stroke="none" data-pad="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Coiffe et contours" id="piece107" data-channel="0">
+      <path id="piece107-0" d="M141 239Q140 270 123 285Q106 300 90 288M128 441Q149 423 187 458M189 253Q187 284 208 302Q229 320 250 311" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece107-1" d="M109 142Q130 99 148 53L150 144Q172 85 187 23Q181 61 193 142" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <use xlink:href="#piece27" inkscape:label="Bouche • clone" />
+    <use xlink:href="#piece28" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece29" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece30" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="¾ avant · 2b  /  Expression 05" transform="translate(4283 3315)" data-symbol="tete_expression05_2b" data-origin="4283 3315">
+    <use xlink:href="#piece16" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece17" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece18" inkscape:label="Peau • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece108" data-channel="1">
+      <path id="piece108-0" d="M153 341Q97 212 56 212Q47 212 37 218Q55 397 87 428Q129 472 155 418Q154 408 151 398Q143 360 153 341M283 244Q200 236 167 315Q154 356 162 400Q161 449 212 465Q269 457 308 414Q370 291 296 248Q290 245 283 245L283 244" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece109" data-channel="0">
+      <path id="piece109-0" d="M48 239Q58 229 78 249Q97 272 113 310Q129 347 134 381Q137 415 125 423Q116 433 95 412Q77 391 61 352Q45 314 40 282Q37 249 48 239M56 253Q47 260 50 290Q52 317 66 350Q80 385 95 403Q111 421 121 413Q129 405 127 376Q125 348 110 314L81 263Q65 244 56 253M177 391Q173 358 189 323Q206 288 233 270L283 268Q307 281 311 314Q316 347 301 384Q284 418 258 435L207 437Q184 425 177 391M186 387Q190 417 210 427L255 425Q278 410 293 380Q306 350 301 321Q298 293 277 281L234 283Q209 298 195 328Q180 359 186 387" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece109-1" d="M56 253Q65 244 81 263L110 314Q125 348 127 376Q129 405 121 413Q111 421 95 403Q80 385 66 350Q52 317 50 290Q47 260 56 253M186 387Q180 359 195 328Q209 298 234 283L277 281Q298 293 301 321Q306 350 293 380Q278 410 255 425L210 427Q190 417 186 387" fill="#ffffff" stroke="none" data-pad="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Coiffe et contours" id="piece110" data-channel="0">
+      <path id="piece110-0" d="M48 239Q58 229 78 249Q97 272 113 310Q129 347 134 381Q137 415 125 423Q116 433 95 412Q77 391 61 352Q45 314 40 282Q37 249 48 239M56 253Q65 244 81 263L110 314Q125 348 127 376Q129 405 121 413Q111 421 95 403Q80 385 66 350Q52 317 50 290Q47 260 56 253M129 445Q155 439 190 455M177 391Q184 425 207 437L258 435Q284 418 301 384Q316 347 311 314Q307 281 283 268L233 270Q206 288 189 323Q173 358 177 391M186 387Q190 417 210 427L255 425Q278 410 293 380Q306 350 301 321Q298 293 277 281L234 283Q209 298 195 328Q180 359 186 387" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece110-1" d="M109 142Q130 99 148 53L150 144Q172 85 187 23Q181 61 193 142" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <use xlink:href="#piece27" inkscape:label="Bouche • clone" />
+    <use xlink:href="#piece28" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece29" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece30" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="¾ avant · 2b  /  Expression 06" transform="translate(5283 3315)" data-symbol="tete_expression06_2b" data-origin="5283 3315">
+    <use xlink:href="#piece16" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece17" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece18" inkscape:label="Peau • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece111" data-channel="1">
+      <path id="piece111-0" d="M153 420Q147 412 150 386Q147 363 153 341Q106 282 40 247Q56 399 90 431Q131 470 153 420M157 341Q166 389 157 419Q196 472 232 461Q329 429 333 323Q343 270 282 291Q163 334 157 341" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Bouche" id="piece112" data-channel="0">
+      <path id="piece112-0" d="M126 422Q148 473 174 430" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece113" data-channel="0">
+      <path id="piece113-0" d="M56 316Q60 306 65 303Q75 296 90 311Q113 330 123 362L127 378L127 379L130 392L123 403Q110 356 93 342Q75 325 53 351L51 340L56 316" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece113-1" d="M106 258Q97 221 82 219Q66 216 60 244" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece113-2" d="M278 345L265 331L230 332Q198 345 184 375L177 390L177 391L174 403L184 416Q202 372 226 362Q251 349 282 382L284 371L278 345" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece113-3" d="M208 275Q220 240 241 241Q263 242 274 273" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <use xlink:href="#piece26" inkscape:label="Coiffe et contours • clone" />
+    <use xlink:href="#piece27" inkscape:label="Bouche • clone" />
+    <use xlink:href="#piece28" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece29" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece30" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="¾ avant · 2b  /  Expression 07" transform="translate(6283 3315)" data-symbol="tete_expression07_2b" data-origin="6283 3315">
+    <use xlink:href="#piece16" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece17" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece18" inkscape:label="Peau • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece114" data-channel="1">
+      <path id="piece114-0" d="M38 231Q56 398 88 429Q125 467 151 423Q152 422 148 394Q143 353 152 313Q138 239 68 219Q52 219 38 231M293 286Q226 237 164 297Q156 310 163 391Q161 406 157 421Q157 434 198 459Q233 480 294 429Q333 372 335 301Q332 287 318 283Q306 281 293 286" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Bouche" id="piece115" data-channel="0">
+      <path id="piece115-0" d="M122 430L173 448" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece116" data-channel="0">
+      <path id="piece116-0" d="M55 349Q31 301 49 253Q77 220 125 296Q139 346 128 400Q80 396 55 349" fill="#000000" stroke="none" data-pad="6" fill-opacity="0.152941" />
+      <path id="piece116-1" d="M51 345L63 341Q72 371 86 382Q108 401 132 386L136 393Q119 419 90 401Q58 379 51 345" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece116-2" d="M130 317Q117 287 94 274Q119 270 130 317" fill="#000000" stroke="none" data-pad="6" fill-opacity="0.301961" />
+      <path id="piece116-3" d="M275 412Q307 378 285 315Q249 262 184 309Q165 351 179 416L275 412" fill="#000000" stroke="none" data-pad="6" fill-opacity="0.152941" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Coiffe et contours" id="piece117" data-channel="0">
+      <path id="piece117-0" d="M282 410L266 398Q253 423 233 426Q205 431 173 398L170 404Q190 442 229 443Q270 441 282 410" fill="#0b0706" stroke="none" data-pad="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece118" data-channel="0">
+      <path id="piece118-0" d="M178 328Q195 305 224 308Q192 285 178 328" fill="#000000" stroke="none" data-pad="6" fill-opacity="0.301961" />
+    </g>
+    <use xlink:href="#piece26" inkscape:label="Coiffe et contours • clone" />
+    <use xlink:href="#piece27" inkscape:label="Bouche • clone" />
+    <use xlink:href="#piece28" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece29" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece30" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="¾ avant · 2b  /  Expression 08" transform="translate(7283 3315)" data-symbol="tete_expression08_2b" data-origin="7283 3315">
+    <use xlink:href="#piece16" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece17" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece18" inkscape:label="Peau • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece119" data-channel="1">
+      <path id="piece119-0" d="M150 427Q134 380 155 334Q142 263 77 235Q70 234 47 248Q46 248 40 247Q56 399 89 430Q128 467 150 427M159 335Q171 387 154 426Q195 473 239 459Q329 424 333 324Q338 265 281 292Q275 294 243 282Q208 268 168 322L159 335" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Bouche" id="piece120" data-channel="0">
+      <path id="piece120-0" d="M122 432Q149 427 173 450" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece121" data-channel="0">
+      <path id="piece121-0" d="M73 258L101 275Q128 309 136 357L136 387L126 422L126 369L118 335Q112 308 92 284L75 285Q66 293 64 335L76 365L91 377L91 379L100 379L105 362L98 343L92 342L79 329L84 319L98 327L113 360L113 396L87 394L86 390L70 379L61 352L52 315Q52 267 73 258" fill="#0b0706" stroke="none" data-pad="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Coiffe et contours" id="piece122" data-channel="0">
+      <path id="piece122-0" d="M234 303L269 320Q292 354 281 398L265 426L235 455L260 408L266 377Q268 351 250 328L223 328Q206 333 184 372L186 402L203 412L203 415L217 417L231 401L231 382L222 380L208 367L221 359L239 367L246 398L228 433L190 428L190 424L173 412L170 387L176 352Q200 310 234 303" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece122-1" d="M109 142Q130 99 148 53L150 144Q172 85 187 23Q181 61 193 142" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <use xlink:href="#piece27" inkscape:label="Bouche • clone" />
+    <use xlink:href="#piece28" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece29" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece30" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="¾ avant · 2b  /  Expression 09" transform="translate(8283 3315)" data-symbol="tete_expression09_2b" data-origin="8283 3315">
+    <use xlink:href="#piece16" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece17" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece18" inkscape:label="Peau • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece123" data-channel="1">
+      <path id="piece123-0" d="M151 331Q105 272 39 237Q56 398 88 429Q134 470 155 410Q152 394 149 377Q145 344 151 331M156 332Q164 371 160 410Q172 450 212 465Q306 452 326 359Q340 287 324 276Q314 270 253 292Q162 324 156 332" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Bouche" id="piece124" data-channel="0">
+      <path id="piece124-0" d="M141 446Q155 434 170 432Q190 427 200 440L199 442L178 448Q154 453 141 446" fill="#ffffff" stroke="none" data-pad="6" />
+      <path id="piece124-1" d="M141 446Q154 453 178 448L199 442L200 440Q208 444 206 462L204 470Q199 479 187 482Q148 486 142 475L138 460L141 446" fill="#993333" stroke="none" data-pad="6" />
+      <path id="piece124-2" d="M200 440Q190 427 170 432Q155 434 141 446Q154 453 178 448L199 442L200 440Q208 444 206 462L204 470Q199 479 187 482Q148 486 142 475L138 460L141 446" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece125" data-channel="0">
+      <path id="piece125-0" d="M126 385L127 377L126 341L124 332L129 339L132 359Q136 401 124 411Q113 423 92 397Q71 372 53 325L35 260L46 267L61 321Q76 363 92 387Q110 409 119 398L126 385M184 354L183 361L189 388Q195 407 209 416L254 412Q277 393 291 356L300 300L311 296L299 359Q283 403 256 424L206 427Q183 413 176 371L175 345L183 342L184 354" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece125-1" d="M124 332L126 341L127 377L126 385L119 398Q110 409 92 387Q76 363 61 321L46 267L80 293L124 332M189 388L183 361L184 354L183 342L300 300L291 356Q277 393 254 412L209 416Q195 407 189 388" fill="#ffffff" stroke="none" data-pad="6" />
+      <path id="piece125-2" d="M124 332L80 293L46 267L61 321Q76 363 92 387Q110 409 119 398L126 385M129 339L134 344L131 309M124 332L129 339L132 359Q136 401 124 411Q113 423 92 397Q71 372 53 325L35 260L46 267M175 345L174 345L174 314M183 342L175 345L176 371Q183 413 206 427L256 424Q283 403 299 359L311 296L300 300L291 356Q277 393 254 412L209 416Q195 407 189 388M300 300L183 342" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece125-3" d="M126 385L127 377L126 341L124 332M189 388L183 361L184 354" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.301961" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Iris • teinte" id="piece126" data-channel="2">
+      <path id="piece126-0" d="M246 351L247 357L239 360L234 371L239 378L244 381L239 391L218 409Q205 412 195 397L189 388L183 361L184 354L186 341L239 321L246 351M82 325Q78 304 80 293L124 332L126 341L127 377L126 385Q123 390 117 388Q109 386 98 369L90 350Q94 355 96 350L98 344L93 332L83 325L82 325" fill="#e8a21c" stroke="none" data-pad="6" data-fill="808080" />
+      <path id="piece126-1" d="M246 351L239 321L186 341L184 354L183 361L189 388L195 397Q205 412 218 409L239 391L244 381L239 378L234 371L239 360L247 357L246 351M82 325Q78 304 80 293L124 332L126 341L127 377L126 385Q123 390 117 388Q109 386 98 369L90 350Q94 355 96 350L98 344L93 332L83 325L82 325" fill="#e8a21c" stroke="#000000" data-pad="6" data-fill="808080" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <use xlink:href="#piece26" inkscape:label="Coiffe et contours • clone" />
+    <use xlink:href="#piece27" inkscape:label="Bouche • clone" />
+    <use xlink:href="#piece28" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece29" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece30" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Face · f  /  Expression 01" transform="translate(224 4169)" data-symbol="tete_expression01_f" data-origin="224 4169">
+    <use xlink:href="#piece31" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece32" inkscape:label="Cheveux • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece127" data-channel="0">
+      <path id="piece127-0" d="M193 325L199 329L198 347Q194 386 175 398Q157 412 132 393Q110 374 96 333Q85 302 85 274L94 277Q92 302 102 330Q115 365 134 382Q155 400 172 388L187 367Q194 354 193 333L193 332L193 325M267 375L278 388Q295 400 315 382Q334 365 347 330L357 277L365 274L354 334Q340 375 317 394Q293 413 274 400Q255 387 251 348L250 327L256 323L256 328L255 333Q254 354 262 367L267 375" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece127-1" d="M94 277L145 297L191 323L193 325L193 332L193 333Q194 354 187 367L172 388Q155 400 134 382Q115 365 102 330Q92 302 94 277M191 323L193 332L191 323M357 277L347 330Q334 365 315 382Q295 400 278 388L267 375L262 367Q254 354 255 333L256 328L258 321L256 328L256 323L258 321Q281 306 304 297Q330 284 357 277" fill="#ffffff" stroke="none" data-pad="6" />
+      <path id="piece127-2" d="M94 277L145 297L191 323L193 325L199 329L201 329L196 284M94 277L85 274Q85 302 96 333Q110 374 132 393Q157 412 175 398Q194 386 198 347L199 329M187 367L172 388Q155 400 134 382Q115 365 102 330Q92 302 94 277M193 325L193 332M267 375L278 388Q295 400 315 382Q334 365 347 330L357 277Q330 284 304 297Q281 306 258 321L256 323L256 328M357 277L365 274L354 334Q340 375 317 394Q293 413 274 400Q255 387 251 348L250 327L245 329L250 288M250 327L256 323M194 423Q222 433 257 423" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece127-3" d="M193 332L193 333Q194 354 187 367M193 332L191 323M258 321L256 328L255 333Q254 354 262 367L267 375" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.301961" stroke-width="6" />
+    </g>
+    <use xlink:href="#piece34" inkscape:label="Iris • clone" />
+    <use xlink:href="#piece35" inkscape:label="Coiffe et contours • clone" />
+    <use xlink:href="#piece36" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece37" inkscape:label="Yeux et sourcils • clone" />
+    <use xlink:href="#piece38" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece39" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Face · f  /  Expression 02" transform="translate(1124 4169)" data-symbol="tete_expression02_f" data-origin="1124 4169">
+    <use xlink:href="#piece31" inkscape:label="Peau • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece128" data-channel="1">
+      <path id="piece128-0" d="M169 427Q234 394 221 319Q208 292 115 259Q49 237 69 307Q76 401 169 427M283 428Q376 400 384 302Q398 235 332 260Q227 296 227 333Q227 416 283 428" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece129" data-channel="0">
+      <path id="piece129-0" d="M193 339L199 341L198 347Q194 386 175 398Q157 412 132 393Q110 374 96 333Q86 304 85 280L94 286Q95 308 102 330Q115 365 134 382Q155 400 172 388L187 367L193 339M357 283L365 275L354 334Q340 375 317 394Q293 413 274 400Q255 387 251 348L251 341L255 340Q255 356 262 367L267 375L278 388Q295 400 315 382Q334 365 347 330L357 283" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece129-1" d="M187 367L172 388Q155 400 134 382Q115 365 102 330Q95 308 94 286Q138 324 193 339L187 367M357 283L347 330Q334 365 315 382Q295 400 278 388L267 375L262 367Q255 356 255 340Q311 323 357 283" fill="#ffffff" stroke="none" data-pad="6" />
+      <path id="piece129-2" d="M199 341L201 341L199 329Q193 268 176 228M193 339L199 341L198 347Q194 386 175 398Q157 412 132 393Q110 374 96 333Q86 304 85 280L70 265M94 286Q95 308 102 330Q115 365 134 382Q155 400 172 388L187 367M193 339Q138 324 94 286L85 280M365 275L375 266M255 340L251 341L251 348Q255 387 274 400Q293 413 317 394Q340 375 354 334L365 275L357 283L347 330Q334 365 315 382Q295 400 278 388L267 375M255 340Q311 323 357 283M251 341L244 342Q251 272 269 229M194 423Q222 394 257 423" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece129-3" d="M187 367L193 339M267 375L262 367Q255 356 255 340" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.301961" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Iris • teinte" id="piece130" data-channel="2">
+      <path id="piece130-0" d="M308 317L309 335L301 340L297 349L301 356L304 358L297 370L276 384Q266 385 259 371Q253 358 253 340Q282 331 308 317M137 334L138 317L193 339Q194 358 187 371Q180 385 170 384Q159 384 149 370L142 357L145 355L149 348L145 339L137 334" fill="#e8a21c" stroke="none" data-pad="6" data-fill="808080" />
+      <path id="piece130-1" d="M309 335L308 317M253 340Q253 358 259 371Q266 385 276 384L297 370L304 358M137 334L138 317M193 339Q194 358 187 371Q180 385 170 384Q159 384 149 370L142 357" fill="#e8a21c" stroke="#000000" data-pad="6" data-fill="808080" data-stroke="000000" stroke-opacity="0.301961" stroke-width="6" />
+    </g>
+    <use xlink:href="#piece35" inkscape:label="Coiffe et contours • clone" />
+    <use xlink:href="#piece36" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece37" inkscape:label="Yeux et sourcils • clone" />
+    <use xlink:href="#piece38" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece39" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Face · f  /  Expression 03" transform="translate(2024 4169)" data-symbol="tete_expression03_f" data-origin="2024 4169">
+    <use xlink:href="#piece31" inkscape:label="Peau • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece131" data-channel="1">
+      <path id="piece131-0" d="M169 427Q244 406 216 283Q202 247 159 262Q123 265 89 251Q58 247 67 297Q71 398 169 427M283 428Q378 399 385 299Q396 235 332 260Q295 263 256 255Q221 259 227 349Q232 417 283 428" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece132" data-channel="0">
+      <path id="piece132-0" d="M186 284L192 282Q201 315 197 347Q193 386 174 398Q156 412 131 393Q109 374 95 333Q86 309 85 286L92 288Q94 309 101 330Q114 365 133 382Q153 400 171 388Q188 376 191 342Q194 314 186 284M365 286L355 333Q341 374 318 393Q294 412 275 398Q256 386 252 347Q249 314 258 279L265 281Q254 313 258 342Q262 376 279 388Q296 400 316 382Q335 365 348 330L357 288L365 286" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece132-1" d="M186 284Q194 314 191 342Q188 376 171 388Q153 400 133 382Q114 365 101 330Q94 309 92 288L186 284M357 288L348 330Q335 365 316 382Q296 400 279 388Q262 376 258 342Q254 313 265 281L357 288" fill="#ffffff" stroke="none" data-pad="6" />
+      <path id="piece132-2" d="M92 288L85 286Q86 309 95 333Q109 374 131 393Q156 412 174 398Q193 386 197 347Q201 315 192 282L186 284Q194 314 191 342Q188 376 171 388Q153 400 133 382Q114 365 101 330Q94 309 92 288L186 284M85 286L74 283M379 282L365 286L355 333Q341 374 318 393Q294 412 275 398Q256 386 252 347Q249 314 258 279L251 275L255 222M365 286L357 288L348 330Q335 365 316 382Q296 400 279 388Q262 376 258 342Q254 313 265 281L258 279M357 288L265 281M192 282L203 277L198 223M194 425L258 424" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Iris • teinte" id="piece133" data-channel="2">
+      <path id="piece133-0" d="M299 366L296 372L283 384Q276 385 270 376L265 355Q263 341 269 331Q274 321 282 319Q289 318 295 327L300 349L300 351L296 349L291 349L291 363L294 365L299 366M146 349L150 329Q156 319 163 319Q171 320 177 330L182 354L178 375L165 384L152 373L149 366L153 365L156 361L153 354L147 349L146 349" fill="#e8a21c" stroke="none" data-pad="6" data-fill="808080" />
+      <path id="piece133-1" d="M300 351L300 349L295 327Q289 318 282 319Q274 321 269 331Q263 341 265 355L270 376Q276 385 283 384L296 372L299 366M146 349L150 329Q156 319 163 319Q171 320 177 330L182 354L178 375L165 384L152 373L149 366" fill="#e8a21c" stroke="#000000" data-pad="6" data-fill="808080" data-stroke="000000" stroke-opacity="0.301961" stroke-width="6" />
+    </g>
+    <use xlink:href="#piece35" inkscape:label="Coiffe et contours • clone" />
+    <use xlink:href="#piece36" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece37" inkscape:label="Yeux et sourcils • clone" />
+    <use xlink:href="#piece38" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece39" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Face · f  /  Expression 04" transform="translate(2924 4169)" data-symbol="tete_expression04_f" data-origin="2924 4169">
+    <use xlink:href="#piece31" inkscape:label="Peau • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece134" data-channel="1">
+      <path id="piece134-0" d="M169 427Q197 419 220 378Q220 354 222 329Q221 295 110 257Q49 240 69 305Q75 400 169 427M283 428L334 403Q350 394 356 385Q370 362 371 362Q407 241 358 252Q287 268 231 313Q224 330 227 348Q225 363 224 378Q248 421 283 428" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Bouche" id="piece135" data-channel="0">
+      <path id="piece135-0" d="M197 439L252 438" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece136" data-channel="0">
+      <path id="piece136-0" d="M88 304L101 290L138 294Q173 309 188 340L194 355L194 356L198 369L188 380Q168 335 143 325Q116 310 83 341L81 329Q83 314 88 304" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece136-1" d="M201 210Q198 241 174 256L128 259" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece136-2" d="M92 323L96 335L90 345L79 347L68 341L64 329L70 318L82 316L92 323" fill="#ffffff" stroke="none" data-pad="6" />
+      <path id="piece136-3" d="M356 304L363 329L361 341Q328 310 301 325Q275 335 256 380L245 369L250 356L250 355L256 340Q271 309 305 294Q329 282 343 290L356 304" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece136-4" d="M239 210Q241 241 266 256L312 259" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece136-5" d="M351 323Q356 317 362 316L374 318L380 329L376 341L365 347L354 345L348 335L351 323" fill="#ffffff" stroke="none" data-pad="6" />
+    </g>
+    <use xlink:href="#piece35" inkscape:label="Coiffe et contours • clone" />
+    <use xlink:href="#piece36" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece37" inkscape:label="Yeux et sourcils • clone" />
+    <use xlink:href="#piece38" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece39" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Face · f  /  Expression 05" transform="translate(3824 4169)" data-symbol="tete_expression05_f" data-origin="3824 4169">
+    <use xlink:href="#piece31" inkscape:label="Peau • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece137" data-channel="1">
+      <path id="piece137-0" d="M170 428Q242 389 216 308Q194 223 112 218Q41 252 74 330Q84 380 105 394Q111 398 170 428M283 428Q346 411 373 357Q394 277 382 257Q332 184 265 248Q197 327 251 412Q264 424 283 428" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Bouche" id="piece138" data-channel="0">
+      <path id="piece138-0" d="M194 425L258 424" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece139" data-channel="0">
+      <path id="piece139-0" d="M188 298Q202 330 197 360Q193 390 174 401Q156 412 131 396Q109 381 95 349Q81 317 84 286Q88 256 107 244Q127 235 150 250Q174 266 188 298" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece139-1" d="M188 298Q202 330 197 360Q193 390 174 401Q156 412 131 396Q109 381 95 349Q81 317 84 286Q88 256 107 244Q127 235 150 250Q174 266 188 298" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece139-2" d="M150 260Q171 273 182 302Q195 330 191 356Q188 381 171 390L133 387Q114 374 101 346Q89 317 92 292Q96 266 113 256Q130 248 150 260" fill="#ffffff" stroke="none" data-pad="6" />
+      <path id="piece139-3" d="M150 260Q171 273 182 302Q195 330 191 356Q188 381 171 390L133 387Q114 374 101 346Q89 317 92 292Q96 266 113 256Q130 248 150 260" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece139-4" d="M262 298Q275 266 299 250Q323 235 342 244Q361 256 365 286Q369 317 355 349Q341 381 318 396Q294 412 275 401Q256 390 252 360Q248 330 262 298" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece139-5" d="M262 298Q248 330 252 360Q256 390 275 401Q294 412 318 396Q341 381 355 349Q369 317 365 286Q361 256 342 244Q323 235 299 250Q275 266 262 298" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece139-6" d="M258 356Q254 330 267 302Q279 273 299 260Q319 248 336 256Q354 266 357 292Q360 317 348 346Q335 374 316 387L279 390Q262 381 258 356" fill="#ffffff" stroke="none" data-pad="6" />
+      <path id="piece139-7" d="M258 356Q262 381 279 390L316 387Q335 374 348 346Q360 317 357 292Q354 266 336 256Q319 248 299 260Q279 273 267 302Q254 330 258 356" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <use xlink:href="#piece35" inkscape:label="Coiffe et contours • clone" />
+    <use xlink:href="#piece36" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece37" inkscape:label="Yeux et sourcils • clone" />
+    <use xlink:href="#piece38" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece39" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Face · f  /  Expression 06" transform="translate(4724 4169)" data-symbol="tete_expression06_f" data-origin="4724 4169">
+    <use xlink:href="#piece31" inkscape:label="Peau • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece140" data-channel="1">
+      <path id="piece140-0" d="M169 427Q236 394 220 318Q206 291 114 258Q57 238 66 290Q68 353 108 396Q111 398 169 427M283 428L334 403Q350 394 356 385Q370 362 371 362Q407 241 358 252Q288 269 231 313Q223 324 225 371Q225 389 256 415Q268 425 283 428" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Coiffe et contours" id="piece141" data-channel="0">
+      <path id="piece141-0" d="M196 404Q223 461 251 403" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece142" data-channel="0">
+      <path id="piece142-0" d="M88 304L101 290L138 294Q172 309 187 340L193 355L193 356L197 369L187 380Q167 335 143 325Q116 310 83 341L82 329L88 304" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece142-1" d="M161 239Q149 203 127 203Q103 203 92 233" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece142-2" d="M258 380L248 369L251 356L252 355L258 340Q273 309 306 294L344 290L357 304L364 329L361 341Q329 310 302 325Q278 335 258 380" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece142-3" d="M283 239Q295 203 317 203Q341 203 351 233" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <use xlink:href="#piece35" inkscape:label="Coiffe et contours • clone" />
+    <use xlink:href="#piece36" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece37" inkscape:label="Yeux et sourcils • clone" />
+    <use xlink:href="#piece38" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece39" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Face · f  /  Expression 07" transform="translate(5624 4169)" data-symbol="tete_expression07_f" data-origin="5624 4169">
+    <use xlink:href="#piece31" inkscape:label="Peau • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece143" data-channel="1">
+      <path id="piece143-0" d="M169 427Q234 395 221 319Q217 313 212 308Q208 296 206 285Q174 215 102 215Q43 245 70 312Q78 402 169 427M283 428Q383 395 387 287Q383 202 301 219Q213 271 231 372Q230 398 243 409Q260 423 283 428" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Bouche" id="piece144" data-channel="0">
+      <path id="piece144-0" d="M193 422L256 422" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece145" data-channel="0">
+      <path id="piece145-0" d="M95 344Q68 297 91 248Q128 213 182 287Q196 336 180 391Q122 390 95 344" fill="#000000" stroke="none" data-pad="6" fill-opacity="0.152941" />
+      <path id="piece145-1" d="M89 340L104 335Q114 364 131 376L187 377L190 385Q168 410 134 394Q98 374 89 340" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece145-2" d="M187 309Q173 279 146 267Q177 262 187 309" fill="#000000" stroke="none" data-pad="6" fill-opacity="0.301961" />
+      <path id="piece145-3" d="M352 248Q376 297 349 344Q321 390 264 391Q248 336 262 287Q316 213 352 248" fill="#000000" stroke="none" data-pad="6" fill-opacity="0.152941" />
+      <path id="piece145-4" d="M252 385L255 377L311 376Q328 364 337 335L352 340Q344 374 308 394Q273 410 252 385" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece145-5" d="M257 309Q267 262 298 267Q271 279 257 309" fill="#000000" stroke="none" data-pad="6" fill-opacity="0.301961" />
+    </g>
+    <use xlink:href="#piece35" inkscape:label="Coiffe et contours • clone" />
+    <use xlink:href="#piece36" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece37" inkscape:label="Yeux et sourcils • clone" />
+    <use xlink:href="#piece38" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece39" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Face · f  /  Expression 08" transform="translate(6524 4169)" data-symbol="tete_expression08_f" data-origin="6524 4169">
+    <use xlink:href="#piece31" inkscape:label="Peau • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece146" data-channel="1">
+      <path id="piece146-0" d="M169 427Q240 389 218 307Q194 226 112 219Q44 252 73 325Q84 379 102 392Q110 397 169 427M283 428Q386 395 387 285Q391 263 361 227Q335 197 280 232Q191 312 253 412Q266 425 283 428" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Bouche" id="piece147" data-channel="0">
+      <path id="piece147-0" d="M193 424L257 423" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece148" data-channel="0">
+      <path id="piece148-0" d="M116 242L156 254Q191 283 198 329L195 360L179 395L182 343L176 311Q167 285 141 265L116 269Q102 279 97 320L111 349L131 358L132 360L145 359L152 341L145 323L136 323L118 312L127 301L146 305L165 336L162 374L126 376L123 372L103 364L90 339L82 302Q86 255 116 242" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece148-1" d="M364 278Q371 321 345 362L321 382L286 396L325 361L342 333Q354 308 346 275L326 262Q309 259 278 286L268 317L276 339L275 341L287 347L304 339L311 320L304 315L298 296L311 294L323 309L316 345L288 370L260 347L260 343L252 323L258 296L278 263Q314 232 343 242L364 278" fill="#0b0706" stroke="none" data-pad="6" />
+    </g>
+    <use xlink:href="#piece35" inkscape:label="Coiffe et contours • clone" />
+    <use xlink:href="#piece36" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece37" inkscape:label="Yeux et sourcils • clone" />
+    <use xlink:href="#piece38" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece39" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Face · f  /  Expression 09" transform="translate(7424 4169)" data-symbol="tete_expression09_f" data-origin="7424 4169">
+    <use xlink:href="#piece31" inkscape:label="Peau • clone" />
+    <g inkscape:groupmode="layer" inkscape:label="Cheveux • teinte" id="piece149" data-channel="1">
+      <path id="piece149-0" d="M169 427Q234 394 220 317Q161 262 81 246Q68 246 61 259Q81 370 97 387Q103 394 169 427M283 428Q376 400 384 302Q397 228 326 255Q233 289 224 316Q227 340 228 365Q241 419 283 428" fill="#fffff6" stroke="none" data-fill="808080" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece150" data-channel="0">
+      <path id="piece150-0" d="M183 362Q191 348 190 328L190 327L190 319L196 324L195 342Q191 380 172 393Q153 407 129 388Q106 369 92 328Q82 297 82 269L90 271Q89 297 99 325Q112 360 131 377Q151 394 168 382L183 362M264 370L274 382Q291 394 312 377Q331 360 344 325L354 271L362 269L350 329Q336 370 314 389Q289 408 271 394Q252 381 248 343L247 321L253 317L253 323L252 328Q251 348 258 362L264 370" fill="#0b0706" stroke="none" data-pad="6" />
+      <path id="piece150-1" d="M190 327L190 328Q191 348 183 362L168 382Q151 394 131 377Q112 360 99 325Q89 297 90 271Q115 279 142 292L188 317L190 327L188 317L190 319L190 327M354 271L344 325Q331 360 312 377Q291 394 274 382L264 370L258 362Q251 348 252 328L253 323L253 317L255 316L301 292Q327 279 354 271M253 323L255 316L253 323" fill="#ffffff" stroke="none" data-pad="6" />
+      <path id="piece150-2" d="M188 317L142 292Q115 279 90 271Q89 297 99 325Q112 360 131 377Q151 394 168 382L183 362M190 319L190 327M90 271L82 269Q82 297 92 328Q106 369 129 388Q153 407 172 393Q191 380 195 342L196 324L190 319L188 317M196 324L197 324L193 279M264 370L274 382Q291 394 312 377Q331 360 344 325L354 271Q327 279 301 292L255 316L253 317L253 323M354 271L362 269L350 329Q336 370 314 389Q289 408 271 394Q252 381 248 343L247 321L242 324L247 283M247 321L253 317" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece150-3" d="M183 362Q191 348 190 328L190 327L188 317M255 316L253 323L252 328Q251 348 258 362L264 370" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.301961" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Iris • teinte" id="piece151" data-channel="2">
+      <path id="piece151-0" d="M301 293L302 296Q309 309 308 327L298 332L294 342L298 348L302 351L296 362L275 376Q268 377 264 371L258 363Q251 349 252 329L253 324L255 317L301 293M188 318L190 328L190 329Q191 349 183 363Q177 377 166 376Q156 376 146 362L140 350L143 347L147 341L143 331L134 327Q133 308 140 296L142 293L188 318" fill="#e8a21c" stroke="none" data-pad="6" data-fill="808080" />
+      <path id="piece151-1" d="M308 327Q309 309 302 296L301 293M255 317L253 324L252 329Q251 349 258 363L264 371Q268 377 275 376L296 362L302 351M188 318L190 328L190 329Q191 349 183 363Q177 377 166 376Q156 376 146 362L140 350M134 327Q133 308 140 296L142 293" fill="#e8a21c" stroke="#000000" data-pad="6" data-fill="808080" data-stroke="000000" stroke-opacity="0.301961" stroke-width="6" />
+      <path id="piece151-2" d="M301 293L255 317M142 293L188 318" fill="#e8a21c" stroke="#000000" data-pad="6" data-fill="808080" data-stroke="000000" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Yeux et sourcils" id="piece152" data-channel="0">
+      <path id="piece152-0" d="M198 421Q210 409 222 408Q237 404 244 421L243 423L227 428Q208 431 198 421" fill="#ffffff" stroke="none" data-pad="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Bouche" id="piece153" data-channel="0">
+      <path id="piece153-0" d="M198 421Q208 431 227 428L243 423L244 421Q249 427 246 448L244 457Q239 467 230 468Q200 468 197 455L195 437L198 421" fill="#993333" stroke="none" data-pad="6" />
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Coiffe et contours" id="piece154" data-channel="0">
+      <path id="piece154-0" d="M244 421Q237 404 222 408Q210 409 198 421Q208 431 227 428L243 423L244 421Q249 427 246 448L244 457Q239 467 230 468Q200 468 197 455L195 437L198 421" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+      <path id="piece154-1" d="M177 151Q189 131 201 58Q213 95 223 147Q237 106 229 25Q257 107 265 141" fill="none" stroke="#000000" data-pad="6" stroke-opacity="0.450980" stroke-width="6" />
+    </g>
+    <use xlink:href="#piece36" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece37" inkscape:label="Yeux et sourcils • clone" />
+    <use xlink:href="#piece38" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece39" inkscape:label="Peau • clone" />
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Face · f  /  Triste" transform="translate(8324 4169)" data-symbol="tete_triste_f" data-origin="8324 4169">
+    <use xlink:href="#piece31" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece128" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece129" inkscape:label="Yeux et sourcils • clone" />
+    <use xlink:href="#piece130" inkscape:label="Iris • clone" />
+    <use xlink:href="#piece35" inkscape:label="Coiffe et contours • clone" />
+    <use xlink:href="#piece36" inkscape:label="Peau • clone" />
+    <use xlink:href="#piece37" inkscape:label="Yeux et sourcils • clone" />
+    <use xlink:href="#piece38" inkscape:label="Cheveux • clone" />
+    <use xlink:href="#piece39" inkscape:label="Peau • clone" />
+  </g>
+</svg>

@@ -123,18 +123,26 @@ package com.ankamagames.boufbowl.client.match.controller
          for each(_loc3_ in param1.leftRoster.characters)
          {
             var leftPlayer:com.ankamagames.boufbowl.client.match.strategic.model.IBoufbowlerInMatchModel = this._fieldFactory.createBoufbowlerFromData(_loc3_,Side.LEFT);
-            if(com.ankamagames.boufbowl.client.application.controller.StartUpApplicationCommand.serverZobalMasks[String(_loc3_.id)] != null) leftPlayer.currentZobalMask = int(com.ankamagames.boufbowl.client.application.controller.StartUpApplicationCommand.serverZobalMasks[String(_loc3_.id)]);
+            this.restoreMask(leftPlayer,_loc3_);
             _loc2_.addItem(leftPlayer);
          }
          for each(_loc3_ in param1.rightRoster.characters)
          {
             var rightPlayer:com.ankamagames.boufbowl.client.match.strategic.model.IBoufbowlerInMatchModel = this._fieldFactory.createBoufbowlerFromData(_loc3_,Side.RIGHT);
-            if(com.ankamagames.boufbowl.client.application.controller.StartUpApplicationCommand.serverZobalMasks[String(_loc3_.id)] != null) rightPlayer.currentZobalMask = int(com.ankamagames.boufbowl.client.application.controller.StartUpApplicationCommand.serverZobalMasks[String(_loc3_.id)]);
+            this.restoreMask(rightPlayer,_loc3_);
             _loc2_.addItem(rightPlayer);
          }
          return _loc2_;
       }
       
+      // The mask which a Zobal already wears, for a player who comes back to a match.
+      // The server names him by his number, while Int64.toString() writes 1 as "01".
+      private function restoreMask(player:com.ankamagames.boufbowl.client.match.strategic.model.IBoufbowlerInMatchModel, data:BoufbowlerData) : void
+      {
+         var mask:Object = com.ankamagames.boufbowl.client.application.controller.StartUpApplicationCommand.serverZobalMasks[String(data.id.high * 4294967296 + data.id.low)];
+         if(mask != null) player.currentZobalMask = int(mask);
+      }
+
       private function buildPlacementZones(param1:Array) : IMap
       {
          var _loc3_:ZoneData = null;

@@ -49,9 +49,19 @@ FACES = {
     41: {"bald": True, "lib": 11, "iris": "112829", "ears": True, "ink": "7a4a30"},
     501: {"nape": True, "lib": 61, "ink": "2a1026"}, 505: {"nape": True, "lib": 61}, 506: {"lib": 12, "iris": "5e0607"},
     509: {"bald": True, "lib": 11, "iris": "c9281d", "ears": True}, 511: {"nape": True, "lib": 11, "iris": "cd3120", "ink": "101b22"},
-    92: {"lib": 12, "round": True, "ink": "352e21", "hood": 19.6, "over": True},
-    91: {"lib": 61, "ink": "0b0906", "hood": 19.6, "over": True, "chin": ("5d5554", "4a4443")},
-    141: {"nape": True, "base": ("e5e0d2", "a4977c"), "fixed": True, "over": True},  # Eyes in `wigs.py`.
+    92: {"lib": 12, "round": True, "ink": "352e21", "hood": 19.6, "pale": True, "over": True},
+    91: {"lib": 61, "ink": "0b0906", "hood": 19.6, "pale": True, "over": True, "chin": ("5d5554", "4a4443")},
+    # Without a donor, the eyes come from `wigs.py`.
+    141: {"nape": True, "channel": EYES, "chin": ("737069", "524c3e"), "fixed": True, "over": True},
+    151: {"nape": True, "channel": EYES, "chin": ("737069", "524c3e"), "fixed": True, "over": True},
+    142: {"nape": True, "channel": EYES, "chin": ("737069", "524c3e"), "fixed": True, "over": True},
+    152: {"nape": True, "channel": EYES, "chin": ("737069", "524c3e"), "fixed": True, "over": True},
+    161: {"nape": True, "fixed": True, "over": True}, 162: {"nape": True, "fixed": True, "over": True},
+    503: {"lib": 12, "iris": "1f5a50"}, 507: {"lib": 12, "iris": "b4552a"}, 508: {"lib": 12, "iris": "6fa31e"}, 510: {"lib": 12, "iris": "3d2008"},
+    512: {"nape": True, "lib": 61}, 513: {"nape": True, "fixed": True, "over": True},
+    515: {"nape": True, "channel": HAIR, "fixed": True, "over": True}, 518: {"nape": True, "lib": 11, "iris": "9a78c8"},
+    502: {"lib": 12, "iris": "1d7289", "hood": 19.6, "over": True}, 504: {"nape": True, "fixed": True, "over": True},
+    514: {"bald": True, "lib": 11, "iris": "e8a21c", "patch": "a39d8a"}, 517: {"bald": True, "lib": 11, "iris": "413526", "channel": HAIR, "ink": "0b0907"},
 }  # fmt: skip
 
 
@@ -134,7 +144,7 @@ def naked(id, view):
         face_side = box(-9, 12 if view in ("2", "2b") else 40, middle - 1, 40)
         dark = dark | full - head.buffer(0.2) if view == "2" else dark
         head = full - face_side | head & face_side
-    if id == 141 and view in MASK:
+    if id in (141, 142, 151, 152) and view in MASK:
         x, y, wide, high = MASK[view]
         a = np.linspace(0, np.pi, 40)
         low = Polygon(np.c_[x + wide * np.cos(a), y + high * np.sin(a)])
@@ -150,7 +160,7 @@ def skin(id, view):
     """Bare head: skin and its shade."""
     face = FACES[id]
     head, dark = naked(id, view)
-    # `chin` gives the tones of a face in the shade of its hood.
+    # `chin` gives the greys of a mask, or of a face in the shade of its hood.
     light, shadow = face.get("base") or face.get("chin") or ("808080", "54514a")
     channel = 0 if face.get("base") else face.get("channel", SKIN)
     paths = [(rig.outline(head, FACE), light, "", 0)]
@@ -212,7 +222,10 @@ def eyes(id, name, view):
         items = [
             i
             for i in items
-            if i["fill"] in ("ffffff", "000000") or points(i)[:, 1].min() > limit
+            if i["fill"] in ("ffffff", "000000")
+            or points(i)[:, 1].min() > limit
+            or i["tint"] == EYES
+            and "iris" in face
         ]
     if id in BEARDS and id != 505:
         # The moustache hides the mouth, as in the profile. The beard of Goultard
@@ -223,7 +236,7 @@ def eyes(id, name, view):
         items = [i for i in items if i["fill"] or points(i)[:, 1].max() < 19]
     dark = [i for i in items if i["fill"] == "000000"]
     # Tears are white too, but small.
-    shut = face.get("hood") and not any(
+    shut = face.get("pale") and not any(
         i["fill"] == "ffffff" and np.ptp(points(i)[:, 1]) > 3 for i in items
     )
     if face.get("patch"):
@@ -324,7 +337,7 @@ def pieces(id, view, paths, at=(0, 0)):
     base = face.get("base")
 
     def tint(tone):
-        if len(tone) == 7:
+        if tone[0] == "s":
             if base:
                 return 0, base[tone[1:] == "54514a"]
             return face.get("channel", SKIN), tone[1:]
