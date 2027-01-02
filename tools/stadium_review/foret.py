@@ -8,6 +8,7 @@ import cv2
 import numpy as np
 from PIL import Image
 
+from tools.stadium_review import fonds
 from tools.stadium_review.cuisson import ecrit, redessine
 from tools.stadium_review.modele import Stade
 from tools.stadium_review.vues import ATELIER, Vue
@@ -40,19 +41,22 @@ def plat(calque, nom, image, x0, y0, x1, y1, y=0.0, miroir=None, coupes=(1, 1)):
     s.quad(calque, nom, image, q, coupes=coupes)
 
 
-# --- Canopée, loin sous la clairière --------------------------------------------------------------------
-c = rgba(920, 0, W, H)
-c = np.concatenate([c, c[:, ::-1]], 1)
-haut = rgba(480, 0, 920, 105)
-c = cv2.resize(c, (512, 768), interpolation=cv2.INTER_CUBIC)
-c = cv2.GaussianBlur(np.concatenate([c, c[::-1]], 0), (0, 0), 2.2)
-# Voilée par la distance, comme derrière la clôture de la vignette.
-c[..., :3] = c[..., :3] * .62 + np.array([196, 226, 208]) * .38
-c = cv2.resize(c, (768, 1024), interpolation=cv2.INTER_AREA)
-s.image('canopee', ecrit(c, T / 'canopee.jpg', 84), repete=True)
-B, pas = -3400, 9000
+# --- Canopée, loin sous la clairière : cimes de palmiers dans la brume, dessinées pour ce projet -------------
+s.image('canopee', ecrit(fonds.sous_bois(), T / 'canopee.jpg', 84), repete=True)
+B, px, pz = -3400, 8000, 12000
 q = [(-22000, B, -7000), (22000, B, -7000), (22000, B, 27000), (-22000, B, 27000)]
-s.quad('environment', 'canopee', 'canopee', q, [(x / pas, z / (pas * 1.33)) for x, _, z in q], coupes=(4, 4))
+s.quad('environment', 'canopee', 'canopee', q, [(x / px, z / pz) for x, _, z in q], coupes=(12, 12))
+# Troncs et grandes palmes derrière la clairière, comme dans l'aperçu du client.
+hasard = np.random.default_rng(8)
+for nom, l_, h_, teinte, part in (('palmes-claires', 620, 420, (132, 176, 118), .3), ('palmes-sombres', 620, 420, (78, 122, 92), .16)):
+    im = fonds.voile(fonds.bouquet(hasard, l_, h_, teinte), (222, 230, 224), part)
+    png(nom, im.resize((l_, h_), Image.LANCZOS), 96)
+im = fonds.voile(fonds.tronc(hasard, 110, 640, (148, 122, 96)), (222, 228, 224), .22)
+png('tronc', im.resize((110, 640), Image.LANCZOS), 64)
+for i, (nom, x, z, y, h_) in enumerate((('tronc', -4700, 3600, B, 5600), ('tronc', 4900, 3300, B, 5200), ('tronc', -1300, 5200, B, 4900), ('tronc', 5300, -600, B, 4300), ('tronc', -5300, -900, B, 4500),
+                                        ('palmes-sombres', -3300, 3500, -900, 2100), ('palmes-claires', 700, 4300, -1300, 2300), ('palmes-sombres', 3900, 3600, -1000, 2000),
+                                        ('palmes-claires', -5300, 1300, -1900, 2100), ('palmes-claires', 5400, 1100, -1900, 2200))):
+    s.affiche('environment', f'jungle-{i}', nom, x, z, h_, y=y)
 
 # --- Clairière ----------------------------------------------------------------------------------------------
 s.image('aire-de-jeu', ecrit(rgba(0, 163, 912, 627), T / 'aire-de-jeu.jpg', 90))

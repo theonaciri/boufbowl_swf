@@ -8,6 +8,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw
 
+from tools.stadium_review import fonds
 from tools.stadium_review.cuisson import ecrit
 from tools.stadium_review.modele import Stade
 from tools.stadium_review.vues import ATELIER
@@ -29,20 +30,11 @@ def png(nom, im, couleurs=128):
     return s.image(nom, T / f'{nom}.png')
 
 
-# --- Ciel sous le terrain : bleu, avec des nuages lointains --------------------------------------------------
-ciel = np.zeros((1024, 1024, 4), np.float32)
-haut = cv2.resize(rgba(0, 0, W, 120), (1024, 256), interpolation=cv2.INTER_CUBIC)
-pile = np.concatenate([haut, haut[::-1, ::-1], np.roll(haut, 380, 1), np.roll(haut[::-1], 700, 1)], 0)
-ciel[..., :3] = cv2.GaussianBlur(pile[..., :3], (0, 0), 3) * .72 + np.array([96, 200, 246]) * .28
-# Raccords horizontaux fondus.
-for y in (256, 512, 768):
-    z = ciel[y - 40:y + 40].copy()
-    ciel[y - 40:y + 40, :, :3] = cv2.GaussianBlur(z[..., :3], (0, 0), sigmaX=6, sigmaY=16)
-ciel[..., 3] = 255
-s.image('ciel', ecrit(ciel, T / 'ciel.jpg', 84), repete=True)
-B, pas = -3600, 13000
+# --- Loin sous la mare : nuages et nénuphars, dessinés pour ce projet ------------------------------------------
+s.image('ciel', ecrit(fonds.mer_de_nuages(), T / 'ciel.jpg', 86), repete=True)
+B, px, pz = -3600, 9000, 13500
 q = [(-24000, B, -7000), (24000, B, -7000), (24000, B, 27000), (-24000, B, 27000)]
-s.quad('environment', 'ciel', 'ciel', q, [(x / pas, z / pas) for x, _, z in q], coupes=(4, 4))
+s.quad('environment', 'ciel', 'ciel', q, [(x / px, z / pz) for x, _, z in q], coupes=(12, 12))
 
 # --- Terrain et nuages qui le bordent -------------------------------------------------------------------------
 s.image('aire-de-jeu', ecrit(rgba(0, 166, 906, 624), T / 'aire-de-jeu.jpg', 90))
@@ -86,19 +78,6 @@ png('banc-droit', d)
 centre = (monde(906, 0)[0] + monde(0, 0)[0]) / 2
 pose('ground', 'banc-droit', 'banc-droit', 884, 90, W, H, 14, coupes=(1, 2))
 pose('ground', 'banc-gauche', 'banc-droit', 884, 90, W, H, 14, miroir=centre, coupes=(1, 2))
-# Dessous du terrain, pris dans la brume.
-brume = np.zeros((64, 16, 4), np.float32)
-k = (np.arange(64) / 63)[:, None, None]
-brume[..., :3] = np.array([150, 220, 250]) * (1 - k) + np.array([222, 244, 255]) * k
-brume[..., 3] = 255
-s.image('brume', ecrit(brume, T / 'brume.png'))
-xg, xd = monde(0, 0)[0], monde(906, 0)[0]
-za, zb = monde(0, 624)[1], monde(0, 166)[1]
-v = [(0, .02), (1, .02), (1, .98), (0, .98)]
-s.quad('terrain', 'dessous-avant', 'brume', [(xg + 300, -700, za + 260), (xd - 300, -700, za + 260), (xd, -2, za), (xg, -2, za)], v, coupes=(2, 1))
-s.quad('terrain', 'dessous-gauche', 'brume', [(xg + 300, -700, zb), (xg + 300, -700, za + 260), (xg, -2, za), (xg, -2, zb)], v)
-s.quad('terrain', 'dessous-droite', 'brume', [(xd - 300, -700, za + 260), (xd - 300, -700, zb), (xd, -2, zb), (xd, -2, za)], v)
-
 # --- Dessins : cubes de glace, ballotins, nénuphars, fleurs ------------------------------------------------------
 K = 3
 hasard = np.random.default_rng(11)
@@ -151,6 +130,32 @@ def cube(d_, x0, y0, x1, y1, ton, face=True):
     if face:
         visage(d_, (x0 + x1) / 2, y0 + (y1 - y0) * .56, min(x1 - x0, y1 - y0) * .3, tuple(int(v * .42) for v in ton) + (255,))
 
+
+# Dessous du terrain, pris dans la brume.
+brume = np.zeros((64, 16, 4), np.float32)
+k = (np.arange(64) / 63)[:, None, None]
+brume[..., :3] = np.array([150, 220, 250]) * (1 - k) + np.array([222, 244, 255]) * k
+brume[..., 3] = 255
+s.image('brume', ecrit(brume, T / 'brume.png'))
+# Devant, la mare repose sur une rangée de cubes dont le pied se perd dans les nuages.
+im, d_ = toile(1024, 128, (226, 244, 255, 255))
+x, choix = 0, np.random.default_rng(23)
+while x < 1024:
+    l_ = int(choix.integers(90, 170))
+    l_ = 1024 - x if x + l_ > 960 else l_
+    cube(d_, x + 1, 2, x + l_ - 1, 150, [(40, 150, 246), (70, 176, 250), (30, 130, 236), (52, 196, 246)][choix.integers(4)], choix.random() < .6)
+    x += l_
+a = np.asarray(petit(im), np.float32).copy()
+k = np.clip((np.arange(128) - 46) / 82, 0, 1)[:, None, None]
+a[..., :3] = a[..., :3] * (1 - k) + np.array([214, 240, 255]) * k
+a[..., 3] = 255
+s.image('socle', ecrit(a, T / 'socle.jpg', 88))
+xg, xd = monde(0, 0)[0], monde(906, 0)[0]
+za, zb = monde(0, 624)[1], monde(0, 166)[1]
+v = [(0, .02), (1, .02), (1, .98), (0, .98)]
+s.quad('terrain', 'dessous-avant', 'socle', [(xg, -720, za + 40), (xd, -720, za + 40), (xd, -2, za), (xg, -2, za)], v, coupes=(6, 1))
+s.quad('terrain', 'dessous-gauche', 'brume', [(xg, -720, zb), (xg, -720, za + 40), (xg, -2, za), (xg, -2, zb)], v)
+s.quad('terrain', 'dessous-droite', 'brume', [(xd, -720, za + 40), (xd, -720, zb), (xd, -2, zb), (xd, -2, za)], v)
 
 # Mur de 1024 x 256 : deux rangées de cubes inégaux, ballotins et pétales devant.
 im, d_ = toile(1024, 256)
@@ -210,6 +215,15 @@ for x, y in ((60, 110), (146, 84), (150, 170), (44, 186), (128, 226)):
 for x, y, r in ((92, 40, 44), (56, 108, 26), (148, 82, 30), (152, 168, 22), (42, 184, 20), (130, 224, 18), (84, 140, 16)):
     fleur(x, y, r)
 png('brin', petit(im), 64)
+
+# Nuages à visage de ballotin, autour et au-dessous de la mare.
+hasard = np.random.default_rng(4)
+for nom, l_, h_, v_ in (('nuage-rond', 420, 240, (96, 62, 92)), ('nuage-long', 520, 220, None)):
+    im = fonds.nuage(hasard, l_, h_, ((255, 255, 255), (255, 234, 243), (206, 214, 250)), visage=v_)
+    png(nom, im.resize((l_, h_), Image.LANCZOS), 64)
+for i, (nom, x, z_, y, h_) in enumerate((('nuage-rond', -2500, -2700, -1150, 760), ('nuage-long', 600, -3100, -1500, 640), ('nuage-rond', 3100, -2900, -1250, 820),
+                                         ('nuage-long', -4300, 4300, -700, 980), ('nuage-long', 1900, 5200, -300, 1150), ('nuage-rond', 6000, 3000, -700, 1000), ('nuage-rond', -6100, 2400, -700, 1000))):
+    s.affiche('terrain', f'nuage-{i}', nom, x, z_, h_, y=y)
 
 # --- Murs et public, aux bords mesurés dans l'aperçu -------------------------------------------------------------------
 G, D, FOND = -3420, 3420, 1790

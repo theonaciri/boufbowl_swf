@@ -76,4 +76,4 @@ source/tool/base fingerprints under `.local/client-probes/`.
 AS3: rebuild game/downloads before publishing. Python: restart backend;
 CPU TypeScript: refresh worker and restart. Keep build logs bounded.
 [Build](BUILD.md) · [Server](SERVER.md) · [Resolution](BINARY.md) ·
-[Performance](PERFORMANCE.md) · [Measurements](GAME_MEASUREMENTS.md)
+[Performance](PERFORMANCE.md) · [Measurements](GAME_MEASUREMENTS.md) · [Stadium music](MUSIC.md)

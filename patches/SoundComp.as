@@ -27,12 +27,13 @@ package com.ankamagames.xgaming.audio.base
       {
          if(url == null) return null;
          var match:Array = /^((?:.*\/)?music\/)([^\/?#]+)\.mp3([?#].*)?$/.exec(url);
-         if(match == null || /^music_(tactic|resolution)_loop_/.test(match[2])) return null;
+         if(match == null) return null;
          var phase:String = /tactique|tactic/.test(match[2]) ? "tactic" : (/resolution/.test(match[2]) ? "resolution" : null);
          if(phase == null) return null;
          var suffix:Array = /_(\d+)$/.exec(match[2]);
-         var index:int = suffix == null ? 1 : (int(suffix[1]) - 1) % 4 + 1;
-         return match[1] + "music_" + phase + "_loop_0" + index + ".mp3" + (match[3] || "");
+         var index:int = suffix == null ? 1 : (int(suffix[1]) - 1) % 3 + 1;
+         var name:String = "music_" + phase + "_loop_0" + index;
+         return match[2] == name ? null : match[1] + name + ".mp3" + (match[3] || "");
       }
 
       private var _sound:Sound;

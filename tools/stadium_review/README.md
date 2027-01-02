@@ -32,6 +32,8 @@ Les aperçus sont neuf images de 360 x 220 encore présentes dans le client (car
    dépliées à travers la caméra d'origine (`cuisson.py`), donc le rendu retombe sur l'image.
    Avec une vidéo, `mosaique.py` prend la médiane de plusieurs images calées : les joueurs
    disparaissent. À Kara, 16 000 points suivis pendant l'ouverture donnent la forme du décor.
+   Les fonds lointains, que l'époque ne montre pas, sont dessinés par `fonds.py` : des carreaux
+   qui se raccordent, des nuages, des palmes.
 5. **Écrire** le modèle au format COLLADA que le jeu lit (`modele.py`).
 6. **Comparer** au même cadrage (`montre.py`), puis dans le vrai client (`jeu.mjs`).
 
@@ -71,8 +73,13 @@ pas leurs brouillons.
   biais, que la vue de face ne montre pas. Il n'est pas posé.
 - **Kara** : les flancs de la falaise, et la toile de fond au-delà du champ de l'ouverture.
 - **Brâkmar** : la moitié droite du mur, en miroir de la gauche, et deux pics cachés.
-- **Bonta** : la hauteur des tribunes, au-dessus du cadre de l'aperçu.
+- **Bonta** : la hauteur des tribunes, au-dessus du cadre de l'aperçu, et les rochers et massifs
+  de l'herbe autour de l'arène.
 - **Frigost** : le côté droit et l'arrière-plan des vues basses ; les objets sont redessinés.
-- **Forêt** : ce qui pend sous le bord avant, et le feuillage hors du cadre de la vignette.
+  Les bleus de la mer viennent de l'aperçu, ses plaques de glace sont ajoutées. La bande de neige
+  unie devant le terrain est bien celle de la vignette.
+- **Forêt** : ce qui pend sous le bord avant, le feuillage hors du cadre de la vignette, et la
+  jungle au loin. L'aperçu montre de grandes palmes, un tronc et de la brume, sans plus de détail.
 - **Saint-Ballotin** : tout ce que l'aperçu ne montre pas, dont le côté droit et l'avant. Le cube
-  posé au milieu de l'aperçu n'est pas repris, il gênerait les joueurs.
+  posé au milieu de l'aperçu n'est pas repris, il gênerait les joueurs. Les nuages, les nénuphars
+  du dessous et la rangée de cubes qui porte la mare sont inventés.

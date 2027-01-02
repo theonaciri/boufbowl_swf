@@ -8,6 +8,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw
 
+from tools.stadium_review import fonds
 from tools.stadium_review.cuisson import ecrit, lit, preleve, redessine
 from tools.stadium_review.modele import Stade
 from tools.stadium_review.vues import ATELIER, Vue
@@ -75,11 +76,12 @@ for i in range(6):
     s.quad('environment', f'ciel-{i}', 'ciel', [(R * np.cos(a), -300, R * np.sin(a)), (R * np.cos(b), -300, R * np.sin(b)),
                                                 (R * np.cos(b), 12500, R * np.sin(b)), (R * np.cos(a), 12500, R * np.sin(a))],
            [(u[0], .004), (u[1], .004), (u[1], .996), (u[0], .996)])
-herbe = np.zeros((32, 32, 4), np.float32)
-herbe[:] = [54, 104, 30, 255]
-s.image('herbe', ecrit(herbe, T / 'herbe.png'))
-s.quad('environment', 'alentours', 'herbe', [(-17000, -20, -10000), (17000, -20, -10000), (17000, -20, 1200), (-17000, -20, 1200)],
-       [(.1, .1), (.9, .1), (.9, .9), (.1, .9)], coupes=(3, 3))
+# L'herbe, les rochers et les massifs des alentours sont dessinés pour ce projet, dans le vert de l'aperçu.
+s.image('herbe', ecrit(fonds.prairie(), T / 'herbe.jpg', 84), repete=True)
+for nom, x0, x1, z0, z1, n in (('alentours', -17000, 17000, -10000, 1200, (10, 6)), ('alentours-gauche', -17000, -3200, 1200, 12000, (6, 5)),
+                               ('alentours-droite', 3100, 17000, 1200, 12000, (6, 5))):
+    q = [(x0, -20, z0), (x1, -20, z0), (x1, -20, z1), (x0, -20, z1)]
+    s.quad('environment', nom, 'herbe', q, [(x / 5600, z / 6600) for x, _, z in q], coupes=n)
 
 # --- Mur : dessus déplié du fond tactique, faces appareillées à la main --------------------------------------------
 HM, LM = 690, 470

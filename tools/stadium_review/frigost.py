@@ -8,6 +8,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw
 
+from tools.stadium_review import fonds
 from tools.stadium_review.cuisson import ecrit
 from tools.stadium_review.modele import Stade
 from tools.stadium_review.vues import ATELIER, Vue
@@ -53,17 +54,13 @@ def sans_mer(im, bord=1.0):
 # --- Mer et ciel ------------------------------------------------------------------------------------------
 BM = -700
 CIEL = np.array([6, 118, 240])
-mer = np.zeros((256, 16, 4), np.float32)
-# Du bleu du fond tactique, autour de la banquise, au bleu vif que montre la vignette derrière elle.
-prof = np.linspace(20000, -9000, 256)[:, None, None]
-k = np.clip((prof - 1500) / 1700, 0, 1)
-mer[..., :3] = MER * (1 - k) + CIEL * k
-mer[..., 3] = 255
-s.image('mer', ecrit(mer, T / 'mer.png'))
+# Mer en longues touches et plaques de banquise, dessinées pour ce projet dans les bleus de l'aperçu.
+EAU = np.array([38, 124, 222])
+s.image('mer', ecrit(fonds.mer_glacee(), T / 'mer.jpg', 86), repete=True)
 # Le jeu écarte un triangle qui passe derrière la caméra : la mer est découpée finement devant.
-for nom, z0, z1, n in (('mer-avant', -9500, -1500, (8, 4)), ('mer-fond', -1500, 20000, (4, 4))):
-    v0, v1 = ((z + 9000) / 29000 * .98 + .01 for z in (max(z0, -9000), z1))
-    s.quad('environment', nom, 'mer', [(-22000, BM, z0), (22000, BM, z0), (22000, BM, z1), (-22000, BM, z1)], [(.1, v0), (.9, v0), (.9, v1), (.1, v1)], coupes=n)
+for nom, z0, z1, n in (('mer-avant', -9500, -1500, (12, 5)), ('mer-fond', -1500, 20000, (10, 8))):
+    q = [(-22000, BM, z0), (22000, BM, z0), (22000, BM, z1), (-22000, BM, z1)]
+    s.quad('environment', nom, 'mer', q, [(x / 7000, z / 8400) for x, _, z in q], coupes=n)
 ciel = np.zeros((512, 1024, 4), np.float32)
 yy, xx = np.mgrid[:512, :1024]
 k = np.clip(yy / 420, 0, 1)[..., None]
@@ -113,7 +110,7 @@ facette = ((np.floor((xx + yy * .5) / 37) + np.floor((xx - yy * .4) / 58)) % 3)[
 bord[..., :3] = np.array([146, 212, 246]) - facette * np.array([28, 24, 14])
 bord[..., :3] = np.where((yy < 26 + pas)[..., None], [252, 254, 255], bord[..., :3])
 k = np.clip((yy - 62) / 34, 0, 1)[..., None]
-bord[..., :3] = bord[..., :3] * (1 - k) + MER * k
+bord[..., :3] = bord[..., :3] * (1 - k) + EAU * k
 bord[..., 3] = 255
 s.image('tranche', ecrit(cv2.GaussianBlur(bord, (0, 0), .8), T / 'tranche.jpg', 88))
 zb = monde(0, 110)[1]

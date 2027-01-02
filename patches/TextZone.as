@@ -409,13 +409,13 @@ package com.ankamagames.xgaming.ui.components
          for(var i:int=0;i<lines.length;i++)
          {
             var line:TextLine = TextLine(lines[i]);
-            // Importing empty content creates a leading placeholder paragraph.
+            // Importing empty content creates a leading placeholder paragraph. Skip it
+            // without hiding it: TLF reuses its lines, and another text zone would
+            // then lose its first line.
             if(i == 0 && line.textBlock != null && /^\s*$/.test(line.textBlock.content.rawText))
             {
-               line.visible = false;
                continue;
             }
-            line.visible = true;
             var bounds:Rectangle = line.getBounds(this);
             var delta:Number = bottom - bounds.y;
             var lineHeight:Number = Math.max(bounds.height,line.ascent + line.descent);

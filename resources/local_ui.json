@@ -556,5 +556,17 @@
     "fr": "Quitter le replay",
     "de": "Replay verlassen",
     "es": "Salir del replay"
+  },
+  "Save these changes to your server profile?": {
+    "en": "Save these changes to your server profile?",
+    "fr": "Enregistrer ces modifications sur ton profil ?",
+    "de": "Diese Änderungen in deinem Profil speichern?",
+    "es": "¿Guardar estos cambios en tu perfil?"
+  },
+  "Apply these changes to the offline session? They will reset when you close the player.": {
+    "en": "Apply these changes to the offline session? They will reset when you close the player.",
+    "fr": "Appliquer ces modifications à la partie hors ligne ? Elles seront perdues à la fermeture du jeu.",
+    "de": "Diese Änderungen auf die Offline-Sitzung anwenden? Sie gehen beim Schließen des Spiels verloren.",
+    "es": "¿Aplicar estos cambios a la sesión sin conexión? Se perderán al cerrar el juego."
   }
 }

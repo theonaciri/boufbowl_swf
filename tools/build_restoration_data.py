@@ -12,7 +12,9 @@ CLASSES = ['Crâ','Ecaflip','Eniripsa','Enutrof','Féca','Iop','Osamodas','Panda
 SLUGS = ['cra','ecaflip','eniripsa','enutrof','feca','iop','osamodas','pandawa','roublard','sacrieur','sadida','sram','xelor','zobal']
 STADIUM_NAMES = {'FARMSTEAD':'Cania','BRAKMAR':'Brâkmar','BONTA':'Bonta','BEACH':'La Plage','FRIGOST':'Frigost','KARA':'Kara','FOREST':'La Forêt','BALLOTIN':'Saint-Ballotin','PIXEL':'Pixel'}
 HEROES = [(501,10,1),(502,9,2),(503,10,2),(504,12,1),(505,6,1),(506,11,2),(507,2,2),(508,1,2),(509,4,1),(510,3,2),(511,7,1),(512,3,1),(513,13,1),(514,8,1),(515,5,1),(516,12,1),(517,11,1),(518,14,1)]
-LOW_QUALITY_RESTORATIONS = {f'music/music_resolution_loop_{i:02d}.mp3' for i in range(2,4)}
+# Music rebuilt from the sound of period match videos: playable, but the original files are still wanted.
+VIDEO_RESTORATIONS = {f'music/music_{phase}_loop_{i:02d}.mp3' for phase in ('tactic','resolution') for i in range(1,4)} | {
+    f'music/8_bits_{phase}_{i:02d}.mp3' for phase in ('tactique','resolution') for i in range(1,3)}
 # Names of heroes beyond the first recovered team are read from the original catalog.
 
 
@@ -59,7 +61,7 @@ def audit(root=ROOT):
     def audio(path):
         return {'path':'assets/sounds/'+path,'file':path,'available':exists('assets/sounds/'+path),'referenced':path in refs,
                 'category':path.split('/')[0],'aliases':[k for k,v in sounds.items() if v==path],
-                'restored_low_quality':path in LOW_QUALITY_RESTORATIONS and exists('assets/sounds/'+path)}
+                'restored_from_video':path in VIDEO_RESTORATIONS and exists('assets/sounds/'+path)}
     audio_files=[audio(p) for p in sorted(refs|actual) if not Path(p).is_absolute() and '..' not in Path(p).parts]
     def character(identity,cls,gender,hero=0,name=None):
         skin=hero or cls*10+gender;body='assets/sprites/skins/'+str(skin)+'.swl'
@@ -106,7 +108,7 @@ def audit(root=ROOT):
                else 'substitute' if exists(art['template']) else 'missing')
     for sound in audio_files:
         record(sound['path'], 'audio', sound['available'],
-               'restored_low_quality' if sound['restored_low_quality'] else None)
+               'restored_from_video' if sound['restored_from_video'] else None)
     asset_groups = [
         {'label':'Illustrations recensées', 'found':sum(len(c['poses']) for c in characters), 'expected':len(POSES)*len(characters)},
         {'label':'Corps animés, légendes comprises', 'found':sum(c['body_available'] for c in characters), 'expected':len(characters),
@@ -130,7 +132,7 @@ def audit(root=ROOT):
         'pose_labels':{key:value[0] for key,value in POSES.items()},
         'summary':{'completion_percent':round(100*total_found/total_expected, 1) if total_expected else 0,
                    'assets_missing':total_expected-total_found,
-                   'audio_low_quality':sum(a['restored_low_quality'] for a in audio_files),
+                   'audio_from_video':sum(a['restored_from_video'] for a in audio_files),
                    'assets_found':sum(g['found'] for g in asset_groups),'assets_expected':sum(g['expected'] for g in asset_groups),
             'bodies_found':sum(c['body_available'] for c in characters if not c['hero']),
             'bodies_expected':28,'bodies_generated':sum(c['body_generated'] for c in characters if not c['hero']),

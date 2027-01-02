@@ -379,13 +379,13 @@ import { assetUrl } from "./tools/website/asset-url.js";
       title.append(
         el(
           "small",
-          track.restored_low_quality
-            ? "Restauré, qualité basse"
+          track.restored_from_video
+            ? "Restauré depuis une vidéo"
             : track.available ? "Fichier retrouvé" : "Fichier à retrouver",
         ),
       );
     row.append(copy);
-    if ((!track.available || track.restored_low_quality) && window.AssetContributions) row.append(AssetContributions.button(track.path));
+    if ((!track.available || track.restored_from_video) && window.AssetContributions) row.append(AssetContributions.button(track.path));
     return row;
   }
   function renderStadium() {
@@ -578,8 +578,8 @@ import { assetUrl } from "./tools/website/asset-url.js";
     $("restoration-now-playing").textContent =
       `${audioName(track)} · ${role || groups[track.category] || "Archive"}`;
     $("restoration-audio-status").textContent =
-      activeTrack.restored_low_quality
-        ? "Chargement de la restauration, qualité basse…"
+      activeTrack.restored_from_video
+        ? "Chargement de la musique restaurée…"
         : "Chargement du fichier retrouvé…";
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -601,8 +601,8 @@ import { assetUrl } from "./tools/website/asset-url.js";
   }
   audio.addEventListener("playing", () => {
     $("restoration-audio-status").textContent =
-      activeTrack?.restored_low_quality
-        ? "Restauré, qualité basse. Une meilleure source reste recherchée."
+      activeTrack?.restored_from_video
+        ? "Restauré depuis le son d’une vidéo d’époque. Le fichier d’origine reste recherché."
         : "Lecture du fichier retrouvé. Son authenticité reste à comparer aux archives.";
     syncAudioButtons();
     drawWave();
@@ -690,7 +690,7 @@ import { assetUrl } from "./tools/website/asset-url.js";
           summary.audio_found,
           summary.audio_expected,
           "Fichiers audio retrouvés, musiques comprises",
-          "Musiques manquantes incluses dans le total, chaque fichier compté une seule fois. Une restauration de qualité basse reste à améliorer.",
+          `Musiques manquantes incluses dans le total, chaque fichier compté une seule fois. ${summary.audio_from_video} musiques ont été restaurées depuis des vidéos d’époque.`,
         ),
       );
       $("pick-classes").onclick = () => setGroup("classes");

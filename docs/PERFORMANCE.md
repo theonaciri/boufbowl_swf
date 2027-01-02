@@ -226,8 +226,9 @@ Logs/DBs contain local sessions; redact before publishing.
 
 `SoundComp` retries a failed stadium tactical/resolution MP3 with the numbered
 Cania loop, preserving its URL prefix and query. Example: `mexico_tactique_02.mp3`
-falls back to `music_tactic_loop_02.mp3`. Unnumbered tracks use01; indices above04
-wrap across the four available loops. Original tracks are always tried first.
+falls back to `music_tactic_loop_02.mp3`. Unnumbered tracks use 01; indices above 03
+wrap across the three restored loops, and so does the lost fourth track of Cania.
+See [stadium music](MUSIC.md). Original tracks are always tried first.
 Default loops and nonmusic sounds never retry. Pending playback/loop counts are
 preserved; a stopped or closed sound is not restarted by a later load failure.
 

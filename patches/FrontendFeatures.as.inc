@@ -23,7 +23,7 @@
          }
          serverTrace("Action cinematics: turn " + message.turn + " kept=" + kept + " suppressed=" + suppressed);
       }
-      private static function serverCaption(text:String):String {
+      public static function serverCaption(text:String):String {
          var labels:Object=@LOCAL_UI@;
          var lang:String=AccountInformations(app.contextInjector.getInstance(AccountInformations)).lang;
          if(labels[text] != null)return String(labels[text][lang] || text);

@@ -25,14 +25,15 @@ class RestorationInventoryTests(unittest.TestCase):
         self.assertEqual(len(data['asset_status']),data['summary']['assets_expected'])
         self.assertEqual(sum(a['available'] for a in data['asset_status']),data['summary']['assets_found'])
         self.assertEqual(data['summary']['assets_missing'],data['summary']['assets_expected']-data['summary']['assets_found'])
-        self.assertEqual(data['summary']['audio_low_quality'],2)
-        self.assertEqual(sum(a['status']=='restored_low_quality' for a in data['asset_status']),2)
+        self.assertEqual(data['summary']['audio_from_video'],10)
+        self.assertEqual(sum(a['status']=='restored_from_video' for a in data['asset_status']),10)
         self.assertEqual(data['summary']['completion_percent'],round(100*data['summary']['assets_found']/data['summary']['assets_expected'],1))
         self.assertEqual(data['summary']['assets_found'],sum(g['found'] for g in data['asset_groups']))
         self.assertEqual(data['summary']['assets_expected'],sum(g['expected'] for g in data['asset_groups']))
         self.assertEqual(next(g['expected'] for g in data['asset_groups'] if g['label'].startswith('Corps animés')),46)
-        self.assertEqual({t['file'] for s in data['stadiums'] for t in s['tracks'] if t['restored_low_quality']},
-                         {f'music/music_resolution_loop_{i:02d}.mp3' for i in range(2,4)})
+        self.assertEqual({t['file'] for s in data['stadiums'] for t in s['tracks'] if t['restored_from_video']},
+                         {f'music/music_{phase}_loop_{i:02d}.mp3' for phase in ('tactic','resolution') for i in range(1,4)}
+                         | {f'music/8_bits_{phase}_{i:02d}.mp3' for phase in ('tactique','resolution') for i in range(1,3)})
         self.assertTrue(all(s['surface_available'] for s in data['stadiums']))
         self.assertTrue(all(not s['original_geometry_available'] for s in data['stadiums'] if s['id']!='FARMSTEAD'))
         self.assertEqual(next(c['name'] for c in data['characters'] if c['hero']==511),'Kabrok')
